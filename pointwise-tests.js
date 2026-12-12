@@ -16,7 +16,7 @@ function makeSandbox(initialHash) {
     querySelectorAll: sel => sel === ".league-tabs a" ? [doc.getElementById("tabNFL"), doc.getElementById("tabCFB")] : []};
   doc.getElementById("tabNFL").dataset.sport = "nfl"; doc.getElementById("tabCFB").dataset.sport = "cfb";
   const mem = {}; const localStorage = {getItem: k => k in mem ? mem[k] : null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; }};
-  const feed = {nfl: {}, cfb: {}, nba: {events: [], start: null}, summary: {}}, gl = {}, odds = {events: [], props: {}, fail: false}, urls = [];   // feed[sport][week] = events[]; gl[athleteId] = game log
+  const feed = {nfl: {}, cfb: {}, nba: {events: [], start: null}, summary: {}, teamStats: {}}, gl = {}, odds = {events: [], props: {}, fail: false}, urls = [];   // feed[sport][week] = events[]; gl[athleteId] = game log
   let hash = initialHash || "";
   const ctx = {document: doc, localStorage,
     fetch: async u => {
@@ -24,6 +24,8 @@ function makeSandbox(initialHash) {
       if (/the-odds-api\.com/.test(u)) { if (odds.fail) return {ok: false, status: 401, json: async () => ({})}; return {ok: true, json: async () => (/events\/\w+\/odds/.test(u) ? odds.props : odds.events)}; }
       const smm = u.match(/summary\?event=(\w+)/);
       if (smm) { if (feed.summary[smm[1]]) return {ok: true, json: async () => feed.summary[smm[1]]}; throw new Error("no summary in test feed"); }
+      const tsm = u.match(/teams\/(\d+)\/statistics/);
+      if (tsm) { if (feed.teamStats[tsm[1]]) return {ok: true, json: async () => feed.teamStats[tsm[1]]}; throw new Error("no team stats in test feed"); }
       const glm = u.match(/athletes\/(\d+)\/gamelog/);
       if (glm) return {ok: true, json: async () => gl[glm[1]] || gl.default};
       const sport = /college-football/.test(u) ? "cfb" : /basketball/.test(u) ? "nba" : "nfl";
@@ -46,7 +48,7 @@ function makeSandbox(initialHash) {
   ctx.window = ctx; vm.createContext(ctx);
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
-    fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
+    flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
     get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
@@ -405,6 +407,28 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("breakdown: team stats come from the loaded results (points per game, last 5, rest)", /Points scored per game/.test(bd) && /Last 5 games/.test(bd) && /Days since last game/.test(bd));
   check("breakdown: explains a near-50% score instead of hiding it", /graded .* picks exist so far|close to a 50-50 bet|follows the market|stays close to the market/.test(bd));
   check("breakdown: the technical panel is still there, folded inside", /Technical model details/.test(bd) && /Prediction record/.test(bd));
+
+  // ---------- deeper research from ESPN ----------
+  const statPayload = (pts, fg) => ({results: {stats: {categories: [{displayName: "Offense", stats: [{name: "avgPoints", displayName: "Points Per Game", displayValue: String(pts), value: pts, rankDisplayValue: "3rd"}, {name: "fieldGoalPct", displayName: "FG%", displayValue: String(fg), value: fg}]}, {displayName: "Defense", stats: [{name: "avgPointsAgainst", displayName: "Opp Points Per Game", displayValue: "104.2", value: 104.2}, {name: "avgRebounds", displayName: "Rebounds", displayValue: "44.1", value: 44.1}, {name: "avgAssists", displayName: "Assists", displayValue: "25.0", value: 25}]}]}}});
+  const fl = NB.T.flattenStats(statPayload(118.4, 48.1));
+  check("deep research: team stats are flattened from the nested ESPN layout", fl.avgPoints && fl.avgPoints.val === "118.4" && fl.avgPoints.rank === "3rd" && fl.fieldGoalPct.label === "FG%");
+  check("deep research: an unreadable payload gives no stats instead of an error", Object.keys(NB.T.flattenStats({})).length === 0 && Object.keys(NB.T.flattenStats(null)).length === 0);
+  const sumPayload = {injuries: [{team: {displayName: "Boston Celtics"}, injuries: [{athlete: {displayName: "Star Guard", position: {abbreviation: "G"}}, status: "Out", details: {detail: "Knee"}}]}],
+    againstTheSpread: [{team: {id: "2"}, records: [{displayName: "Overall", summary: "9-6-0"}]}],
+    lastFiveGames: [{team: {id: "2"}, events: [{gameResult: "W", atVs: "vs", opponent: {abbreviation: "NYK"}, score: "110-102"}]}],
+    seasonseries: [{summary: "Series tied 1-1"}], predictor: {homeTeam: {gameProjection: "61.2"}, awayTeam: {gameProjection: "38.8"}}};
+  const pd = NB.T.parseDeep(sumPayload, {});
+  check("deep research: injuries, ATS record, last five, series and ESPN projection are parsed", pd.injuries["Boston Celtics"][0].name === "Star Guard" && pd.ats["2"][0].v === "9-6-0" && /W vs NYK 110-102/.test(pd.last5["2"][0]) && pd.series === "Series tied 1-1" && pd.proj.home === 61.2);
+  check("deep research: a feed with none of those fields parses to empty, not an error", Object.keys(NB.T.parseDeep({}, {}).injuries).length === 0 && NB.T.parseDeep(null, {}).proj === null);
+  const dg = {id: "n3", completed: false, home: {tid: "2", code: "BOS", name: "Boston Celtics"}, away: {tid: "14", code: "MIA", name: "Miami Heat"}};
+  NB.feed.summary.n3 = sumPayload; NB.feed.teamStats["2"] = statPayload(118.4, 48.1); NB.feed.teamStats["14"] = statPayload(109.9, 45.2);
+  const dr = await NB.T.loadDeep(dg), n0 = NB.urls.length; await NB.T.loadDeep(dg);
+  const dh = NB.T.deepHtml(dg, dr);
+  check("deep research: loads the summary and both teams' stats, then reuses the cache", dr.errs.length === 0 && NB.urls.length === n0 && /Team statistics/.test(dh) && /118\.4/.test(dh) && /109\.9/.test(dh));
+  check("deep research: panel shows ATS record, last five, injuries and labels ESPN's projection as comparison only", /9-6-0/.test(dh) && /W vs NYK/.test(dh) && /Star Guard/.test(dh) && /for comparison only/.test(dh) && /does not change any pick/.test(dh));
+  const dbad = await NB.T.loadDeep({id: "zzz", completed: false, home: {tid: "98"}, away: {tid: "99"}});
+  check("deep research: when ESPN fails the panel says so and the rest of the page is unaffected", dbad.errs.length === 3 && /no extra detail|Some feeds failed/.test(NB.T.deepHtml({home: {code: "H"}, away: {code: "A"}}, dbad)));
+  check("deep research: the dropdown carries a placeholder that fills when opened", /class="deepbox"/.test(bd));
 
   // ======================= confidence score: requirement tests =======================
   const CT = NB.T;                                      // any loaded sandbox exposes the pure functions

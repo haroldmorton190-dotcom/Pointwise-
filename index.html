@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 17) ===== */
+/* ===== modern theme (build 18) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -419,7 +419,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 17</span>
+    <span>Information and entertainment only &#183; build 18</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1757,6 +1757,80 @@ function confWhy(e, k){
   if(!why.length) why.push(`The calibrated probability, model agreement and data quality all support this number${e.conf >= 0.65 ? ", which is why it is relatively high" : ""}.`);
   return why;
 }
+
+/* ---------------------------- deeper research from ESPN (loaded when a game is opened) ---------------------------- */
+// Research context only: none of this feeds the model or the confidence score. Field names differ by league, so every
+// field is optional and a missing one is simply left out. Not verified against the live feeds from the build environment.
+const DEEP = new Map();
+const STAT_PICK = {
+  nfl: /^(totalPointsPerGame|pointsAgainst|totalYardsPerGame|netPassingYardsPerGame|rushingYardsPerGame|yardsPerPassAttempt|yardsPerRushAttempt|thirdDownConvPct|redzoneScoringPct|turnoverDifferential|sacks|totalTakeaways|totalGiveaways|opponentTotalYardsPerGame|netPassingYardsAllowed|rushingYardsAllowed|avgPointsAgainst|sacksAllowed)/i,
+  cfb: /^(totalPointsPerGame|pointsAgainst|totalYardsPerGame|netPassingYardsPerGame|rushingYardsPerGame|thirdDownConvPct|turnoverDifferential|sacks|totalTakeaways|totalGiveaways)/i,
+  nba: /^(avgPoints|avgPointsAgainst|fieldGoalPct|threePointFieldGoalPct|freeThrowPct|avgRebounds|avgAssists|avgTurnovers|avgSteals|avgBlocks|avgPointsInPaint|avgFastBreakPoints|pointDifferential|assistTurnoverRatio)/i,
+  ncaab: /^(avgPoints|avgPointsAgainst|fieldGoalPct|threePointFieldGoalPct|freeThrowPct|avgRebounds|avgAssists|avgTurnovers|avgSteals|avgBlocks|scoringMargin|assistTurnoverRatio)/i
+};
+function flattenStats(d){
+  const cats = (d && ((d.results && d.results.stats && d.results.stats.categories) || (d.stats && d.stats.categories) || d.categories)) || [], out = {};
+  cats.forEach(c => (c.stats || []).forEach(s => { if(s && s.name && (s.displayValue != null || s.value != null) && !(s.name in out)) out[s.name] = {label: s.displayName || s.shortDisplayName || s.name, val: s.displayValue != null ? String(s.displayValue) : String(s.value), num: typeof s.value === "number" ? s.value : parseFloat(s.value), rank: s.rankDisplayValue || (s.rank ? "#" + s.rank : ""), cat: c.displayName || c.name || ""}; }));
+  return out;
+}
+function parseDeep(sum, g){
+  const out = {injuries: {}, ats: {}, last5: {}, series: "", proj: null, moves: ""};
+  if(!sum) return out;
+  const tid = x => String((x && (x.id || (x.team && x.team.id))) || ""), nm = x => (x && (x.displayName || x.name)) || "";
+  (sum.injuries || []).forEach(b => { const team = nm(b.team), arr = (b.injuries || []).map(i => ({name: nm(i.athlete), pos: (i.athlete && i.athlete.position && i.athlete.position.abbreviation) || "", status: (i.status && (i.status.name || i.status)) || (i.type && i.type.description) || "", detail: (i.details && (i.details.detail || i.details.type)) || i.shortComment || ""})).filter(i => i.name); if(team && arr.length) out.injuries[team] = arr; });
+  (sum.againstTheSpread || []).forEach(b => { const recs = (b.records || []).map(r => ({k: r.displayName || r.type || r.name || "", v: r.summary || r.displayValue || ""})).filter(r => r.v); if(recs.length) out.ats[tid(b.team || b)] = recs; });
+  (sum.lastFiveGames || []).forEach(b => { const ev = (b.events || []).map(e => `${e.gameResult || ""} ${e.atVs || ""} ${(e.opponent && (e.opponent.abbreviation || e.opponent.displayName)) || ""} ${e.score || ""}`.replace(/\s+/g, " ").trim()).filter(Boolean); if(ev.length) out.last5[tid(b.team || b)] = ev; });
+  if(sum.seasonseries && sum.seasonseries[0]) out.series = String(sum.seasonseries[0].summary || sum.seasonseries[0].description || "");
+  const pr = sum.predictor;
+  if(pr && pr.homeTeam && pr.awayTeam){ const h = parseFloat(pr.homeTeam.gameProjection), a = parseFloat(pr.awayTeam.gameProjection); if(isFinite(h) && isFinite(a)) out.proj = {home: h, away: a, src: "ESPN matchup predictor"}; }
+  const pc = (sum.pickcenter || [])[0];
+  if(pc && pc.pointSpread && pc.pointSpread.home && pc.pointSpread.home.open && pc.pointSpread.home.close){ const o = pc.pointSpread.home.open.line, c = pc.pointSpread.home.close.line; if(o && c && o !== c) out.moves = `${nm(pc.provider)} spread moved from ${o} to ${c} (home side). Movement is information only, not evidence of sharp money.`; }
+  return out;
+}
+async function loadDeep(g){
+  const key = LG.id + ":" + g.id, c = DEEP.get(key) || store.get("pw1:deep:" + key);
+  if(c && Date.now() - c.t < (g.completed ? 864e5 : 3 * 3600000)){ DEEP.set(key, c); return c; }
+  const get = u => getJSON(u).then(v => ({ok: true, v}), e => ({ok: false, e: String((e && e.message) || e).slice(0, 120)}));
+  const [s, h, a] = await Promise.all([get(`${API}/summary?event=${g.id}`), g.home.tid ? get(`${API}/teams/${g.home.tid}/statistics`) : Promise.resolve({ok: false, e: "no team id"}), g.away.tid ? get(`${API}/teams/${g.away.tid}/statistics`) : Promise.resolve({ok: false, e: "no team id"})]);
+  const r = {t: Date.now(), sum: s.ok ? parseDeep(s.v, g) : null, stats: {home: h.ok ? flattenStats(h.v) : {}, away: a.ok ? flattenStats(a.v) : {}}, errs: [s.ok ? "" : "game summary: " + s.e, h.ok ? "" : "home team stats: " + h.e, a.ok ? "" : "away team stats: " + a.e].filter(Boolean)};
+  DEEP.set(key, r); if(r.sum || Object.keys(r.stats.home).length) store.set("pw1:deep:" + key, r);
+  return r;
+}
+function deepHtml(g, r){
+  if(!r) return `<p class="note">Loading deeper stats from ESPN\u2026</p>`;
+  const out = [], H = g.home, A = g.away, S = r.sum;
+  const hs = r.stats.home, as = r.stats.away, both = Object.keys(hs).filter(k => k in as);
+  const pick = STAT_PICK[LG.id] ? both.filter(k => STAT_PICK[LG.id].test(k)) : [];
+  const rows = (pick.length >= 4 ? pick : both.slice(0, 14)).slice(0, 16);
+  if(rows.length) out.push(`<h4>Team statistics (ESPN, season to date)</h4><div class="tablewrap" style="padding:0"><table style="min-width:420px"><thead><tr><th></th><th>${esc(A.code)}</th><th>${esc(H.code)}</th></tr></thead><tbody>${rows.map(k => `<tr><td>${esc(hs[k].label)}</td><td>${esc(as[k].val)}${as[k].rank ? ` <span class="note">${esc(as[k].rank)}</span>` : ""}</td><td>${esc(hs[k].val)}${hs[k].rank ? ` <span class="note">${esc(hs[k].rank)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>`);
+  if(S){
+    const lines = [];
+    [[A, "away"], [H, "home"]].forEach(([t]) => {
+      const ats = S.ats[String(t.tid)], l5 = S.last5[String(t.tid)];
+      if(ats) lines.push(`<b>${esc(t.name)} against the spread:</b> ${ats.map(x => `${esc(x.k)} ${esc(x.v)}`).join(", ")}`);
+      if(l5) lines.push(`<b>${esc(t.code)} last five:</b> ${l5.map(esc).join("; ")}`);
+    });
+    if(S.series) lines.push(`<b>Season series:</b> ${esc(S.series)}`);
+    if(S.proj) lines.push(`<b>${esc(S.proj.src)} (for comparison only, not used by Pointwise):</b> ${esc(A.code)} ${S.proj.away.toFixed(1)}%, ${esc(H.code)} ${S.proj.home.toFixed(1)}% win chance`);
+    if(S.moves) lines.push(esc(S.moves));
+    if(lines.length) out.push(`<h4>Form, betting record and head to head (ESPN)</h4><p>${lines.join("</p><p>")}</p>`);
+    const inj = [A, H].map(t => { const a = (S.injuries[t.name] || []).filter(i => !/^active$/i.test(i.status)).slice(0, 8); return a.length ? `<b>${esc(t.name)}:</b> ${a.map(i => `${esc(i.pos)} ${esc(i.name)} (${esc(i.status)}${i.detail ? ", " + esc(i.detail) : ""})`).join(", ")}` : ""; }).filter(Boolean);
+    if(inj.length) out.push(`<h4>Injury report (ESPN game feed)</h4><p>${inj.join("</p><p>")}</p><p class="note">Shown for context. ${LG.id === "nfl" ? "The experimental model uses a reduced version of this." : "Injuries are not in this league's model, so a star being out is not reflected in the projection. Treat the pick with extra caution."}</p>`);
+  }
+  if(!out.length) out.push(`<p class="note">ESPN returned no extra detail for this game${r.errs.length ? " (" + esc(r.errs.join("; ")) + ")" : ""}. Everything above is still computed from results already loaded.</p>`);
+  else if(r.errs.length) out.push(`<p class="note">Some feeds failed: ${esc(r.errs.join("; "))}.</p>`);
+  out.push(`<p class="note">Source: ESPN game summary and team statistics, loaded when you opened this game${r.t ? " (" + new Date(r.t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) + ")" : ""}. Research context only: it does not change any pick or confidence score.</p>`);
+  return out.join("");
+}
+function deepBox(g){ const r = DEEP.get(LG.id + ":" + g.id) || store.get("pw1:deep:" + LG.id + ":" + g.id); return `<div class="deepbox" data-g="${esc(g.id)}">${deepHtml(g, r && Date.now() - r.t < (g.completed ? 864e5 : 3 * 3600000) ? r : null)}</div>`; }
+document.addEventListener("toggle", async e => {
+  const d = e.target; if(!d || !d.open || !d.querySelector) return;
+  const box = d.querySelector(".deepbox"); if(!box || box.dataset.loaded) return;
+  const g = GAMES.find(x => String(x.id) === box.dataset.g); if(!g) return;
+  box.dataset.loaded = "1";
+  try{ const r = await loadDeep(g); box.innerHTML = deepHtml(g, r); }catch(err){ box.innerHTML = `<p class="note">Couldn't load deeper stats: ${esc(String(err.message || err))}</p>`; }
+}, true);
+
 function breakdownHtml(g){
   const m = g.m, mk = g.market || {}, kick = Date.parse(g.date), H = g.home, A = g.away;
   const hs = teamNow(H.code, kick, true), as = teamNow(A.code, kick, false), pf = profiles(), has = hs.gp > 0 && as.gp > 0;
@@ -1806,6 +1880,7 @@ function breakdownHtml(g){
   const inj = t => { const a = (INJ[t.name] || []).filter(i => /out|injured reserve|^ir$|doubtful|questionable|day/i.test(String(i.status || ""))).slice(0, 6); return a.length ? a.map(i => `${esc(i.pos || "?")} ${esc(i.name)} (${esc(i.status)})`).join(", ") : ""; };
   const pl = [A, H].map(t => { const l = ld(t), i = inj(t); return `<p><b>${esc(t.name)}</b></p>${l ? `<p>${l}</p>` : `<p class="note">ESPN lists no team leaders for this game yet.</p>`}${Object.keys(INJ).length ? `<p>${i ? "Injury report: " + i : "No injury-report entries for this team."}</p>` : `<p class="note">The injury feed is unavailable.</p>`}`; });
   out.push(sec("Key players and availability", pl.join("") + `<p class="note">Leaders are ESPN's season leaders for each team. Individual player stats are not a model input: the ratings model works from team scoring only${LG.id === "nfl" ? ", plus the experimental injury adjustment shown below" : ""}. Prop-specific numbers are in the Player props view.</p>`));
+  out.push(deepBox(g));
   // 6. reasons for and against
   const fors = [], against = [], cmp = (lab, a, b, fmt, edge, hi) => { if(a == null || b == null) return; const d = a - b; if(Math.abs(d) < edge) return; ((d > 0) === hi ? fors : against).push(`${lab}: ${esc(P.code)} ${fmt(a)} vs ${esc(O.code)} ${fmt(b)}`); };
   if(has){
