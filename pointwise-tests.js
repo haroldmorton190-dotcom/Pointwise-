@@ -330,7 +330,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   P.g("viewTabs").h.click({target: {closest: () => ({dataset: {v: "games"}})}});
   check("choosing Games hides results again", P.g("resultsView").hidden === true && P.g("games").style.display === "");
   const cardHtml = P.T.card(pg);
-  check("game card is compact: no props section, one Details link, no long legend", !/class="props"/.test(cardHtml) && /Details and research/.test(cardHtml) && !/moves toward the end zone/.test(cardHtml));
+  check("game card is compact: no props section, one Details link, no long legend", !/class="props"/.test(cardHtml) && /Full game breakdown/.test(cardHtml) && /Technical model details/.test(cardHtml) && !/moves toward the end zone/.test(cardHtml));
   check("game card keeps the football field and the pick box", /class="field"/.test(cardHtml) && /class="pickbox"/.test(cardHtml));
   check("single-day slates show no day chips", NB.g("dayFilter").innerHTML === "");
   const cfbViews = (() => { const C = makeSandbox(""); C.T.switchLeague("cfb"); return C.g("viewTabs").innerHTML; })();
@@ -396,6 +396,15 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("CFB results heading is college-specific", /College football results/.test(I.g("recTitle").textContent));
   I.T.switchLeague("nfl"); await delay(400);
   check("back on NFL, no college content remains", /Chiefs|Bills/.test(I.g("games").innerHTML) && !/Ohio State/.test(I.g("games").innerHTML));
+
+  // ---------- readable game breakdown ----------
+  const bdG = NB.T.GAMES.find(g => g.id === "n3");
+  const bd = bdG ? NB.T.card(bdG) : "";
+  if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, bd);
+  check("breakdown: plain-English picks, confidence reasons, team comparison, matchup, players, reasons for and against", ["The picks in plain English", "How confident, and why", "Team comparison", "How the teams match up", "Key players and availability", "Reasons for", "Reasons against"].every(x => bd.includes(x)));
+  check("breakdown: team stats come from the loaded results (points per game, last 5, rest)", /Points scored per game/.test(bd) && /Last 5 games/.test(bd) && /Days since last game/.test(bd));
+  check("breakdown: explains a near-50% score instead of hiding it", /graded .* picks exist so far|close to a 50-50 bet|follows the market|stays close to the market/.test(bd));
+  check("breakdown: the technical panel is still there, folded inside", /Technical model details/.test(bd) && /Prediction record/.test(bd));
 
   // ======================= confidence score: requirement tests =======================
   const CT = NB.T;                                      // any loaded sandbox exposes the pure functions

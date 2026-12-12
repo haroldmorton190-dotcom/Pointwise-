@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 16) ===== */
+/* ===== modern theme (build 17) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -341,6 +341,10 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 .est{font-size:12px;color:#C6DACE;line-height:1.4;margin-top:2px}.est b{color:#fff;font-size:14px}.est span{opacity:.85}
 .logb{margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6E9E6;color:#5A6B61}.logb.ok{background:#DDF3E5;color:#146B3E}
 .rg{margin-top:26px}.rg .wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut);line-height:1.5}.rg b{color:var(--ink)}
+
+.bd h4{font-size:14px;font-weight:800;margin:16px 0 4px;color:var(--brand-d);letter-spacing:-.01em}.bd p{margin:5px 0;font-size:13.5px;line-height:1.55;color:#24342B}
+.bd ul.rl{margin:4px 0 4px 18px;padding:0}.bd ul.rl li{margin:3px 0;font-size:13.5px;color:#24342B}.bd table{font-size:13px}.bd td,.bd th{white-space:normal}
+details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}details.tech summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -378,7 +382,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
       <input type="search" id="search" class="sx" placeholder="Search teams" aria-label="Search teams">
       <details class="moreflt"><summary>More</summary>
         <div class="moreflt-body">
-          <label>Sort <select id="sort"><option value="time">Kickoff</option><option value="edge">Biggest edge</option></select></label>
+          <label>Sort <select id="sort"><option value="time">Kickoff</option><option value="edge">Biggest edge</option><option value="conf">Highest confidence</option></select></label>
           <label id="rankWrap" style="display:none"><input type="checkbox" id="rankedOnly"> Top 25 only</label>
           <label><input type="checkbox" id="edgeOnly"> <span id="edgeLbl">Edge 2+ only</span></label>
           <button class="btn" id="copy" type="button">Copy qualified picks</button>
@@ -415,7 +419,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 16</span>
+    <span>Information and entertainment only &#183; build 17</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -555,7 +559,7 @@ function parseEvent(ev){
     rank: (c.curatedRank && c.curatedRank.current && c.curatedRank.current <= 25) ? c.curatedRank.current : null,
     leaders: (c.leaders || []).reduce((o, L) => {
       const a = L.leaders && L.leaders[0] && L.leaders[0].athlete;
-      if(a && a.id) o[L.name] = {id: String(a.id), name: a.displayName || a.fullName || "", pos: (a.position && a.position.abbreviation) || ""};
+      if(a && a.id) o[L.name] = {id: String(a.id), name: a.displayName || a.fullName || "", pos: (a.position && a.position.abbreviation) || "", text: String(L.leaders[0].displayValue || ""), label: String(L.displayName || L.shortDisplayName || "")};
       return o;
     }, {})
   });
@@ -924,7 +928,7 @@ function buildEst(dist, c){
   const adj = c.adj || 0, fin = r => clamp(cc(r) - adj, 0.01, 0.99), conf = fin(raw(pS));
   return {pick: c.pick, conf, lo: Math.min(conf, fin(raw(lS))), hi: Math.max(conf, fin(raw(hS))), adj, pRaw: dist.mean, pCal: pc, pk: c.pk, w: c.w, pShr: pS,
     A: c.A, Q: c.Q, u, width, rawScore: raw(pS), calibrated: !!c.confCal, calKind: c.confCal ? c.confCal.kind : null, calN: c.confCal ? c.confCal.n : 0,
-    sims: dist.n, simRate: dist.simRate == null ? null : dist.simRate, freshKnown: c.freshKnown, ageMs: c.ageMs == null ? null : c.ageMs, version: CONF_VERSION};
+    nGraded: c.nGraded, sims: dist.n, simRate: dist.simRate == null ? null : dist.simRate, freshKnown: c.freshKnown, ageMs: c.ageMs == null ? null : c.ageMs, version: CONF_VERSION};
 }
 function agreementOf(vals, line, sd, sign){
   const v = vals.filter(x => x != null && isFinite(x)); if(!v.length) return 0;
@@ -938,7 +942,7 @@ function estimatesFor(g, m, S){
   const upcoming = !g.completed && g.state === "pre" && g.fetchedAt, age = upcoming ? Math.max(0, Date.now() - g.fetchedAt) : null;
   const ctxBase = (k, pick, adv, sd, pk, priced, A) => ({adv, sd, sI: sd * 0.75 / Math.sqrt(neff), ctx: {pick, pk: pk == null ? 0.5 : pk, A,
     Q: 0.4 * sample + 0.25 * (priced ? 1 : 0.7) + 0.35 * freshOf(age), calM: S.calM[k] || null, w: S.shrinkW[k] || 0, confCal: S.confCal[k] || null,
-    freshKnown: age != null, ageMs: age, adj: S.adj[k] || 0}});
+    freshKnown: age != null, ageMs: age, adj: S.adj[k] || 0, nGraded: S.est[k] ? S.est[k].y.length : 0}});
   const out = {}, specs = {};
   const mi = m.miMargin != null ? m.miMargin : m.margin;
   { const home = m.winner === "home", dv = devig(mk.mlHome, mk.mlAway), pkH = dv ? dv.a : null;
@@ -1580,7 +1584,7 @@ function meter(g){
 }
 const pill = r => r ? `<span class="pill ${r}">${r === "W" ? "Win" : r === "L" ? "Loss" : "Push"}</span>` : "";
 
-function whyHtml(g){
+function whyHtml(g, inner){
   const m = g.m, mx = g.mx, mk = g.market, rec = ARCHIVE[g.id], q = g.q || {ok: false, reasons: []};
   const when = iso => new Date(iso).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"});
   const P = p => p == null ? "-" : Math.round(p * 100) + "%";
@@ -1661,7 +1665,8 @@ function whyHtml(g){
   out.push(sec("Missing or stale information", `<p>${miss.map(esc).join("</p><p>")}</p>`));
   const upd = lastUpdated ? ` (loaded ${esc(lastUpdated.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}))})` : "";
   out.push(sec("Sources", `<p><a href="${esc(API)}/scoreboard" target="_blank" rel="noopener">ESPN scoreboard</a>${upd}${LG.id !== "cfb" ? `, <a href="${esc(API)}/injuries" target="_blank" rel="noopener">ESPN injuries</a>` : ""}${LG.id === "nfl" ? `, <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>` : ""}.</p>`));
-  return `<details class="why"><summary>Details and research</summary><div class="rp">${numsHtml(g)}${meter(g)}${out.join("")}</div></details>`;
+  const body = `${numsHtml(g)}${meter(g)}${out.join("")}`;
+  return inner ? body : `<details class="why"><summary>Details and research</summary><div class="rp">${body}</div></details>`;
 }
 
 /* ---------------------------- public confidence display ---------------------------- */
@@ -1709,6 +1714,122 @@ function calibrationHtml(all){
     <div class="tablewrap" style="padding:6px 0 0"><table style="min-width:360px"><thead><tr><th>Displayed</th><th>Picks</th><th>Average shown</th><th>Won</th></tr></thead><tbody>${r.a.bins.filter(b => b.n).map(b => `<tr><td>${P(b.lo)}\u2013${P(Math.min(b.hi, 1))}</td><td>${b.n}</td><td>${P(b.avg)}</td><td>${P(b.rate)}</td></tr>`).join("") || `<tr><td colspan="4">No graded picks yet</td></tr>`}</tbody></table></div></div></div>`).join("")}`;
 }
 
+
+/* ---------------------------- readable game breakdown ---------------------------- */
+// Everything below is computed from the loaded schedule, results, ESPN team leaders, the injury feed and the model's own numbers.
+// Nothing is written by a language model, and a line only appears when the data for it exists.
+let PROF = {key: null, T: {}, ranks: {}};
+function profiles(){
+  const done = SLOTS.flatMap(s => s._games || []).filter(g => g.completed && !g.voided && g.home.score != null && g.away.score != null);
+  const key = SLOTS.length + ":" + done.length;
+  if(PROF.key === key) return PROF;
+  const T = {};
+  const add = (t, opp, home, pf, pa, date) => { const o = T[t.code] = T[t.code] || {code: t.code, games: []}; o.games.push({opp: opp.code, home, pf, pa, t: Date.parse(date)}); };
+  done.forEach(g => { add(g.home, g.away, true, g.home.score, g.away.score, g.date); add(g.away, g.home, false, g.away.score, g.home.score, g.date); });
+  Object.values(T).forEach(o => o.games.sort((a, b) => a.t - b.t));
+  const full = Object.values(T).filter(o => o.games.length >= Math.min(3, LG.minGames));
+  const sum = (a, f) => a.reduce((x, y) => x + f(y), 0), n = sum(Object.values(T), o => o.games.length);
+  PROF = {key, T, avgPF: n ? sum(Object.values(T), o => sum(o.games, x => x.pf)) / n : null, ranks: {off: {}, def: {}, size: full.length}};
+  full.slice().sort((a, b) => sum(b.games, x => x.pf) / b.games.length - sum(a.games, x => x.pf) / a.games.length).forEach((o, i) => { PROF.ranks.off[o.code] = i + 1; });
+  full.slice().sort((a, b) => sum(a.games, x => x.pa) / a.games.length - sum(b.games, x => x.pa) / b.games.length).forEach((o, i) => { PROF.ranks.def[o.code] = i + 1; });
+  return PROF;
+}
+// season-to-date numbers for one team as of a kickoff (so a finished game never uses its own result)
+function teamNow(code, kick, home){
+  const o = profiles().T[code], gs = o ? o.games.filter(x => x.t < kick) : [];
+  const avg = (a, f) => a.length ? a.reduce((x, y) => x + f(y), 0) / a.length : null;
+  const last = gs.slice(-5), venue = gs.filter(x => x.home === home);
+  const w = a => a.filter(x => x.pf > x.pa).length, l = a => a.filter(x => x.pf < x.pa).length;
+  return {gp: gs.length, w: w(gs), l: l(gs), pf: avg(gs, x => x.pf), pa: avg(gs, x => x.pa), margin: avg(gs, x => x.pf - x.pa),
+    last5: last, last5w: w(last), last5l: l(last), last5margin: avg(last, x => x.pf - x.pa), venueGp: venue.length, venueW: w(venue), venueL: l(venue),
+    venuePf: avg(venue, x => x.pf), venuePa: avg(venue, x => x.pa), rest: gs.length ? (kick - gs[gs.length - 1].t) / 864e5 : null,
+    total: avg(gs, x => x.pf + x.pa)};
+}
+function confWhy(e, k){
+  const why = [], mname = {ml: "moneyline", ats: "spread", ou: "total"}[k];
+  if(e.nGraded != null && e.nGraded < MIN_SHRINK) why.push(`Only ${e.nGraded} graded ${mname} picks exist so far. The model gets no weight against the market until it has ${MIN_SHRINK}, so this number follows the market price.`);
+  else if(e.w < 0.2) why.push(`On earlier games the model added little beyond the market's price for ${mname} bets (model weight ${e.w.toFixed(2)}), so the score stays close to the market's own estimate.`);
+  if(k !== "ml" && Math.abs(e.pk - 0.5) < 0.02) why.push(`${k === "ats" ? "Spread" : "Total"} lines are set so each side is close to a 50-50 bet. A pick against a fair line has no built-in edge, so high confidence needs a large, well-supported gap.`);
+  if(e.A < 0.6) why.push(`The three models only partly agree (agreement ${pc0(e.A)}).`);
+  if(e.width > 0.2) why.push(`The simulated range is wide (${pc0(e.lo)} to ${pc0(e.hi)}), mainly because the teams have played few games.`);
+  if(e.Q < 0.7) why.push(`Input quality is ${pc0(e.Q)}: thin sample, missing prices or older data.`);
+  if(!e.calibrated) why.push("Scores are not calibrated yet (fewer than 100 graded picks), so treat this as a cautious estimate.");
+  if(!why.length) why.push(`The calibrated probability, model agreement and data quality all support this number${e.conf >= 0.65 ? ", which is why it is relatively high" : ""}.`);
+  return why;
+}
+function breakdownHtml(g){
+  const m = g.m, mk = g.market || {}, kick = Date.parse(g.date), H = g.home, A = g.away;
+  const hs = teamNow(H.code, kick, true), as = teamNow(A.code, kick, false), pf = profiles(), has = hs.gp > 0 && as.gp > 0;
+  const f1 = v => v == null ? "n/a" : v.toFixed(1), sgn = v => v == null ? "n/a" : (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(1);
+  const rk = (c, kind) => !g.completed && pf.ranks[kind][c] ? ` (#${pf.ranks[kind][c]} of ${pf.ranks.size})` : "";
+  const rec = t => `${t.w}-${t.l}`;
+  const out = [], sec = (h, body) => `<h4>${h}</h4>${body}`;
+  const e = m.est || {}, ps = m.pickSide || m.winner, po = ps === "home" ? "away" : "home", P = ps === "home" ? H : A, O = ps === "home" ? A : H;
+  const pS = ps === "home" ? hs : as, oS = ps === "home" ? as : hs;
+  // 1. the pick in plain English
+  const lines = [];
+  lines.push(`The ratings model projects <b>${esc(A.name)} ${m.pa.toFixed(1)}, ${esc(H.name)} ${m.ph.toFixed(1)}</b> (${esc(modelLineText(g))}, total ${m.total.toFixed(1)}).`);
+  if(m.edge != null && m.pickSide) lines.push(`<b>Spread:</b> the market has ${esc(favText(teamOf(g, m.favSide).code, m.line))}. The model is ${m.edge.toFixed(1)} points away from that number, so it takes <b>${esc(pickText(g))}</b>.`);
+  else lines.push("<b>Spread:</b> no line is posted yet, so there is no spread pick.");
+  lines.push(`<b>Moneyline:</b> the model makes <b>${esc(mlPickText(g))}</b> the winner${mk.mlHome != null ? `; the market price implies ${pc0(impliedHome(mk) != null ? (m.winner === "home" ? impliedHome(mk) : 1 - impliedHome(mk)) : 0.5)} for that side` : ""}.`);
+  if(mk.total != null && m.totalPick) lines.push(`<b>Total:</b> the model projects ${m.total.toFixed(1)} against a posted ${mk.total.toFixed(1)}, which leans <b>${m.totalPick}</b>${has && hs.total != null && as.total != null ? `. For context, ${esc(H.code)} games have averaged ${f1(hs.total)} combined points and ${esc(A.code)} games ${f1(as.total)}` : ""}.`);
+  out.push(sec("The picks in plain English", `<p>${lines.join("</p><p>")}</p>`));
+  // 2. confidence, explained
+  const cl = ["ml", "ats", "ou"].filter(k => e[k]).map(k => { const x = e[k], nm = {ml: "Moneyline", ats: "Spread", ou: "Total"}[k];
+    return `<p><b>${nm}: ${pc0(x.conf)}</b> (range ${pc0(x.lo)} to ${pc0(x.hi)}). ${confWhy(x, k).map(esc).join(" ")}</p>`; });
+  out.push(sec("How confident, and why", cl.length ? cl.join("") + `<p class="note">These are estimates, not guarantees. Scores are not pushed up to look decisive: a number near 50% means the evidence does not separate the sides. The highest scores come from games where the model, the market and recent results line up, most often moneyline favorites.</p>` : `<p>No confidence score yet: the line or prices are missing.</p>`));
+  // 3. team comparison
+  if(has){
+    const row = (lab, a, h) => `<tr><td>${lab}</td><td>${a}</td><td>${h}</td></tr>`;
+    out.push(sec("Team comparison", `<div class="tablewrap" style="padding:0"><table style="min-width:420px"><thead><tr><th></th><th>${esc(A.code)} (away)</th><th>${esc(H.code)} (home)</th></tr></thead><tbody>
+      ${row("Record this season", rec(as) + `${A.rec ? " (" + esc(A.rec) + " official)" : ""}`, rec(hs) + `${H.rec ? " (" + esc(H.rec) + " official)" : ""}`)}
+      ${row("Points scored per game", f1(as.pf) + rk(A.code, "off"), f1(hs.pf) + rk(H.code, "off"))}
+      ${row("Points allowed per game", f1(as.pa) + rk(A.code, "def"), f1(hs.pa) + rk(H.code, "def"))}
+      ${row("Average margin", sgn(as.margin), sgn(hs.margin))}
+      ${row("Last 5 games", `${as.last5w}-${as.last5l}, margin ${sgn(as.last5margin)}`, `${hs.last5w}-${hs.last5l}, margin ${sgn(hs.last5margin)}`)}
+      ${row("Away / home record", as.venueGp ? `${as.venueW}-${as.venueL} on the road, ${f1(as.venuePf)} for, ${f1(as.venuePa)} against` : "no road games yet", hs.venueGp ? `${hs.venueW}-${hs.venueL} at home, ${f1(hs.venuePf)} for, ${f1(hs.venuePa)} against` : "no home games yet")}
+      ${row("Days since last game", as.rest == null ? "n/a" : f1(as.rest), hs.rest == null ? "n/a" : f1(hs.rest))}
+      ${row("Model's projected score", m.pa.toFixed(1), m.ph.toFixed(1))}
+    </tbody></table></div><p class="note">From the ${LG.name} games loaded on this page, season to date${g.completed ? ", as of kickoff" : ""}. Ranks are among teams with enough games.</p>`));
+    // 4. matchup
+    const mu = [];
+    const lgAvg = pf.avgPF;
+    const oneWay = (att, def, ats, dfs) => { if(ats.pf == null || dfs.pa == null) return; const blend = (ats.pf + dfs.pa) / 2;
+      mu.push(`<b>${esc(att.code)} offense vs ${esc(def.code)} defense:</b> ${esc(att.code)} scores ${f1(ats.pf)} a game and ${esc(def.code)} allows ${f1(dfs.pa)}${lgAvg ? ` (league average ${f1(lgAvg)})` : ""}. Splitting the two gives about ${f1(blend)} points; the model projects ${(att === A ? m.pa : m.ph).toFixed(1)}.`); };
+    oneWay(A, H, as, hs); oneWay(H, A, hs, as);
+    if(as.venuePf != null && hs.venuePa != null && as.venueGp >= 2 && hs.venueGp >= 2) mu.push(`<b>Road vs home splits:</b> ${esc(A.code)} scores ${f1(as.venuePf)} on the road; ${esc(H.code)} allows ${f1(hs.venuePa)} at home.`);
+    if(as.total != null && hs.total != null && mk.total != null) mu.push(`<b>Pace and scoring environment:</b> combined scoring in ${esc(A.code)} games averages ${f1(as.total)} and in ${esc(H.code)} games ${f1(hs.total)}; the market total is ${mk.total.toFixed(1)}.`);
+    out.push(sec("How the teams match up", `<p>${mu.join("</p><p>")}</p>`));
+  } else out.push(sec("Team comparison", `<p>Not enough games have been played in the loaded data to compare these teams (needs at least one game each). The projection leans on ratings that are still settling.</p>`));
+  // 5. players
+  const ld = t => { const L = Object.values(t.leaders || {}).filter(x => x && x.text); return L.length ? L.map(x => `${esc(x.label || "")}: <b>${esc(x.name)}</b>${x.pos ? " (" + esc(x.pos) + ")" : ""}, ${esc(x.text)}`).join("<br>") : ""; };
+  const inj = t => { const a = (INJ[t.name] || []).filter(i => /out|injured reserve|^ir$|doubtful|questionable|day/i.test(String(i.status || ""))).slice(0, 6); return a.length ? a.map(i => `${esc(i.pos || "?")} ${esc(i.name)} (${esc(i.status)})`).join(", ") : ""; };
+  const pl = [A, H].map(t => { const l = ld(t), i = inj(t); return `<p><b>${esc(t.name)}</b></p>${l ? `<p>${l}</p>` : `<p class="note">ESPN lists no team leaders for this game yet.</p>`}${Object.keys(INJ).length ? `<p>${i ? "Injury report: " + i : "No injury-report entries for this team."}</p>` : `<p class="note">The injury feed is unavailable.</p>`}`; });
+  out.push(sec("Key players and availability", pl.join("") + `<p class="note">Leaders are ESPN's season leaders for each team. Individual player stats are not a model input: the ratings model works from team scoring only${LG.id === "nfl" ? ", plus the experimental injury adjustment shown below" : ""}. Prop-specific numbers are in the Player props view.</p>`));
+  // 6. reasons for and against
+  const fors = [], against = [], cmp = (lab, a, b, fmt, edge, hi) => { if(a == null || b == null) return; const d = a - b; if(Math.abs(d) < edge) return; ((d > 0) === hi ? fors : against).push(`${lab}: ${esc(P.code)} ${fmt(a)} vs ${esc(O.code)} ${fmt(b)}`); };
+  if(has){
+    cmp("Average margin", pS.margin, oS.margin, sgn, 1.5, true);
+    cmp("Last 5 margin", pS.last5margin, oS.last5margin, sgn, 3, true);
+    cmp("Points scored per game", pS.pf, oS.pf, f1, 2, true);
+    cmp("Points allowed per game (lower is better)", pS.pa, oS.pa, f1, 2, false);
+    cmp("Days of rest", pS.rest, oS.rest, f1, 1, true);
+  }
+  if(m.pickSide) fors.push(`Model gap: the model sits ${m.edge.toFixed(1)} points from the market line on ${esc(pickText(g))}`);
+  if(g.mx && g.mx.factors) g.mx.factors.filter(f => f.kind === "margin").forEach(f => { (f.side === ps ? fors : against).push(`${esc(f.label)} (experimental, ${f.pts.toFixed(1)} pts): ${esc(f.note || "")}`); });
+  if(g.mx && m.pickSide && g.mx.margin != null && mk.homeLine != null){ const L = -mk.homeLine, side = pickSpread(g.mx.margin, mk.homeLine); if(side && side.side !== m.pickSide) against.push("The experimental model (adds rest, travel and recent form) lands on the other side of the line"); }
+  if(m.gamesH < LG.minGames || m.gamesA < LG.minGames) against.push(`Thin sample: a team has fewer than ${LG.minGames} games in this data`);
+  if(e.ats && e.ats.A < 0.6) against.push("The three models only partly agree on the spread");
+  if(LG.id === "nfl" && INJ[O.name]){ const h = injuryHit(O.name); if(h.pts >= 0.5) fors.push(`${esc(O.code)} injuries: ${esc(h.note)}`); const h2 = injuryHit(P.name); if(h2.pts >= 0.5) against.push(`${esc(P.code)} injuries: ${esc(h2.note)}`); }
+  out.push(sec(`Reasons for ${esc(P.name)}`, fors.length ? `<ul class="rl">${fors.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p>No single factor stands out beyond the model's own projection.</p>`));
+  out.push(sec(`Reasons against, and what could go wrong`, `<ul class="rl">${against.concat([`Every number here is an estimate. Single games swing by ${(m.sdM || LG.sd).toFixed(0)} points either way, which is why even a good pick loses often.`]).map(x => `<li>${x}</li>`).join("")}</ul>`));
+  // 7. conditions
+  const cond = []; if(g.venue) cond.push(esc(g.venue) + (g.neutral ? " (neutral site)" : ""));
+  if(g.weather) cond.push(`Forecast ${Math.round(g.weather.temp)}\u00b0F, ${Math.round(g.weather.wind)} mph wind${g.weather.snow ? ", snow" : g.weather.precip >= 0.02 ? ", rain" : ""}`);
+  if(cond.length) out.push(sec("Conditions", `<p>${cond.join(". ")}.</p>`));
+  return `<div class="bd">${out.join("")}</div>`;
+}
+
 const fmtEV = v => `${v >= 0 ? "+" : "\u2212"}${Math.abs(v * 100).toFixed(1)}%`;
 function spreadBlock(g){
   const m = g.m, q = g.q || {ok: false, reasons: []}, ec = pickEconomics(g).spread;
@@ -1746,7 +1867,7 @@ function card(g){
         <div><div class="l">Projected winner</div><div class="v small">${esc(mlPickText(g))}${pill(m.ml)}</div><div class="sub">Model ${(m.winProb * 100).toFixed(0)}% before calibration</div>${estLine(g, "ml")}</div>
       </div></div>
     </div>
-    <div class="cdetails">${whyHtml(g)}</div>
+    <div class="cdetails"><details class="why"><summary>Full game breakdown: stats, matchup, players and reasons</summary><div class="rp">${breakdownHtml(g)}<details class="tech"><summary>Technical model details</summary><div class="rp">${whyHtml(g, true)}</div></details></div></details></div>
   </article>`;
 }
 
@@ -1754,7 +1875,9 @@ function visible(){
   let list = GAMES.filter(g => (dayFilter === "All" || dayName(g.date) === dayFilter) && (!edgeOnly || (g.m.edge || 0) >= LG.edgeMin)
     && (!rankedOnly || g.home.rank || g.away.rank)
     && (!searchText || (g.home.name + " " + g.away.name + " " + g.home.code + " " + g.away.code).toLowerCase().includes(searchText)));
-  if(sortBy === "edge") list.sort((a,b) => (b.m.edge ?? -1) - (a.m.edge ?? -1));
+  const topConf = g => Math.max(0, ...["ml", "ats", "ou"].map(k => g.m.est && g.m.est[k] ? g.m.est[k].conf : 0));
+  if(sortBy === "conf") list.sort((a,b) => topConf(b) - topConf(a));
+  else if(sortBy === "edge") list.sort((a,b) => (b.m.edge ?? -1) - (a.m.edge ?? -1));
   else list.sort((a,b) => new Date(a.date) - new Date(b.date));
   return list;
 }
@@ -1772,8 +1895,8 @@ function renderGamesInner(){
   const list = visible(), el = document.getElementById("games");
   if(!GAMES.length){ el.innerHTML = `<p class="empty">No games are scheduled for this week.</p>`; return; }
   if(!list.length){ el.innerHTML = `<p class="empty">No games match these filters. Clear the filters or choose another day.</p>`; return; }
-  if(sortBy === "edge"){
-    el.innerHTML = `<section class="day"><h3>Ranked by edge <small>${list.length} games</small></h3>${list.map(card).join("")}</section>`;
+  if(sortBy === "edge" || sortBy === "conf"){
+    el.innerHTML = `<section class="day"><h3>Ranked by ${sortBy === "conf" ? "confidence" : "edge"} <small>${list.length} games</small></h3>${list.map(card).join("")}</section>`;
     return;
   }
   const groups = new Map();
