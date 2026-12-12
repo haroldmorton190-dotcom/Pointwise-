@@ -14,16 +14,17 @@ const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * 
 const toAm = p => p >= 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
 
 // marketNoise: how far the posted line is from the truth (points). Small = efficient market, large = beatable market.
-function world(seed, marketNoise, seasons){
-  const r = rng(seed), teams = Array.from({length: 32}, (_, i) => ({code: "T" + String(i).padStart(2, "0"), name: "Team " + i, off: normal(r) * 3.2, def: normal(r) * 3.2}));
+function world(seed, marketNoise, seasons, hfaSD){
+  const r = rng(seed), teams = Array.from({length: 32}, (_, i) => ({code: "T" + String(i).padStart(2, "0"), name: "Team " + i, off: normal(r) * 3.2, def: normal(r) * 3.2, he: 0, re: 0}));
+  teams.forEach(t => { t.he = (hfaSD || 0) * normal(r); t.re = (hfaSD || 0) * normal(r); });   // true team-specific home edge and road edge (0 unless hfaSD is set)
   const slots = []; let id = 1, day = Date.parse("2022-09-08T17:00:00Z");
   for(let s = 0; s < seasons; s++) for(let w = 0; w < 17; w++){
     const order = teams.map(t => t).sort(() => r() - 0.5), games = [];
     for(let i = 0; i < 32; i += 2){
       const h = order[i], a = order[i + 1];
       const mh = 22.5 + 1 + h.off + a.def, ma = 22.5 - 1 + a.off + h.def;       // true expected points
-      const margin = mh - ma, total = mh + ma;
-      const hs = Math.max(0, Math.round(mh + normal(r) * 7.2)), as = Math.max(0, Math.round(ma + normal(r) * 7.2));
+      const margin = mh - ma + h.he - a.re, total = mh + ma;
+      const hs = Math.max(0, Math.round(mh + (h.he - a.re) / 2 + normal(r) * 7.2)), as = Math.max(0, Math.round(ma - (h.he - a.re) / 2 + normal(r) * 7.2));
       const line = Math.round((margin + normal(r) * marketNoise) * 2) / 2, tl = Math.round((total + normal(r) * marketNoise) * 2) / 2;
       const pHome = Phi((line) / 13.4), hold = 1.045, a1 = pHome * hold, b1 = (1 - pHome) * hold;
       games.push({id: String(id++), fetchedAt: 0, date: new Date(day).toISOString(), state: "post", completed: true, voided: false, neutral: false, venue: "", detail: "Final",

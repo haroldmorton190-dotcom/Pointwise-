@@ -134,7 +134,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   await delay(30); await I.T.load(true); await delay(200);
   check("duplicate events are dropped (2 unique games in week 2)", I.T.GAMES.length === 2, I.T.GAMES.map(g => g.id).join(","));
   const arch1 = JSON.parse(I.mem["pw2:archive:nfl"] || "{}");
-  check("pregame prediction archived for the real upcoming game", !!arch1["201"] && arch1["201"].modelVersion === "nfl-ratings-1.0");
+  check("pregame prediction archived for the real upcoming game", !!arch1["201"] && arch1["201"].modelVersion === "nfl-ratings-1.1");
   check("postponed game is not archived", !arch1["202"]);
   check("archive record keeps the line, timestamp and picks", arch1["201"] && arch1["201"].market.homeLine === -2.5 && !!arch1["201"].predictedAt && !!arch1["201"].baseline);
   const frozen = JSON.stringify(arch1["201"]);
@@ -232,7 +232,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("NBA: default view is today's slate or the next game day", NB.T.SLOTS[NB.T.SELIDX].day >= new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"}));
   check("NBA: only NBA content is shown", /Boston Celtics/.test(NB.g("games").innerHTML) && !/Chiefs|Ohio State/.test(NB.g("games").innerHTML + NB.g("plays").innerHTML));
   check("NBA: results heading and archive are NBA-specific", /NBA results/.test(NB.g("recTitle").textContent) && !!NB.mem["pw2:archive:nba"] && !NB.mem["pw2:archive:nfl"]);
-  check("NBA: archive records carry the NBA model version", Object.values(JSON.parse(NB.mem["pw2:archive:nba"])).every(r => r.modelVersion === "nba-ratings-1.0" && r.league === "nba") || Object.keys(JSON.parse(NB.mem["pw2:archive:nba"])).length === 0);
+  check("NBA: archive records carry the NBA model version", Object.values(JSON.parse(NB.mem["pw2:archive:nba"])).every(r => r.modelVersion === "nba-ratings-1.1" && r.league === "nba") || Object.keys(JSON.parse(NB.mem["pw2:archive:nba"])).length === 0);
   const nbaUp = NB.T.GAMES.find(g => g.id === "n3");
   check("NBA: back-to-back rest penalty appears in the experimental model", !!nbaUp && nbaUp.mx.factors.some(f => f.label === "Rest"), nbaUp && JSON.stringify(nbaUp.mx.factors));
   check("NBA: ratings-only headline model ignores the experimental adjustment", !!nbaUp && nbaUp.m.factors.length === 0);
@@ -394,7 +394,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("CFB shows only college games", /Ohio State/.test(I.g("games").innerHTML) && !/Chiefs|Bills/.test(I.g("games").innerHTML + I.g("plays").innerHTML));
   const archKeys = Object.keys(I.mem).filter(k => k.startsWith("pw2:archive:"));
   check("CFB archive is stored separately from NFL", archKeys.includes("pw2:archive:cfb") && JSON.parse(I.mem["pw2:archive:cfb"])["902"] && !JSON.parse(I.mem["pw2:archive:nfl"])["902"]);
-  check("CFB uses its own model version", JSON.parse(I.mem["pw2:archive:cfb"])["902"].modelVersion === "cfb-ratings-1.0");
+  check("CFB uses its own model version", JSON.parse(I.mem["pw2:archive:cfb"])["902"].modelVersion === "cfb-ratings-1.1");
   check("CFB results heading is college-specific", /College football results/.test(I.g("recTitle").textContent));
   I.T.switchLeague("nfl"); await delay(400);
   check("back on NFL, no college content remains", /Chiefs|Bills/.test(I.g("games").innerHTML) && !/Ohio State/.test(I.g("games").innerHTML));
@@ -525,6 +525,17 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("R9 release rule: higher scores without better calibration or CLV are rejected", !CT.compareRelease({meanConf: 0.6, ece: 0.02}, {meanConf: 0.66, ece: 0.03}).accept);
   check("R9 release rule: higher scores that improve calibration are accepted, lower scores are accepted", CT.compareRelease({meanConf: 0.6, ece: 0.04}, {meanConf: 0.62, ece: 0.02}).accept && CT.compareRelease({meanConf: 0.6, ece: 0.04}, {meanConf: 0.55, ece: 0.05}).accept);
   check("R9 release rule: higher scores with better closing-line value are accepted", CT.compareRelease({meanConf: 0.6, ece: 0.02, clv: 0.1}, {meanConf: 0.62, ece: 0.03, clv: 0.4}).accept);
+
+  // ---------- team home and road splits ----------
+  const rmseOf = (slots, from) => { let s = 0, n = 0; slots.slice(from).forEach(sl => sl.forEach(g => { if (g.m) { const e = g.home.score - g.away.score - g.m.margin; s += e * e; n++; } })); return Math.sqrt(s / n); };
+  const runSplit = (hfaSD, on) => { const sbs = SN.makeSandbox(SN.loadPageScript(path.join(__dirname, "index.html")), "nfl", async () => { throw new Error("no net"); }); sbs.T.setLeague("nfl"); sbs.T.LG.splits = on; const sl = SB.world(77, 2, 6, hfaSD); sbs.T.runModel(sl); return {sl, rmse: rmseOf(sl, 40), adj: sl.slice(40).flat().reduce((a, g) => a + Math.abs(g.m.split.adj), 0) / sl.slice(40).flat().length}; };
+  const noTrue = runSplit(0, true), noTrueOff = runSplit(0, false), bigTrue = runSplit(3, true), bigTrueOff = runSplit(3, false);
+  check("home/road splits: when teams do not really differ the adjustment stays tiny", noTrue.adj < 0.35, String(noTrue.adj));
+  check("home/road splits: and it does not make the projection worse", noTrue.rmse <= noTrueOff.rmse * 1.003, `${noTrue.rmse} vs ${noTrueOff.rmse}`);
+  check("home/road splits: when teams really do differ the model finds it and projects better", bigTrue.adj > noTrue.adj * 2 && bigTrue.rmse < bigTrueOff.rmse * 0.995, `${bigTrue.rmse} vs ${bigTrueOff.rmse}`);
+  check("home/road splits: can be switched off and then add nothing", bigTrueOff.adj === 0);
+  const neutralG = bigTrue.sl[50][0]; 
+  check("home/road splits: use only earlier games (rewriting later results changes no earlier adjustment)", (() => { const a = SB.world(9, 2, 3, 3), b = JSON.parse(JSON.stringify(a)); b.slice(30).forEach(sl => sl.forEach(g => { g.home.score += 20; })); const s1 = SN.makeSandbox(SN.loadPageScript(path.join(__dirname, "index.html")), "nfl", async () => { throw 1; }), s2 = SN.makeSandbox(SN.loadPageScript(path.join(__dirname, "index.html")), "nfl", async () => { throw 1; }); s1.T.setLeague("nfl"); s2.T.setLeague("nfl"); s1.T.runModel(a); s2.T.runModel(b); return a.slice(0, 31).every((sl, i) => sl.every((g, j) => g.m.split.adj === b[i][j].m.split.adj)); })());
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

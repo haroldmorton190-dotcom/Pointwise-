@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 18) ===== */
+/* ===== modern theme (build 19) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -419,7 +419,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 18</span>
+    <span>Information and entertainment only &#183; build 19</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -768,8 +768,8 @@ function factors(g, S){
 }
 
 /* ---------------------------- model: pure pick and grading rules (covered by the test file) ---------------------------- */
-const MODEL_VERSION = {nfl: "nfl-ratings-1.0", cfb: "cfb-ratings-1.0", nba: "nba-ratings-1.0", ncaab: "ncaab-ratings-1.0"};            // makes the headline picks
-const EXP_VERSION = {nfl: "nfl-adjusted-0.1", cfb: "cfb-adjusted-0.1", nba: "nba-adjusted-0.1", ncaab: "ncaab-adjusted-0.1"};          // research only, not used for picks
+const MODEL_VERSION = {nfl: "nfl-ratings-1.1", cfb: "cfb-ratings-1.1", nba: "nba-ratings-1.1", ncaab: "ncaab-ratings-1.1"};            // makes the headline picks
+const EXP_VERSION = {nfl: "nfl-adjusted-0.2", cfb: "cfb-adjusted-0.2", nba: "nba-adjusted-0.2", ncaab: "ncaab-adjusted-0.2"};          // research only, not used for picks
 const MIN_CAL = 100;   // graded games needed before a probability may be called calibrated
 const MIN_SD = 40;     // graded games needed before measured error replaces the assumed spread
 
@@ -1035,17 +1035,41 @@ function gameConfidence(g){
 /* ---------------------------- model: ratings engine ---------------------------- */
 // Two runs over the same games: the headline model (ratings only) and an experimental one that adds the
 // hand-set schedule, weather and injury adjustments. Each run only uses games played before each week.
+
+/* ---------------------------- team-specific home and road splits (shrunk) ----------------------------
+   Each team's home edge is the average amount it beat the ratings-only prediction at home; its road edge is the same on the road.
+   Raw averages over a handful of games are mostly noise, so each is shrunk toward zero: edge = sum / (games + K), where
+   K = (margin error variance) / (variance of TRUE team home edges). That variance is estimated from the league's own games
+   each slate (spread of team averages minus the spread expected from noise alone). If teams do not really differ, it is
+   estimated near zero, K becomes huge and the adjustment vanishes. Neutral-site games are skipped. */
+function splitPrior(S){
+  const sig2 = (S.sdM || LG.sd) * (S.sdM || LG.sd), out = {H: Infinity, R: Infinity, tauH: 0, tauR: 0};
+  [["H", S.hv.sH, S.hv.nH, "tauH"], ["R", S.hv.sR, S.hv.nR, "tauR"]].forEach(([k, sum, n, tk]) => {
+    const T = Object.keys(n).filter(c => n[c] >= 4); if(T.length < 10) return;
+    const mu = T.map(c => sum[c] / n[c]), w = T.map(c => n[c]), tw = w.reduce((a, b) => a + b, 0), mbar = mu.reduce((a, v, i) => a + v * w[i], 0) / tw;
+    const obs = mu.reduce((a, v) => a + (v - mbar) * (v - mbar), 0) / (T.length - 1), noise = T.reduce((a, c) => a + sig2 / n[c], 0) / T.length, tau2 = obs - noise - obs * Math.sqrt(2 / (T.length - 1));   // minus one standard error of the variance estimate, so noise is not mistaken for a real effect
+    if(tau2 > 1e-6){ out[k] = sig2 / tau2; out[tk] = Math.sqrt(tau2); }
+  });
+  return out;
+}
+function splitAdj(g, S){
+  if(g.neutral || LG.splits === false || !S.hvK) return {adj: 0, he: 0, re: 0};
+  const h = g.home.code, a = g.away.code, K = S.hvK;
+  const he = K.H === Infinity ? 0 : (S.hv.sH[h] || 0) / ((S.hv.nH[h] || 0) + K.H), re = K.R === Infinity ? 0 : (S.hv.sR[a] || 0) / ((S.hv.nR[a] || 0) + K.R);
+  return {adj: he - re, he, re, tauH: K.tauH, tauR: K.tauR, nH: S.hv.nH[h] || 0, nR: S.hv.nR[a] || 0};
+}
 function predict(g, S, mu, key, useFactors, kMI){
   const o = t => S.off[t] || 0, d = t => S.def[t] || 0;
   const hfa = g.neutral ? 0 : HFA;
-  let ph = mu + hfa/2 + o(g.home.code) + d(g.away.code);
-  let pa = mu - hfa/2 + o(g.away.code) + d(g.home.code);
+  const sp = splitAdj(g, S);
+  let ph = mu + hfa/2 + sp.adj/2 + o(g.home.code) + d(g.away.code);
+  let pa = mu - hfa/2 - sp.adj/2 + o(g.away.code) + d(g.home.code);
   const baseMargin = ph - pa;
   const F = useFactors ? factors(g, S) : {margin: 0, total: 0, list: []};
   ph = Math.max(3, ph + F.margin/2 + F.total/2);
   pa = Math.max(3, pa - F.margin/2 + F.total/2);
   const margin = ph - pa, sdM = S.sdM, sdT = S.sdT;
-  const m = {ph, pa, margin, total: ph + pa, baseMargin, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
+  const m = {ph, pa, margin, total: ph + pa, baseMargin, split: sp, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
     gamesH: S.n[g.home.code] || 0, gamesA: S.n[g.away.code] || 0,
     streak: {home: strk(S, g.home.code), away: strk(S, g.away.code)}};
   m.pHome = cdf(margin / sdM);
@@ -1092,6 +1116,11 @@ function learn(g, S, key){
   S.n[h] = (S.n[h] || 0) + 1;  S.n[a] = (S.n[a] || 0) + 1;
   S.sum += g.home.score + g.away.score;  S.cnt += 2;
   const kick = new Date(g.date).getTime(), actual = g.home.score - g.away.score, miss = actual - m.margin;
+  if(!g.neutral){                                      // how far the ratings-only prediction (before any split) missed at home and on the road
+    const r0 = actual - (m.baseMargin - (m.split ? m.split.adj : 0));
+    S.hv.sH[h] = (S.hv.sH[h] || 0) + r0; S.hv.nH[h] = (S.hv.nH[h] || 0) + 1;
+    S.hv.sR[a] = (S.hv.sR[a] || 0) - r0; S.hv.nR[a] = (S.hv.nR[a] || 0) + 1;
+  }
   S.last[h] = kick; S.last[a] = kick;
   (S.form[h] = S.form[h] || []).push(miss);  (S.form[a] = S.form[a] || []).push(-miss);
   const bump = (c, v) => { const t = v > 0 ? "W" : v < 0 ? "L" : "T", cur = S.str[c]; S.str[c] = cur && cur.t === t ? {t, n: cur.n + 1} : {t, n: 1}; };
@@ -1144,12 +1173,13 @@ function qualify(g){
 function runModel(slotGames){
   const run = (key, useFactors) => {
     const S = {off:{}, def:{}, n:{}, sum:0, cnt:0, last:{}, form:{}, str:{}, resM:[], resT:[], k:{x2:0, xy:0, n:0}, calP:[], calY:[], platt:null,
-      est:{}, calM:{}, shrinkW:{}, confCal:{}, adj:{}};
+      est:{}, calM:{}, shrinkW:{}, confCal:{}, adj:{}, hv:{sH:{}, nH:{}, sR:{}, nR:{}}, hvK:null};
     slotGames.forEach(games => {
       const mu = S.cnt >= LG.muMin ? S.sum / S.cnt : BASE_MU;
       S.sdM = S.resM.length >= MIN_SD ? rmse(S.resM) : LG.sd;          // measured on earlier weeks, else assumed
       S.sdT = S.resT.length >= MIN_SD ? rmse(S.resT) : LG.sdTotal;
       S.platt = S.calP.length >= MIN_CAL ? fitPlatt(S.calP, S.calY) : null;
+      S.hvK = splitPrior(S);
       ["ml", "ats", "ou"].forEach(k => {                        // every fit uses only picks that were graded before this slate
         const E = S.est[k];
         S.calM[k] = E ? fitCalibrator(E.pr, E.y) : null;
@@ -1852,6 +1882,9 @@ function breakdownHtml(g){
   const cl = ["ml", "ats", "ou"].filter(k => e[k]).map(k => { const x = e[k], nm = {ml: "Moneyline", ats: "Spread", ou: "Total"}[k];
     return `<p><b>${nm}: ${pc0(x.conf)}</b> (range ${pc0(x.lo)} to ${pc0(x.hi)}). ${confWhy(x, k).map(esc).join(" ")}</p>`; });
   out.push(sec("How confident, and why", cl.length ? cl.join("") + `<p class="note">These are estimates, not guarantees. Scores are not pushed up to look decisive: a number near 50% means the evidence does not separate the sides. The highest scores come from games where the model, the market and recent results line up, most often moneyline favorites.</p>` : `<p>No confidence score yet: the line or prices are missing.</p>`));
+  const sp = m.split, spLine = !sp ? "" : (Math.abs(sp.he) + Math.abs(sp.re) >= 0.05
+    ? `<p><b>Home and road splits are in the projection:</b> ${esc(H.code)} at home ${sp.he >= 0 ? "+" : "\u2212"}${Math.abs(sp.he).toFixed(1)} and ${esc(A.code)} on the road ${sp.re >= 0 ? "+" : "\u2212"}${Math.abs(sp.re).toFixed(1)} points beyond a typical team, shrunk to match how much real team-to-team difference the data shows (estimated spread of true home edges ${sp.tauH.toFixed(1)} points, road ${sp.tauR.toFixed(1)}). Games counted: ${sp.nH} home for ${esc(H.code)}, ${sp.nR} road for ${esc(A.code)}.</p>`
+    : `<p><b>Home and road splits:</b> the model checks each team's results at home and on the road against what its ratings predicted. ${sp.tauH > 0 || sp.tauR > 0 ? "So far the extra effect for these two teams is under 0.05 points." : "So far the league's games show no real team-to-team difference in home advantage beyond the standard home-field value, so the adjustment is zero. A good home record mostly reflects a good team, which the ratings already count."}</p>`);
   // 3. team comparison
   if(has){
     const row = (lab, a, h) => `<tr><td>${lab}</td><td>${a}</td><td>${h}</td></tr>`;
@@ -1873,7 +1906,7 @@ function breakdownHtml(g){
     oneWay(A, H, as, hs); oneWay(H, A, hs, as);
     if(as.venuePf != null && hs.venuePa != null && as.venueGp >= 2 && hs.venueGp >= 2) mu.push(`<b>Road vs home splits:</b> ${esc(A.code)} scores ${f1(as.venuePf)} on the road; ${esc(H.code)} allows ${f1(hs.venuePa)} at home.`);
     if(as.total != null && hs.total != null && mk.total != null) mu.push(`<b>Pace and scoring environment:</b> combined scoring in ${esc(A.code)} games averages ${f1(as.total)} and in ${esc(H.code)} games ${f1(hs.total)}; the market total is ${mk.total.toFixed(1)}.`);
-    out.push(sec("How the teams match up", `<p>${mu.join("</p><p>")}</p>`));
+    out.push(sec("How the teams match up", `<p>${mu.join("</p><p>")}</p>${spLine}`));
   } else out.push(sec("Team comparison", `<p>Not enough games have been played in the loaded data to compare these teams (needs at least one game each). The projection leans on ratings that are still settling.</p>`));
   // 5. players
   const ld = t => { const L = Object.values(t.leaders || {}).filter(x => x && x.text); return L.length ? L.map(x => `${esc(x.label || "")}: <b>${esc(x.name)}</b>${x.pos ? " (" + esc(x.pos) + ")" : ""}, ${esc(x.text)}`).join("<br>") : ""; };
