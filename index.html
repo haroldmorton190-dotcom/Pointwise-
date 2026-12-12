@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 14) ===== */
+/* ===== modern theme (build 15) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -323,6 +323,20 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 .field.court .fdl{background:#0F1B15;box-shadow:0 0 12px rgba(0,0,0,.45)}
 .field.court .fdl b{background:#0F1B15;color:#fff}
 .field.court .mkt{border-color:#0F1B15}
+
+.tcard .tbody{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:14px 18px}
+.tnums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tnums div{font-size:12px;color:#5A6B61}
+.tnums b{display:block;font-size:22px;color:#14201A;font-weight:800;letter-spacing:-.02em}
+.tnums b.hi{color:var(--brand-d)}
+.tpick{background:var(--ink);color:#fff;border-radius:14px;border-top:3px solid var(--gold);padding:12px 14px;display:grid;gap:4px;align-content:center}
+.tpick .l{font-size:12px;color:#A9C3B3}.tpick .v{font-size:22px;font-weight:800;line-height:1.1}.tpick .v.flag{color:var(--gold)}.tpick .v.small{font-size:17px}.tpick .sub{font-size:12.5px;color:#C6DACE}
+.tcard details.tdet{padding:0 18px 12px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.tcard .tbody{grid-template-columns:1fr}}
+
+.chip{position:relative;overflow:hidden}
+.chip img.logo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;border-radius:inherit}
+.ez img.ezlogo{width:80%;max-width:44px;max-height:44px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
@@ -334,6 +348,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
       <a href="#nfl" id="tabNFL" role="tab" data-sport="nfl" aria-current="page">NFL</a>
       <a href="#cfb" id="tabCFB" role="tab" data-sport="cfb">CFB</a>
       <a href="#nba" id="tabNBA" role="tab" data-sport="nba">NBA</a>
+      <a href="#ncaab" id="tabNCAAB" role="tab" data-sport="ncaab">CBB</a>
     </nav>
   </div>
 </header>
@@ -392,7 +407,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 14</span>
+    <span>Information and entertainment only &#183; build 15</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -416,8 +431,11 @@ const LEAGUES = {
   cfb: {id:"cfb", name:"College football", path:"football/college-football", q:"&groups=80", limit:300, maxWeek:15, hfa:2.5, sd:16.5, mu:28, muMin:120, cap:24,
         edgeMin:3, sdTotal:13.5, minGames:3, meterHi:35, edgeScale:12, po:{1:"Bowls and playoff"}, poWeeks:[1]},
   nba: {id:"nba", name:"NBA", path:"basketball/nba", q:"", limit:300, daily:true, maxWeek:0, hfa:2.3, sd:12.0, mu:114, muMin:60, cap:25,
-        edgeMin:2.5, sdTotal:17.5, minGames:10, meterHi:20, edgeScale:8, po:{}, poWeeks:[]}
+        edgeMin:2.5, sdTotal:17.5, minGames:10, meterHi:20, edgeScale:8, po:{}, poWeeks:[], totals:true, totEdgeMin:4.5},
+  ncaab: {id:"ncaab", name:"College basketball", path:"basketball/mens-college-basketball", q:"&groups=50", limit:300, daily:true, maxWeek:0, hfa:3.4, sd:11.0, mu:72, muMin:200, cap:22,
+        edgeMin:3, sdTotal:15.5, minGames:8, meterHi:20, edgeScale:8, po:{}, poWeeks:[], totals:true, totEdgeMin:5.5}
 };
+const isHoops = () => LG.id === "nba" || LG.id === "ncaab";
 let LG = LEAGUES.nfl;
 let API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 let HFA = 2.0, SD = 13.4, BASE_MU = 22.5;
@@ -521,7 +539,8 @@ function parseEvent(ev){
   const a = comp.competitors.find(c => c.homeAway === "away");
   if(!h || !a) return null;
   const side = c => ({
-    code: c.team.abbreviation, tid: c.team.id, name: c.team.displayName,
+    code: c.team.abbreviation, tid: c.team.id,
+    logo: (/^https:\/\//.test(c.team.logo || "") ? c.team.logo : ((c.team.logos && c.team.logos[0] && /^https:\/\//.test(c.team.logos[0].href || "")) ? c.team.logos[0].href : "")), name: c.team.displayName,
     color: c.team.color ? "#" + c.team.color : "#333333",
     score: (c.score != null && c.score !== "") ? Number(c.score) : null,
     rec: ((c.records || []).find(r => r.type === "total" || r.name === "overall") || (c.records || [])[0] || {}).summary || "",
@@ -695,7 +714,7 @@ function factors(g, S){
   // rest and bye weeks
   const rd = c => S.last[c] ? (kick - S.last[c]) / 864e5 : null;
   const dH = rd(g.home.code), dA = rd(g.away.code);
-  const rp = d => d == null ? 0 : LG.id === "nba" ? (d < 1.6 ? -1.5 : d >= 3 ? 0.5 : 0) : clamp((d - 7) * 0.35, -1, 1);   // NBA: back-to-back penalty (hand-set)
+  const rp = d => d == null ? 0 : isHoops() ? (d < 1.6 ? -1.5 : d >= 3 ? 0.5 : 0) : clamp((d - 7) * 0.35, -1, 1);   // NBA: back-to-back penalty (hand-set)
   if(dH != null && dA != null){
     const diff = rp(dH) - rp(dA), dd = d => d >= 12 ? "off a bye" : Math.round(d) + " days";
     team(diff >= 0 ? "home" : "away", "Rest", Math.abs(diff), `${g.home.code} ${dd(dH)}, ${g.away.code} ${dd(dA)}`);
@@ -737,8 +756,8 @@ function factors(g, S){
 }
 
 /* ---------------------------- model: pure pick and grading rules (covered by the test file) ---------------------------- */
-const MODEL_VERSION = {nfl: "nfl-ratings-1.0", cfb: "cfb-ratings-1.0", nba: "nba-ratings-1.0"};            // makes the headline picks
-const EXP_VERSION = {nfl: "nfl-adjusted-0.1", cfb: "cfb-adjusted-0.1", nba: "nba-adjusted-0.1"};          // research only, not used for picks
+const MODEL_VERSION = {nfl: "nfl-ratings-1.0", cfb: "cfb-ratings-1.0", nba: "nba-ratings-1.0", ncaab: "ncaab-ratings-1.0"};            // makes the headline picks
+const EXP_VERSION = {nfl: "nfl-adjusted-0.1", cfb: "cfb-adjusted-0.1", nba: "nba-adjusted-0.1", ncaab: "ncaab-adjusted-0.1"};          // research only, not used for picks
 const MIN_CAL = 100;   // graded games needed before a probability may be called calibrated
 const MIN_SD = 40;     // graded games needed before measured error replaces the assumed spread
 
@@ -1137,8 +1156,8 @@ function fieldHtml(g){
   const m = g.m, pHome = m.winner === "home" ? m.winProb : 1 - m.winProb, mkt = impliedHome(g.market);
   const x = v => (clamp(v, 0.03, 0.97) * 100).toFixed(1);
   const lead = m.winner === "home" ? g.home : g.away, pct = Math.round(100 * m.winProb);
-  const ez = (t, c) => `<span class="ez" style="background:${t.color};color:${textOn(t.color)}">${esc(t.code)}</span>`;
-  const court = LG.id === "nba";
+  const ez = (t, c) => `<span class="ez" style="background:${t.color};color:${textOn(t.color)}">${t.logo ? `<img class="ezlogo" src="${esc(t.logo)}" alt="${esc(t.code)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(this.alt))">` : esc(t.code)}</span>`;
+  const court = isHoops();
   const yds = court ? "" : [10,20,30,40,50,40,30,20,10].map((n, i) => `<span style="left:${(i + 1) * 10}%">${n}</span>`).join("");
   const mFav = mkt == null ? null : (mkt >= 0.5 ? g.home : g.away), mPct = mkt == null ? 0 : Math.round(100 * (mkt >= 0.5 ? mkt : 1 - mkt));
   return `<div class="field${court ? " court" : ""}" role="img" aria-label="Model gives ${esc(lead.name)} a ${pct} percent chance to win${mFav ? ", the market implies " + mPct + " percent for " + esc(mFav.name) : ""}">
@@ -1213,7 +1232,12 @@ function sourcesHtml(){
   const t = lastUpdated ? lastUpdated.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "not yet";
   const tag = (k, label) => `<span class="tag ${k}">${label}</span>`;
   const injOn = Object.keys(INJ).length > 0;
-  const rows = LG.id === "nba" ? [
+  const rows = LG.id === "ncaab" ? [
+    ["ESPN scoreboard (by date, Division I)", "Schedule, tip time (UTC), status, scores, records, odds, rankings", "Regular season to date, grouped by Eastern-time day", `Each page load (${t})`, tag("live", "Live"), "Unofficial public endpoint. No key, no cost, no uptime or licensing guarantee. Preseason games are excluded. Small-conference games often have no posted line."],
+    ["ESPN odds (inside the scoreboard)", "Spread, total, moneyline, some prices, opening values", "One provider per game", `Each page load (${t})`, tag("live", "Live, limited"), "No timestamp from ESPN, so Pointwise stamps first sighting."],
+    ["Injuries, lineups, tempo and efficiency ratings", "Player status, rotation, possessions per game, adjusted efficiency", "-", "-", tag("na", "Not connected"), "No free reliable feed is connected. Early-season ratings rest on only a few games per team."],
+    ["Line history and multiple sportsbooks", "Opening to close by book, prices over time", "-", "-", tag("na", "Not connected"), "Needs a paid odds provider. An optional odds key can be added below."]
+  ] : LG.id === "nba" ? [
     ["ESPN scoreboard (by date)", "Schedule, tip time (UTC), status, scores, records, odds, team leaders", "Regular season to date, grouped by Eastern-time day", `Each page load (${t})`, tag("live", "Live"), "Unofficial public endpoint. No key, no cost, no uptime or licensing guarantee. Preseason games are excluded."],
     ["ESPN odds (inside the scoreboard)", "Spread, total, moneyline, some prices, opening values", "One provider per game", `Each page load (${t})`, tag("live", "Live, limited"), "No timestamp from ESPN, so Pointwise stamps first sighting."],
     ["ESPN injury feed", "Player, position, status, report date", "Current report only", injOn ? "Every 15 minutes" : "Not loading", injOn ? tag("exp", "Experimental") : tag("na", "Unavailable"), "Used only to flag player availability on props. It is not in the game model because injury impact sizes for the NBA are not fitted."],
@@ -1265,7 +1289,7 @@ function compareHtml(E){
   <p><b>Calibration layer.</b> ${E.platt.n ? `Platt scaling, fit on earlier games only. On the ${E.platt.n} later games where it applied: Brier ${f3(E.platt.raw)} raw versus ${f3(E.platt.fixed)} calibrated.` : `Not active yet: it needs ${MIN_CAL} graded games to fit, and it is never fit on the games it is judged on.`}</p>
   <p><b>Uncertainty.</b> The ratings model's typical margin error is ${RES.sdM == null ? "-" : RES.sdM.toFixed(1)} points and total error ${RES.sdT == null ? "-" : RES.sdT.toFixed(1)} points over ${RES.nM} games. The spread used for probabilities is ${sdLine}.</p>
   <p><b>Market-informed model.</b> It uses the line plus a share k of the model's disagreement. k is re-fit each week on earlier games only and stays at 0, which equals the market line, until 20 games exist. Current k: ${RES.k.toFixed(2)} from ${RES.kN} games.</p>
-  <p><b>Feature groups.</b> The adjusted row adds ${LG.id === "nfl" ? "rest, travel, altitude and recent form" : LG.id === "nba" ? "back-to-back rest and recent form" : "rest and recent form"} to the ratings model. Injury, forecast-weather and quarterback-scenario adjustments only exist for upcoming games, so they cannot be tested until archived predictions pile up. Differences between rows are small next to the sampling noise at this sample size.</p>
+  <p><b>Feature groups.</b> The adjusted row adds ${LG.id === "nfl" ? "rest, travel, altitude and recent form" : isHoops() ? "back-to-back rest and recent form" : "rest and recent form"} to the ratings model. Injury, forecast-weather and quarterback-scenario adjustments only exist for upcoming games, so they cannot be tested until archived predictions pile up. Differences between rows are small next to the sampling noise at this sample size.</p>
   <p><b>Testing design.</b> Every week uses only earlier weeks (chronological walk-forward). A separate untouched test period is not possible with a single partial season, and no selection threshold has been learned yet, so none of this is a validated upgrade.</p>`;
 }
 function renderRecord(){
@@ -1333,11 +1357,15 @@ function renderRecord(){
   document.getElementById("sourcesBody").innerHTML = sourcesHtml();
 }
 
+// Team badge: the official logo from ESPN when the feed has one, otherwise the colored code chip (also used if the image fails to load).
+function chipHtml(t){
+  return `<div class="chip" style="background:${t.color};color:${textOn(t.color)}" aria-hidden="true">${esc(t.code)}${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>`;
+}
 function teamRow(g, side){
   const t = teamOf(g, side), m = g.m, win = m.winner === side;
   const showActual = g.state !== "pre" && t.score != null;
   return `<div class="team${win ? " win" : ""}" style="border-left-color:${t.color}">
-    <div class="chip" style="background:${t.color};color:${textOn(t.color)}" aria-hidden="true">${esc(t.code)}</div>
+    ${chipHtml(t)}
     <div><div class="tname">${t.rank ? `<span style="color:#17402F;font-weight:700">#${t.rank}</span> ` : ""}${esc(t.name)}</div><div class="trec">${esc(t.rec)}${m.streak && m.streak[side] ? " \u00b7 " + m.streak[side] : ""}</div></div>
     <div class="scores">
       ${showActual ? `<div class="sc"><span>${g.completed ? "Final" : "Live"}</span>${t.score}</div>` : ""}
@@ -1436,6 +1464,7 @@ function whyHtml(g){
   if(mk && mk.total == null) miss.push("Total not posted");
   if(mk && mk.spreadPriceHome == null) miss.push("This feed does not report spread or total prices");
   if(LG.id === "nfl"){ if(!Object.keys(INJ).length) miss.push("Injury feed unavailable"); if(!g.completed && !g.weather) miss.push("No weather forecast (domed, neutral site or unavailable)"); miss.push("Not connected: EPA per play, success rate, pressure and sack rates, depth charts, confirmed starters"); }
+  else if(LG.id === "ncaab") miss.push("No injury, lineup or tempo data for college basketball", "Not connected: possessions per game, adjusted efficiency, player availability, rest beyond days since the last game");
   else if(LG.id === "nba") miss.push(Object.keys(INJ).length ? "Injury feed is used for flags only, not in the game model" : "Injury feed unavailable", "Not connected: confirmed lineups, projected minutes, usage, pace and tracking data, rest-and-travel detail beyond back-to-backs");
   else miss.push("No injury, weather or travel data for college football", "Not connected: EPA per play, success rate, returning production, transfers, recruiting");
   out.push(sec("Missing or stale information", `<p>${miss.map(esc).join("</p><p>")}</p>`));
@@ -1515,7 +1544,7 @@ function renderGamesInner(){
   el.innerHTML = [...groups].map(([k, items]) => `
     <section class="day"><h3>${esc(k)} <small>${items.length} ${items.length === 1 ? "game" : "games"}</small></h3>${items.map(card).join("")}</section>`).join("");
 }
-function renderGames(){ if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else renderGamesInner(); restoreProps(); }
+function renderGames(){ if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
 function renderWeekSelect(){
   const idx = SLOTS.map((s, i) => i).filter(i => !LG.daily || i >= SLOTS.length - 30 || i === selIdx);
   document.getElementById("week").innerHTML = idx.map(i => `<option value="${i}"${i === selIdx ? " selected" : ""}>${esc(slotLabel(SLOTS[i]))}</option>`).join("");
@@ -1607,7 +1636,7 @@ const addDays = (day, n) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDa
 async function loadDay(day, force){
   const key = `pw1:${LG.id}:day:${day}`, cached = mem.get(key) || store.get(key);
   if(!force && cached && (cached.final || Date.now() - cached.t < 180000)){ mem.set(key, cached); return cached.games; }
-  const data = await getJSON(`${API}/scoreboard?dates=${day.replace(/-/g, "")}&limit=300`);
+  const data = await getJSON(`${API}/scoreboard?dates=${day.replace(/-/g, "")}&limit=300${LG.q}`);
   const seen = new Set();
   const games = (data.events || []).filter(ev => !(ev.season && ev.season.type === 1))   // preseason is left out
     .map(parseEvent).filter(Boolean).filter(g => !seen.has(g.id) && seen.add(g.id));
@@ -1686,7 +1715,7 @@ function start(){
 // straight to the provider, never through the public relay routes used for ESPN, so the key is not handed to a third party.
 const ODDS = {
   base: "https://api.the-odds-api.com/v4/",
-  sport: {nfl: "americanfootball_nfl", cfb: "americanfootball_ncaaf", nba: "basketball_nba"},
+  sport: {nfl: "americanfootball_nfl", cfb: "americanfootball_ncaaf", nba: "basketball_nba", ncaab: "basketball_ncaab"},
   propMarkets: {
     nfl: {passingYards: "player_pass_yds", rushingYards: "player_rush_yds", receivingYards: "player_reception_yds", receptions: "player_receptions"},
     nba: {points: "player_points", rebounds: "player_rebounds", assists: "player_assists", pra: "player_points_rebounds_assists"}
@@ -2237,7 +2266,7 @@ document.addEventListener("change", e => {
 let view = "games";   // "games" | "props" | "results"
 const PB = {side: "ALL", market: "ALL", tier: "ALL", minP: 0, minEdge: 0, minConf: 0, minEv: 0, sort: "ev", msg: ""};
 function renderViewTabs(){
-  const tabs = [["games", "Games"]].concat(PROP_SETS[LG.id] ? [["props", "Player props"]] : []).concat([["results", "Results"]]);
+  const tabs = [["games", "Games"]].concat(PROP_SETS[LG.id] ? [["props", "Player props"]] : []).concat(LG.totals ? [["totals", "Over/Under"]] : []).concat([["results", "Results"]]);
   document.getElementById("viewTabs").innerHTML = tabs.map(t => `<button type="button" data-v="${t[0]}" aria-pressed="${view === t[0]}">${t[1]}</button>`).join("");
 }
 function applyView(){
@@ -2248,16 +2277,101 @@ function applyView(){
   document.getElementById("controls").style.display = r ? "none" : "";
 }
 function setView(v){
-  view = (v === "props" && !PROP_SETS[LG.id]) ? "games" : v;
+  view = ((v === "props" && !PROP_SETS[LG.id]) || (v === "totals" && !LG.totals)) ? "games" : v;
   renderViewTabs(); applyView();
   if(SLOTS.length) renderGames();
 }
 document.getElementById("viewTabs").addEventListener("click", e => { const b = e.target.closest && e.target.closest("button"); if(b && b.dataset.v) setView(b.dataset.v); });
 
+
+/* ---------------------------- over/under research board (basketball) ---------------------------- */
+// Research context for totals. Everything shown is computed from the games already loaded: the ratings model's total, the
+// experimental model's total, each team's recent scoring and rest. The qualification thresholds are placeholders, not learned.
+function totalsHistory(){
+  const H = {};
+  SLOTS.forEach(s => (s._games || []).forEach(g => {
+    if(!g.completed || g.voided || g.home.score == null || g.away.score == null) return;
+    const tm = new Date(g.date).getTime(), tot = g.home.score + g.away.score;
+    [g.home.code, g.away.code].forEach(c => { (H[c] = H[c] || []).push({t: tm, tot}); });
+  }));
+  Object.keys(H).forEach(c => H[c].sort((a, b) => a.t - b.t));
+  return H;
+}
+function qualifyTotal(g){
+  const m = g.m, mk = g.market || {}, why = [];
+  if(g.voided) return {ok: false, reasons: ["Game postponed, canceled or suspended"]};
+  if(mk.total == null) return {ok: false, reasons: ["No total posted yet"]};
+  if(!m.totalPick) why.push("The model total equals the market total");
+  if(m.gamesH < LG.minGames || m.gamesA < LG.minGames) why.push(`A team has played fewer than ${LG.minGames} games in this data, so its scoring rating is thin`);
+  const gap = Math.abs(m.total - mk.total);
+  if(gap < LG.totEdgeMin) why.push(`The model-market gap is ${gap.toFixed(1)}, under the ${LG.totEdgeMin}-point threshold`);
+  if(g.mx && m.totalPick && pickTotal(g.mx.total, mk.total) !== m.totalPick) why.push("The experimental model (adds rest and recent form) leans the other way");
+  const ec = pickEconomics(g).total;
+  if(ec && ec.ev <= 0) why.push("Expected value at the offered price is not positive");
+  return {ok: why.length === 0, reasons: why};
+}
+function totalsRecord(){
+  const r = {n: 0, w: 0, l: 0, p: 0, qn: 0, qw: 0, ql: 0, qp: 0};
+  SLOTS.forEach(s => (s._games || []).forEach(g => {
+    if(!g.m || !g.m.ou) return;
+    r.n++; r[g.m.ou.toLowerCase()]++;
+    if(qualifyTotal(g).ok){ r.qn++; r["q" + g.m.ou.toLowerCase()]++; }
+  }));
+  return r;
+}
+function totalsCard(g, H, leagueAvg){
+  const m = g.m, mk = g.market || {}, q = qualifyTotal(g), ec = pickEconomics(g).total, kick = new Date(g.date).getTime();
+  const recent = code => { const a = (H[code] || []).filter(x => x.t < kick); const l = a.slice(-5);
+    return {n: l.length, avg: l.length ? l.reduce((x, y) => x + y.tot, 0) / l.length : null, rest: a.length ? (kick - a[a.length - 1].t) / 864e5 : null}; };
+  const rh = recent(g.home.code), ra = recent(g.away.code);
+  const status = g.state === "in" ? `<span class="status live">● Live · ${esc(g.detail)}</span>` : g.completed ? `<span class="status">Final ${g.away.score + g.home.score}</span>` : `<b>${esc(timeStr(g.date))}</b>`;
+  const notes = [];
+  if(rh.avg != null && ra.avg != null && mk.total != null){
+    const env = (rh.avg + ra.avg) / 2;
+    notes.push(`Recent scoring: ${esc(g.home.code)} games averaged ${rh.avg.toFixed(1)} combined points, ${esc(g.away.code)} games ${ra.avg.toFixed(1)} (last ${Math.min(rh.n, ra.n)}-5). Average ${env.toFixed(1)} is ${Math.abs(env - mk.total).toFixed(1)} ${env >= mk.total ? "above" : "below"} the market total.`);
+  }
+  const b2b = [[g.home, rh], [g.away, ra]].filter(([, r]) => r.rest != null && r.rest < 1.6).map(([t]) => esc(t.code));
+  if(b2b.length) notes.push(`Back-to-back or one day of rest: ${b2b.join(", ")}.`);
+  if(g.mx && mk.total != null) notes.push(`Experimental model (adds rest and recent form): total ${g.mx.total.toFixed(1)}, ${pickTotal(g.mx.total, mk.total) || "no lean"}.`);
+  notes.push(`Typical miss of the model's totals so far: ${m.sdT.toFixed(1)} points (${m.sdMeasured ? "measured" : "assumed until enough games are graded"}).`);
+  const lean = m.totalPick, probs = m.pTotal;
+  const pOf = probs && lean ? (lean === "Over" ? probs.over : probs.under) : null;
+  return `<article class="card tcard" id="t${g.id}">
+    <div class="card-head">${status}<span>${esc(g.away.name)} at ${esc(g.home.name)}</span></div>
+    <div class="tbody">
+      <div class="tnums">
+        <div>Market total<b>${mk.total != null ? mk.total.toFixed(1) : "—"}</b></div>
+        <div>Model total<b class="hi">${m.total.toFixed(1)}</b></div>
+        <div>Gap<b>${mk.total != null ? (m.total - mk.total >= 0 ? "+" : "−") + Math.abs(m.total - mk.total).toFixed(1) : "—"}</b></div>
+      </div>
+      <div class="tpick">${mk.total == null ? `<div class="l">Over/Under</div><div class="v small">No total posted</div>` :
+        q.ok ? `<div class="l">Qualified total</div><div class="v flag">${lean} ${mk.total.toFixed(1)}${pill(m.ou)}</div><div class="sub">${(pOf * 100).toFixed(0)}% model probability${ec ? ` · EV ${fmtEV(ec.ev)} at ${fmtML(ec.price)}${ec.assumed ? " (assumed)" : ""}` : ""}</div>`
+        : `<div class="l">Over/Under</div><div class="v small">No qualified pick</div><div class="sub">Lean: ${lean ? `${lean} ${mk.total.toFixed(1)}${pOf != null ? ` (${(pOf * 100).toFixed(0)}%)` : ""}` : "none"}${pill(m.ou)}</div>`}</div>
+    </div>
+    <details class="why tdet"><summary>Why ${q.ok ? "it qualified" : "it did not qualify"} and research context</summary><div class="rp">
+      ${q.ok ? "" : `<h4>Not qualified because</h4><p>${q.reasons.map(esc).join("</p><p>")}</p>`}
+      <h4>Research context (not a validated factor)</h4><p>${notes.join("</p><p>")}</p>
+      <h4>Not connected</h4><p>Possessions per game, injuries and lineups, referee tendencies and player minutes are not in this data, so none of them are in this projection.</p>
+    </div></details>
+  </article>`;
+}
+function renderTotalsBoard(){
+  const el = document.getElementById("games");
+  const list = visible().slice().sort((a, b) => Math.abs((b.m.total - ((b.market || {}).total ?? b.m.total))) - Math.abs((a.m.total - ((a.market || {}).total ?? a.m.total))));
+  const rec = totalsRecord(), pc = (w, l) => (w + l) ? (100 * w / (w + l)).toFixed(1) + "%" : "n/a";
+  const H = totalsHistory();
+  const head = `<section class="day"><h3>Over/Under research <small>${list.length} ${list.length === 1 ? "game" : "games"}, biggest model-market gap first</small></h3>
+    <p class="note" style="max-width:72ch;margin-top:10px">The ratings model projects each team's points from its offensive and defensive ratings, then compares the total with the posted line. A pick only qualifies when the gap clears ${LG.totEdgeMin} points, both teams have at least ${LG.minGames} games, the experimental model agrees and the expected value is positive. Those thresholds are hand-set and have not been learned from data. Past results below are reconstructed walk-forward, not an archived live record.</p>
+    <p class="note" style="margin-top:8px"><b>Totals hit rate in the data loaded:</b> all games ${pc(rec.w, rec.l)} (${rec.w}-${rec.l}${rec.p ? `-${rec.p}` : ""}, ${rec.n} graded) · qualified only ${pc(rec.qw, rec.ql)} (${rec.qw}-${rec.ql}${rec.qp ? `-${rec.qp}` : ""}, ${rec.qn} graded). Small samples; no win rate is promised.</p></section>`;
+  if(!list.length){ el.innerHTML = head + `<p class="empty">No games match these filters.</p>`; return; }
+  const qn = list.filter(g => qualifyTotal(g).ok).length;
+  el.innerHTML = head + `<p class="note" style="margin-top:14px">${qn ? `${qn} qualified ${qn === 1 ? "total" : "totals"} on this slate.` : "No qualified totals on this slate. Not every game has a pick, and that is intended."}</p>` + list.map(g => totalsCard(g, H)).join("");
+}
+
 /* ---------------------------- league switching ---------------------------- */
 function updateNav(){
   renderViewTabs(); applyView();
-  ["NFL", "CFB", "NBA"].forEach(k => {
+  ["NFL", "CFB", "NBA", "NCAAB"].forEach(k => {
     const on = LG.id === k.toLowerCase(), tab = document.getElementById("tab" + k);
     tab.setAttribute("aria-current", on ? "page" : "false"); tab.setAttribute("aria-selected", on ? "true" : "false");
   });
@@ -2291,7 +2405,7 @@ function switchLeague(id){
 }
 function syncFromHash(){
   const h = location.hash;
-  const id = h === "#cfb" ? "cfb" : h === "#nba" ? "nba" : (h === "#nfl" || h === "") ? "nfl" : null;
+  const id = h === "#cfb" ? "cfb" : h === "#nba" ? "nba" : h === "#ncaab" ? "ncaab" : (h === "#nfl" || h === "") ? "nfl" : null;
   if(id) switchLeague(id);
 }
 window.addEventListener("hashchange", syncFromHash);
@@ -2344,7 +2458,7 @@ document.getElementById("copy").addEventListener("click", async () => {
 document.addEventListener("visibilitychange", () => { if(!document.hidden && lastUpdated && Date.now() - lastUpdated > 120000) load(true).catch(() => {}); });
 
 document.getElementById("yr").textContent = new Date().getFullYear();
-setLeague(location.hash === "#cfb" ? "cfb" : location.hash === "#nba" ? "nba" : "nfl");
+setLeague(location.hash === "#cfb" ? "cfb" : location.hash === "#nba" ? "nba" : location.hash === "#ncaab" ? "ncaab" : "nfl");
 updateNav();
 start();
 </script>
