@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 13) ===== */
+/* ===== modern theme (build 14) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -308,6 +308,21 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
   .bar .wrap{height:56px}.viewbar{top:56px}
   .field{margin:12px 10px 0}
 }
+
+/* basketball court for NBA */
+.field.court{background:#B8742F}
+.field.court .ez{width:13%}
+.field.court .turf{background-color:#D79A4E;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0,rgba(0,0,0,.045) 14px,transparent 14px,transparent 28px)}
+.field.court .turf::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
+  background:
+   linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,
+   radial-gradient(circle at 50% 50%,transparent 0,transparent 15px,#fff 15px,#fff 17px,transparent 17px) 50% 50%/100% 100% no-repeat,
+   linear-gradient(90deg,#fff 2px,transparent 2px) 0 22%/22% 2px no-repeat,
+   linear-gradient(90deg,#fff 2px,transparent 2px) 0 78%/22% 2px no-repeat}
+.field.court .turf::after{content:"";position:absolute;top:22%;bottom:22%;left:0;width:20%;border:2px solid #fff;border-left:0;box-shadow:calc(var(--w,0px)) 0 0 transparent;pointer-events:none}
+.field.court .fdl{background:#0F1B15;box-shadow:0 0 12px rgba(0,0,0,.45)}
+.field.court .fdl b{background:#0F1B15;color:#fff}
+.field.court .mkt{border-color:#0F1B15}
 </style>
 </head>
 <body>
@@ -377,7 +392,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 13</span>
+    <span>Information and entertainment only &#183; build 14</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1123,9 +1138,10 @@ function fieldHtml(g){
   const x = v => (clamp(v, 0.03, 0.97) * 100).toFixed(1);
   const lead = m.winner === "home" ? g.home : g.away, pct = Math.round(100 * m.winProb);
   const ez = (t, c) => `<span class="ez" style="background:${t.color};color:${textOn(t.color)}">${esc(t.code)}</span>`;
-  const yds = [10,20,30,40,50,40,30,20,10].map((n, i) => `<span style="left:${(i + 1) * 10}%">${n}</span>`).join("");
+  const court = LG.id === "nba";
+  const yds = court ? "" : [10,20,30,40,50,40,30,20,10].map((n, i) => `<span style="left:${(i + 1) * 10}%">${n}</span>`).join("");
   const mFav = mkt == null ? null : (mkt >= 0.5 ? g.home : g.away), mPct = mkt == null ? 0 : Math.round(100 * (mkt >= 0.5 ? mkt : 1 - mkt));
-  return `<div class="field" role="img" aria-label="Model gives ${esc(lead.name)} a ${pct} percent chance to win${mFav ? ", the market implies " + mPct + " percent for " + esc(mFav.name) : ""}">
+  return `<div class="field${court ? " court" : ""}" role="img" aria-label="Model gives ${esc(lead.name)} a ${pct} percent chance to win${mFav ? ", the market implies " + mPct + " percent for " + esc(mFav.name) : ""}">
     ${ez(g.away)}<div class="turf"><div class="yds">${yds}</div>
       ${mkt == null ? "" : `<i class="mkt" style="left:${x(mkt)}%"></i>`}
       <i class="fdl ${pHome > 0.6 ? "l" : "r"}" style="left:${x(pHome)}%"><b>${esc(lead.code)} ${pct}%</b></i></div>${ez(g.home)}
