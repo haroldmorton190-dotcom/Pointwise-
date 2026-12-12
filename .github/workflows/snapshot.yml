@@ -1,0 +1,26 @@
+name: Snapshot predictions
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/snapshot.js
+      - run: node scripts/report.js
+      - name: Commit archive
+        run: |
+          git config user.name "pointwise-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/archive data/reports
+          git diff --cached --quiet || git commit -m "Update prediction archive"
+          git push
+      - name: Calibration gate (fails the run, after the log is saved, if scores are over-confident, stale or the log was edited)
+        run: node scripts/gate.js

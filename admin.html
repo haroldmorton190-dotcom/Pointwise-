@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pointwise admin - calibration, ROI and CLV</title>
+<style>
+:root{--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--bg:#F4F6F5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:18px}h1{font-size:26px;letter-spacing:-.03em;margin:8px 0}h2{font-size:20px;margin:28px 0 6px}h3{font-size:16px;margin:18px 0 4px}
+.note{color:var(--mut);font-size:13px}.warn{background:#FFF6D6;border:1px solid #EAD48A;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;border-top:0}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}.bad{color:#B3262B;font-weight:700}.ok{color:#146B3E;font-weight:700}
+svg{max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pointwise admin</h1>
+<p class="note" id="stamp">Loading data/reports/summary.json ...</p>
+<div class="warn"><b>Not private.</b> This is a static page. On GitHub Pages it is reachable by anyone who has the link, and the data it reads is public if the repository is public. It contains no secrets. Return-on-investment figures appear here only for model monitoring and are not shown on the public site. Past results do not predict future results.</div>
+<div id="out"></div>
+</div>
+<script>
+const MK = {ml: "Moneyline", ats: "Spread", ou: "Totals"}, NAME = {nfl: "NFL", cfb: "College football", nba: "NBA", ncaab: "College basketball"};
+const pc = v => v == null ? "n/a" : (v * 100).toFixed(1) + "%", f3 = v => v == null ? "n/a" : v.toFixed(3), sg = v => v == null ? "n/a" : (v >= 0 ? "+" : "-") + Math.abs(v * 100).toFixed(1) + "%";
+function reliab(bins){
+  const dots = bins.filter(b => b.n).map(b => `<circle cx="${(10 + b.avg * 140).toFixed(1)}" cy="${(150 - b.rate * 140).toFixed(1)}" r="${Math.min(8, 2 + Math.sqrt(b.n) / 2).toFixed(1)}" fill="#0E7A4B"><title>shown ${pc(b.avg)}, won ${pc(b.rate)}, ${b.n} picks</title></circle>`).join("");
+  return `<svg viewBox="0 0 160 160" width="170" height="170" role="img" aria-label="Reliability chart"><rect x="10" y="10" width="140" height="140" fill="none" stroke="#D9E0D6"/><line x1="10" y1="150" x2="150" y2="10" stroke="#9AA9A0" stroke-dasharray="3 3"/>${dots}<text x="80" y="159" font-size="7" text-anchor="middle" fill="#5F6F66">shown</text><text x="4" y="82" font-size="7" fill="#5F6F66" transform="rotate(-90 4 82)">won</text></svg>`;
+}
+function line(vals, color, zero){
+  if(vals.length < 2) return "";
+  const lo = Math.min(...vals, zero ? 0 : Infinity), hi = Math.max(...vals, zero ? 0 : -Infinity), sp = hi - lo || 1;
+  const pts = vals.map((v, i) => `${(5 + i / (vals.length - 1) * 230).toFixed(1)},${(55 - (v - lo) / sp * 50).toFixed(1)}`).join(" ");
+  const z = zero ? `<line x1="5" x2="235" y1="${(55 - (0 - lo) / sp * 50).toFixed(1)}" y2="${(55 - (0 - lo) / sp * 50).toFixed(1)}" stroke="#9AA9A0" stroke-dasharray="3 3"/>` : "";
+  return `<svg viewBox="0 0 240 60" width="250" height="62">${z}<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6"/></svg>`;
+}
+fetch("data/reports/summary.json?t=" + Date.now()).then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(s => {
+  document.getElementById("stamp").textContent = "Generated " + s.generatedAt + ". " + s.note;
+  const leagues = Object.keys(s.leagues);
+  if(!leagues.length){ document.getElementById("out").innerHTML = `<div class="card">No picks have been logged yet. Run the snapshot workflow (Actions tab) and check back after games finish.</div>`; return; }
+  document.getElementById("out").innerHTML = leagues.map(lg => `<h2>${NAME[lg] || lg}</h2>` + Object.keys(MK).map(k => {
+    const d = s.leagues[lg][k]; if(!d || !d.n) return `<div class="card"><b>${MK[k]}</b><div class="note">No graded picks yet.</div></div>`;
+    const gap = d.meanConf - d.hitRate, flag = Math.abs(gap) > 0.03 ? "bad" : "ok";
+    return `<div class="card"><h3>${MK[k]} <span class="note">${d.n} graded picks, ${pc(d.calibratedShare)} scored by a calibrated model</span></h3>
+    <div class="row">${reliab(d.bins)}<div style="flex:1;min-width:260px"><table>
+      <tr><th></th><th>Shown (new)</th><th>Before calibration</th></tr>
+      <tr><td>Average shown vs won</td><td class="${flag}">${pc(d.meanConf)} vs ${pc(d.hitRate)}</td><td>-</td></tr>
+      <tr><td>Calibration error</td><td>${f3(d.ece)}</td><td>${f3(d.before.ece)}</td></tr>
+      <tr><td>Brier score</td><td>${f3(d.brier)}</td><td>${f3(d.before.brier)}</td></tr>
+      <tr><td>Log loss</td><td>${f3(d.logLoss)}</td><td>${f3(d.before.logLoss)}</td></tr>
+      <tr><td>ROI per unit, all / last 100 (assumed -110 on ${pc(d.roiAssumedShare)})</td><td>${sg(d.roiAll)} / ${sg(d.roiLast)}</td><td>-</td></tr>
+      <tr><td>Closing-line value (points), n=${d.clvN}</td><td>${d.clvMean == null ? "n/a" : d.clvMean.toFixed(2)}</td><td>${pc(d.clvPositive)} beat the close</td></tr>
+    </table></div></div>
+    <div class="row" style="margin-top:8px"><div><div class="note">Rolling ROI (100 picks)</div>${line(d.rolling.map(r => r.roi), "#B3262B", true)}</div><div><div class="note">Rolling shown vs won</div>${line(d.rolling.map(r => r.conf), "#0E7A4B", false)}${line(d.rolling.map(r => r.rate), "#555", false)}</div></div></div>`;
+  }).join("")).join("");
+}).catch(e => { document.getElementById("stamp").textContent = "Could not load data/reports/summary.json (" + e.message + "). It is created by the snapshot workflow."; });
+</script>
+</body>
+</html>

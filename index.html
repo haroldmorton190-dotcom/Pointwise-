@@ -244,7 +244,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 15) ===== */
+/* ===== modern theme (build 16) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -337,6 +337,10 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 .chip{position:relative;overflow:hidden}
 .chip img.logo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;border-radius:inherit}
 .ez img.ezlogo{width:80%;max-width:44px;max-height:44px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+
+.est{font-size:12px;color:#C6DACE;line-height:1.4;margin-top:2px}.est b{color:#fff;font-size:14px}.est span{opacity:.85}
+.logb{margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6E9E6;color:#5A6B61}.logb.ok{background:#DDF3E5;color:#146B3E}
+.rg{margin-top:26px}.rg .wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut);line-height:1.5}.rg b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -398,16 +402,20 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
       <details class="wk" id="weekly"><summary>Week-by-week percentages</summary><div class="tablewrap" id="weeklyTable"></div></details>
       <details class="wk" id="review"><summary>Weekly performance review</summary><div class="meth" id="reviewBody"></div></details>
       <details class="wk" id="method"><summary>How percentages are calculated</summary><div class="meth" id="methodBody"></div></details>
+      <details class="wk" id="calib"><summary>Confidence calibration and reliability</summary><div class="meth" id="calibBody"></div></details>
       <details class="wk" id="compare"><summary>Model comparison, calibration and uncertainty</summary><div class="meth cmp" id="compareBody"></div></details>
       <details class="wk" id="sources"><summary>Data sources and what is missing</summary><div class="tablewrap" id="sourcesBody"></div></details>
     </section>
   </div>
 </main>
 
+<section class="rg" aria-label="Responsible gambling">
+  <div class="wrap"><b>Estimates, not guarantees.</b> Percentages are model estimates with a stated range. They can be wrong, and past results do not predict the next game. Nothing here is betting advice or a promise of profit. You must be 21 or older (18 in some places) to bet where it is legal. Only risk what you can afford to lose. If gambling is causing problems, call or text 1-800-GAMBLER (US) for free, confidential help.</div>
+</section>
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 15</span>
+    <span>Information and entertainment only &#183; build 16</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -553,7 +561,7 @@ function parseEvent(ev){
   });
   const st = ev.status?.type || {};
   return {
-    id: ev.id, date: ev.date, state: st.state || "pre", completed: !!st.completed, detail: st.shortDetail || "",
+    id: ev.id, fetchedAt: Date.now(), date: ev.date, state: st.state || "pre", completed: !!st.completed, detail: st.shortDetail || "",
     voided: /postpone|cancel|suspend|forfeit/i.test(String(st.name || "") + " " + String(st.description || "")),
     home: side(h), away: side(a), neutral: !!comp.neutralSite,
     venue: [comp.venue?.fullName, comp.venue?.address?.city].filter(Boolean).join(", "),
@@ -816,6 +824,169 @@ function fitPlatt(ps, ys){                                                      
   return {a, b};
 }
 function applyPlatt(p, f){ p = clamp(p, 0.001, 0.999); return 1 / (1 + Math.exp(-(f.a * Math.log(p / (1 - p)) + f.b))); }
+
+/* ---------------------------- confidence score: calibration, shrinkage, uncertainty (conf-1.0) ----------------------------
+   For each market (moneyline, spread, total) the displayed confidence is the estimated chance the PICKED side wins, built like this:
+     1. Raw model probability from the ratings model, with INPUT uncertainty (thin ratings, small samples) carried through
+        20,000 Monte Carlo draws. The draws also give the 5th-95th percentile range of that probability.
+     2. Calibrate it (Platt, or isotonic from 400 graded picks) using ONLY earlier, graded games.
+     3. Shrink toward the no-vig market: p = w * model + (1 - w) * market. w is 0 until 50 graded picks, then the weight that
+        minimised log loss on earlier games (capped at 0.6 until 300 picks). Spread and total markets with no price use 0.5.
+     4. Score = 0.5 + max(0, p - 0.5) * Agree * Quality * Uncertainty, where
+          Agree       = share of the three models on the picked side * (1 - spread of their numbers / (0.5 * error SD)),
+          Quality     = 0.4 * sample size + 0.25 * line/price availability + 0.35 * data freshness,
+          Uncertainty = 1 - (5-95 range width of p) / 0.5, floored at 0.
+        Wider range => smaller Uncertainty => lower score.
+     5. The score is calibrated one more time (Platt/isotonic on earlier graded scores), so a displayed X% means
+        "picks scored like this won about X% of earlier graded games". Before 100 graded picks it is shown as uncalibrated.
+   Stale data (older than 60 minutes) withholds the number. Nothing here uses results that were not known at prediction time. */
+const CONF_VERSION = "conf-1.0", CONF_SIMS = 20000, STALE_MS = 3600000, FRESH_MS = 600000, W_REF = 0.5, MIN_SHRINK = 50, MIN_ISO = 400;
+function fitIsotonic(xs, ys, minW){
+  const idx = xs.map((_, i) => i).sort((a, b) => xs[a] - xs[b]);
+  const pav = blocks => {
+    const st = [];
+    blocks.forEach(b => {
+      st.push(b);
+      while(st.length > 1){
+        const a = st[st.length - 2], c = st[st.length - 1];
+        if(a.sy / a.w <= c.sy / c.w) break;
+        st.splice(st.length - 2, 2, {w: a.w + c.w, sy: a.sy + c.sy, sx: a.sx + c.sx});
+      }
+    });
+    return st;
+  };
+  const tied = [];   // identical scores form one block, so tie order can never invent a trend
+  idx.forEach(i => { const L = tied[tied.length - 1]; if(L && Math.abs(L.x - xs[i]) < 1e-9){ L.w++; L.sy += ys[i]; L.sx += xs[i]; } else tied.push({x: xs[i], w: 1, sy: ys[i], sx: xs[i]}); });
+  let B = pav(tied.map(b => ({w: b.w, sy: b.sy, sx: b.sx})));
+  while(B.length > 1){
+    let k = -1, mw = minW;
+    B.forEach((b, i) => { if(b.w < mw){ mw = b.w; k = i; } });
+    if(k < 0) break;
+    const mean = b => b.sy / b.w, m = mean(B[k]);
+    let j = k === 0 ? 1 : k === B.length - 1 ? k - 1 : (Math.abs(mean(B[k - 1]) - m) <= Math.abs(mean(B[k + 1]) - m) ? k - 1 : k + 1);
+    const lo = Math.min(j, k), a = B[lo], c = B[lo + 1];
+    B.splice(lo, 2, {w: a.w + c.w, sy: a.sy + c.sy, sx: a.sx + c.sx});
+    B = pav(B);
+  }
+  return {kind: "iso", kx: B.map(b => b.sx / b.w), ky: B.map(b => b.sy / b.w)};
+}
+function applyIsotonic(p, f){
+  const kx = f.kx, ky = f.ky, n = kx.length;
+  if(p <= kx[0]) return ky[0];
+  if(p >= kx[n - 1]) return ky[n - 1];
+  let i = 0; while(kx[i + 1] < p) i++;
+  const span = kx[i + 1] - kx[i];
+  return span <= 0 ? ky[i] : ky[i] + (ky[i + 1] - ky[i]) * (p - kx[i]) / span;
+}
+// Fit on earlier graded picks only. Null when there are fewer than MIN_CAL, so callers know it is uncalibrated.
+function fitCalibrator(ps, ys){
+  const n = ps.length; if(n < MIN_CAL) return null;
+  const mean = ys.reduce((a, b) => a + b, 0) / n, mx = ps.reduce((a, b) => a + b, 0) / n;
+  const vx = ps.reduce((a, b) => a + (b - mx) * (b - mx), 0) / n;
+  if(vx < 1e-8) return {kind: "const", p: mean, n};
+  if(n >= MIN_ISO) return Object.assign(fitIsotonic(ps, ys, 30), {n});
+  const f = fitPlatt(ps, ys);
+  return f.a > 0 && isFinite(f.a) && isFinite(f.b) ? {kind: "platt", a: f.a, b: f.b, n} : {kind: "const", p: mean, n};
+}
+function applyCalibrator(p, f){
+  if(!f) return p;
+  return f.kind === "iso" ? applyIsotonic(p, f) : f.kind === "const" ? f.p : applyPlatt(p, f);
+}
+// weight on the model (the rest goes to the no-vig market), judged by log loss on earlier games only
+function fitShrinkW(pm, pk, ys){
+  const n = ys.length; if(n < MIN_SHRINK) return 0;
+  const cap = n >= 300 ? 1 : 0.6; let best = 0, bl = Infinity;
+  for(let w = 0; w <= cap + 1e-9; w += 0.05){
+    let l = 0;
+    for(let i = 0; i < n; i++){ const p = clamp(w * pm[i] + (1 - w) * pk[i], 0.001, 0.999); l -= ys[i] ? Math.log(p) : Math.log(1 - p); }
+    if(l < bl - 1e-9){ bl = l; best = w; }
+  }
+  return +best.toFixed(2);
+}
+function mcDist(adv, sd, sI, n, seed){
+  const rng = mulberry32(seed), ps = new Float64Array(n); let sum = 0, wins = 0;
+  for(let i = 0; i < n; i++){
+    const mu = adv + sI * gauss(rng);                    // one draw of the uncertain inputs
+    const p = cdf(mu / sd); ps[i] = p; sum += p;
+    if(mu + sd * gauss(rng) > 0) wins++;                 // one simulated game under those inputs
+  }
+  ps.sort();
+  return {mean: sum / n, lo: ps[Math.floor(0.05 * (n - 1))], hi: ps[Math.floor(0.95 * (n - 1))], simRate: wins / n, n};
+}
+function closedDist(adv, sd, sI){                        // the exact limit of mcDist, used for history so walk-forward stays fast
+  return {mean: cdf(adv / Math.sqrt(sd * sd + sI * sI)), lo: cdf((adv - 1.645 * sI) / sd), hi: cdf((adv + 1.645 * sI) / sd), n: null};
+}
+function buildEst(dist, c){
+  const cal = p => clamp(applyCalibrator(p, c.calM), 0.01, 0.99), sh = p => c.w * p + (1 - c.w) * c.pk;
+  const pc = cal(dist.mean), pS = sh(pc), lS = sh(cal(dist.lo)), hS = sh(cal(dist.hi));
+  const width = Math.max(0, hS - lS), u = clamp(1 - width / W_REF, 0, 1);
+  const raw = p => 0.5 + Math.max(0, p - 0.5) * c.A * c.Q * u, cc = r => clamp(applyCalibrator(r, c.confCal), 0.01, 0.99);
+  const adj = c.adj || 0, fin = r => clamp(cc(r) - adj, 0.01, 0.99), conf = fin(raw(pS));
+  return {pick: c.pick, conf, lo: Math.min(conf, fin(raw(lS))), hi: Math.max(conf, fin(raw(hS))), adj, pRaw: dist.mean, pCal: pc, pk: c.pk, w: c.w, pShr: pS,
+    A: c.A, Q: c.Q, u, width, rawScore: raw(pS), calibrated: !!c.confCal, calKind: c.confCal ? c.confCal.kind : null, calN: c.confCal ? c.confCal.n : 0,
+    sims: dist.n, simRate: dist.simRate == null ? null : dist.simRate, freshKnown: c.freshKnown, ageMs: c.ageMs == null ? null : c.ageMs, version: CONF_VERSION};
+}
+function agreementOf(vals, line, sd, sign){
+  const v = vals.filter(x => x != null && isFinite(x)); if(!v.length) return 0;
+  const on = v.filter(x => Math.sign(x - line) === sign).length / v.length;
+  return clamp(on * (1 - (Math.max.apply(null, v) - Math.min.apply(null, v)) / (0.5 * sd)), 0, 1);
+}
+const freshOf = age => age == null ? 1 : age <= FRESH_MS ? 1 : age >= STALE_MS ? 0 : 1 - (age - FRESH_MS) / (STALE_MS - FRESH_MS);
+function estimatesFor(g, m, S){
+  const mk = g.market; if(!mk) return null;
+  const mx = g.mx || m, neff = Math.min(m.gamesH, m.gamesA) + 2, sample = Math.min(Math.min(m.gamesH, m.gamesA), 10) / 10;
+  const upcoming = !g.completed && g.state === "pre" && g.fetchedAt, age = upcoming ? Math.max(0, Date.now() - g.fetchedAt) : null;
+  const ctxBase = (k, pick, adv, sd, pk, priced, A) => ({adv, sd, sI: sd * 0.75 / Math.sqrt(neff), ctx: {pick, pk: pk == null ? 0.5 : pk, A,
+    Q: 0.4 * sample + 0.25 * (priced ? 1 : 0.7) + 0.35 * freshOf(age), calM: S.calM[k] || null, w: S.shrinkW[k] || 0, confCal: S.confCal[k] || null,
+    freshKnown: age != null, ageMs: age, adj: S.adj[k] || 0}});
+  const out = {}, specs = {};
+  const mi = m.miMargin != null ? m.miMargin : m.margin;
+  { const home = m.winner === "home", dv = devig(mk.mlHome, mk.mlAway), pkH = dv ? dv.a : null;
+    if(pkH != null){
+      const adv = Math.abs(m.margin), A = agreementOf([m.margin, mx.margin, mi], 0, m.sdM, home ? 1 : -1);
+      specs.ml = ctxBase("ml", home ? "home" : "away", adv, m.sdM, home ? pkH : 1 - pkH, true, A); } }
+  if(mk.homeLine != null && m.pickSide){
+    const L = -mk.homeLine, sign = m.pickSide === "home" ? 1 : -1, dv = devig(mk.spreadPriceHome, mk.spreadPriceAway);
+    const A = agreementOf([m.margin, mx.margin, mi], L, m.sdM, sign);
+    specs.ats = ctxBase("ats", m.pickSide, Math.abs(m.margin - L), m.sdM, dv ? (sign > 0 ? dv.a : dv.b) : 0.5, !!dv, A); }
+  if(mk.total != null && m.totalPick){
+    const sign = m.totalPick === "Over" ? 1 : -1, dv = devig(mk.overPrice, mk.underPrice);
+    const A = agreementOf([m.total, mx.total], mk.total, m.sdT, sign);
+    specs.ou = ctxBase("ou", m.totalPick, Math.abs(m.total - mk.total), m.sdT, dv ? (sign > 0 ? dv.a : dv.b) : 0.5, !!dv, A); }
+  Object.keys(specs).forEach(k => { const s = specs[k]; out[k] = buildEst(closedDist(s.adv, s.sd, s.sI), s.ctx); out[k].method = "closed-form"; });
+  m.estSpec = specs;
+  return out;
+}
+const MC_CACHE = new Map();
+// Replace the closed-form numbers on a game that is about to be shown or frozen with the 20,000-draw simulation.
+function ensureMC(g){
+  const m = g && g.m; if(!m || !m.estSpec || g.mcDone || g.completed) return;
+  Object.keys(m.estSpec).forEach(k => {
+    const s = m.estSpec[k], key = [LG.id, g.id, k, s.adv.toFixed(3), s.sd.toFixed(3), s.sI.toFixed(3)].join("|");
+    let d = MC_CACHE.get(key); if(!d){ d = mcDist(s.adv, s.sd, s.sI, CONF_SIMS, hashStr(key)); MC_CACHE.set(key, d); }
+    m.est[k] = buildEst(d, s.ctx); m.est[k].method = "monte-carlo";
+  });
+  g.mcDone = true;
+}
+function estStale(g){ return !g.completed && g.state === "pre" && g.fetchedAt != null && Date.now() - g.fetchedAt > STALE_MS; }
+function reliability(ps, ys, edges){
+  edges = edges || [0, 0.5, 0.6, 0.7, 0.8, 1.0001];
+  const bins = edges.slice(0, -1).map((lo, i) => ({lo, hi: edges[i + 1], n: 0, sp: 0, sy: 0}));
+  let br = 0, ll = 0;
+  ps.forEach((p, i) => {
+    const b = bins.find(x => p >= x.lo && p < x.hi) || bins[bins.length - 1]; b.n++; b.sp += p; b.sy += ys[i];
+    br += (p - ys[i]) * (p - ys[i]); const q = clamp(p, 0.001, 0.999); ll -= ys[i] ? Math.log(q) : Math.log(1 - q);
+  });
+  const N = ps.length; let ece = 0;
+  const out = bins.map(b => { const avg = b.n ? b.sp / b.n : null, rate = b.n ? b.sy / b.n : null; if(b.n) ece += (b.n / N) * Math.abs(avg - rate); return {lo: b.lo, hi: b.hi, n: b.n, avg, rate, gap: b.n ? avg - rate : null}; });
+  return {n: N, bins: out, ece: N ? ece : null, brier: N ? br / N : null, logLoss: N ? ll / N : null};
+}
+// A change that raises the average displayed score must also improve out-of-sample calibration or closing-line value, or it is rejected.
+function compareRelease(base, cand){
+  const higher = cand.meanConf > base.meanConf + 1e-9, better = cand.ece < base.ece - 1e-9 || (cand.clv != null && base.clv != null && cand.clv > base.clv + 1e-9);
+  return {accept: !higher || better, higher, better};
+}
+
 // Tiers are placeholders. Anything above LEAN stays locked until archived results justify it (see TIER_UNLOCK).
 const TIERS = {elite: {ev: 0.10, conf: 75}, strong: {ev: 0.06, conf: 60}, lean: {ev: 0.02, conf: 40}};
 const TIER_UNLOCK = {games: false, props: false};
@@ -898,6 +1069,7 @@ function predict(g, S, mu, key, useFactors, kMI){
     m.pTotal = totalProbs(m.total, sdT, mk.total);
   }
   g[key] = m;
+  if(key === "m") m.est = estimatesFor(g, m, S) || {};
 }
 function gradeGame(g, m){
   const hs = g.home.score, as = g.away.score;
@@ -922,6 +1094,11 @@ function learn(g, S, key){
   bump(h, actual); bump(a, -actual);
   S.resM.push(miss); S.resT.push(g.home.score + g.away.score - m.total);
   if(actual !== 0){ S.calP.push(m.pHome); S.calY.push(actual > 0 ? 1 : 0); }
+  if(key === "m" && m.est) ["ml", "ats", "ou"].forEach(k => {
+    const e = m.est[k], r = m[k]; if(!e || (r !== "W" && r !== "L")) return;
+    const E = S.est[k] = S.est[k] || {pr: [], pc: [], pk: [], raw: [], pre: [], y: []};
+    E.pr.push(e.pRaw); E.pc.push(e.pCal); E.pk.push(e.pk); E.raw.push(e.rawScore); E.pre.push(e.conf + (e.adj || 0)); E.y.push(r === "W" ? 1 : 0);
+  });
   if(key === "m" && g.market && g.market.homeLine != null){
     const L = -g.market.homeLine, x = m.margin - L, y = actual - L;
     S.k.x2 += x * x; S.k.xy += x * y; S.k.n++;
@@ -962,12 +1139,23 @@ function qualify(g){
 }
 function runModel(slotGames){
   const run = (key, useFactors) => {
-    const S = {off:{}, def:{}, n:{}, sum:0, cnt:0, last:{}, form:{}, str:{}, resM:[], resT:[], k:{x2:0, xy:0, n:0}, calP:[], calY:[], platt:null};
+    const S = {off:{}, def:{}, n:{}, sum:0, cnt:0, last:{}, form:{}, str:{}, resM:[], resT:[], k:{x2:0, xy:0, n:0}, calP:[], calY:[], platt:null,
+      est:{}, calM:{}, shrinkW:{}, confCal:{}, adj:{}};
     slotGames.forEach(games => {
       const mu = S.cnt >= LG.muMin ? S.sum / S.cnt : BASE_MU;
       S.sdM = S.resM.length >= MIN_SD ? rmse(S.resM) : LG.sd;          // measured on earlier weeks, else assumed
       S.sdT = S.resT.length >= MIN_SD ? rmse(S.resT) : LG.sdTotal;
       S.platt = S.calP.length >= MIN_CAL ? fitPlatt(S.calP, S.calY) : null;
+      ["ml", "ats", "ou"].forEach(k => {                        // every fit uses only picks that were graded before this slate
+        const E = S.est[k];
+        S.calM[k] = E ? fitCalibrator(E.pr, E.y) : null;
+        S.shrinkW[k] = E ? fitShrinkW(E.pc, E.pk, E.y) : 0;
+        S.confCal[k] = E ? fitCalibrator(E.raw, E.y) : null;
+        // monitor: if the last 200 graded scores ran above the realized win rate, shift all future scores down by that gap (never up)
+        const n = E ? E.y.length : 0, lo = Math.max(0, n - 200);
+        const wn = n - lo, gap = wn ? E.pre.slice(lo).reduce((a, b) => a + b, 0) / wn - E.y.slice(lo).reduce((a, b) => a + b, 0) / wn : 0;
+        S.adj[k] = n >= MIN_CAL ? clamp(gap - 1.0 * Math.sqrt(0.25 / wn), 0, 0.08) : 0;   // only a gap bigger than one standard error counts, so noise is not chased
+      });
       const kMI = S.k.n >= 20 && S.k.x2 > 0 ? clamp(S.k.xy / S.k.x2, 0, 1) : 0;   // 0 until 20 graded games: equals the market line
       games.forEach(g => predict(g, S, mu, key, useFactors, kMI));
       const done = games.filter(g => g.completed && !g.voided && g.home.score != null && g.away.score != null);
@@ -976,8 +1164,8 @@ function runModel(slotGames){
     });
     return S;
   };
+  run("mx", true);               // the experimental run goes first so the headline run can measure model agreement
   const S0 = run("m", false);
-  run("mx", true);
   RES = {nM: S0.resM.length, nT: S0.resT.length, sdM: rmse(S0.resM), sdT: rmse(S0.resT), k: S0.k.n >= 20 && S0.k.x2 > 0 ? clamp(S0.k.xy / S0.k.x2, 0, 1) : 0, kN: S0.k.n};
   slotGames.forEach(games => games.forEach(g => { g.avail = qbScenarios(g); g.q = qualify(g); g.conf = gameConfidence(g); }));
 }
@@ -997,14 +1185,16 @@ function archivePregame(games, slot){
     if(g.completed || g.voided || g.state !== "pre" || !g.m) return;
     if(new Date(g.date).getTime() <= now) return;      // only before kickoff
     if(a[g.id]) return;                                 // an existing record is never overwritten
+    if(estStale(g)) return;                             // data older than 60 minutes is never published or frozen
+    ensureMC(g);
     a[g.id] = {v: 1, league: LG.id, id: g.id, season: slot.year, seasonType: slot.type, week: slot.week,
       predictedAt: new Date(now).toISOString(), kickoff: g.date,
       modelVersion: MODEL_VERSION[LG.id], experimentalVersion: EXP_VERSION[LG.id],
       home: {code: g.home.code, name: g.home.name}, away: {code: g.away.code, name: g.away.name},
       market: g.market ? Object.assign({}, g.market, {observedAt: new Date(now).toISOString(), source: "ESPN scoreboard"}) : null,
       qualified: !!(g.q && g.q.ok), reasons: g.q ? g.q.reasons : [],
-      baseline: snapshot(g.m), experimental: snapshot(g.mx),
-      inputs: {injuriesLoaded: Object.keys(INJ).length > 0, weatherLoaded: !!g.weather}};
+      baseline: snapshot(g.m), experimental: snapshot(g.mx), est: JSON.parse(JSON.stringify(g.m.est || {})), confVersion: CONF_VERSION,
+      inputs: {injuriesLoaded: Object.keys(INJ).length > 0, weatherLoaded: !!g.weather, fetchedAt: g.fetchedAt || null, ageMs: g.fetchedAt ? Math.max(0, now - g.fetchedAt) : null}};
     changed = true;
   });
   if(changed) store.set(archKey(), a);
@@ -1013,7 +1203,7 @@ function archivePregame(games, slot){
 function gradeArchived(rec, g){
   const hs = g.home.score, as = g.away.score;
   if(hs == null || as == null || g.voided || !rec.baseline) return null;
-  const out = {edge: rec.baseline.edge, q: rec.qualified};
+  const out = {edge: rec.baseline.edge, q: rec.qualified, est: rec.est || null};
   if(hs !== as) out.ml = (hs > as ? "home" : "away") === rec.baseline.mlPick ? "W" : "L";
   const mk = rec.market || {}, close = g.market || {};
   if(hs !== as && rec.baseline.mlPick) out.mlPrice = rec.baseline.mlPick === "home" ? mk.mlHome : mk.mlAway;
@@ -1353,6 +1543,7 @@ function renderRecord(){
     <p>These are historical rates. They don't predict whether the next pick will win.</p>`;
 
   document.getElementById("reviewBody").innerHTML = reviewHtml(all);
+  document.getElementById("calibBody").innerHTML = calibrationHtml(all);
   document.getElementById("compareBody").innerHTML = resMode === "recon" ? compareHtml(evaluate(all)) : `<p>The comparison uses the reconstructed backtest. Switch to Reconstructed backtest above to see it.</p>`;
   document.getElementById("sourcesBody").innerHTML = sourcesHtml();
 }
@@ -1428,7 +1619,7 @@ function whyHtml(g){
   if(econ.ml) vl.push(`Moneyline ${esc(teamOf(g, m.winner).code)} at ${fmtML(econ.ml.price)}: break-even ${P(econ.ml.be)}, market-implied after removing the margin ${P(econ.ml.marketP)} (margin ${(econ.ml.hold * 100).toFixed(1)}%), model ${P(econ.ml.p)}, edge versus market ${ppts(econ.ml.edge)}, expected value ${fmtEV(econ.ml.ev)} per unit`);
   out.push(sec("Price and value", vl.length ? `<p>${vl.join(".</p><p>")}.</p><p class="note">Value is only valid at the price shown. If the line or price moves, it must be recomputed. These are model estimates, not proven profit.</p>` : `<p>No line posted, so no value can be computed.</p>`));
   const rawTier = econ.spread ? tierOf(econ.spread.ev, g.conf, true) : "PASS", shownTier = econ.spread ? tierOf(econ.spread.ev, g.conf, TIER_UNLOCK.games) : "PASS";
-  out.push(sec("Confidence and recommendation", `<p>Confidence rating ${g.conf}/100. It rates how reliable the inputs are: sample size, agreement among the three models, measured versus assumed error, line and price availability, and injury information. It is not a probability of winning and has not been validated against outcomes.</p>
+  out.push(sec("Confidence and recommendation", `<p>Input reliability ${g.conf}/100 (not the confidence shown on the pick). It rates how reliable the inputs are: sample size, agreement among the three models, measured versus assumed error, line and price availability, and injury information. It is not a probability of winning and has not been validated against outcomes.</p>
     <p>Recommendation: <b>${q.ok ? shownTier : "PASS"}</b>${q.ok && rawTier !== shownTier ? ` (the rules point to ${rawTier}, but tiers above LEAN stay locked until archived results justify them)` : ""}. Tier thresholds are placeholders.</p>`));
   if(g.books && g.books.length){
     const rowsB = g.books.map(b => `<p>${esc(b.book)}${isStale(b.updated) ? ' <span class="tag na">STALE</span>' : ""}: ${b.homeLine != null ? `spread ${esc(g.home.code)} ${fmtSpread(b.homeLine)} (${fmtML(b.homePrice)}, ${fmtML(b.awayPrice)})` : "no spread"}; ${b.total != null ? `total ${b.total} (o ${fmtML(b.overPrice)}, u ${fmtML(b.underPrice)})` : "no total"}; ${b.mlHome != null ? `ML ${fmtML(b.mlHome)} / ${fmtML(b.mlAway)}` : "no ML"}${b.updated ? `, updated ${esc(when(b.updated))}` : ""}</p>`).join("");
@@ -1472,6 +1663,52 @@ function whyHtml(g){
   out.push(sec("Sources", `<p><a href="${esc(API)}/scoreboard" target="_blank" rel="noopener">ESPN scoreboard</a>${upd}${LG.id !== "cfb" ? `, <a href="${esc(API)}/injuries" target="_blank" rel="noopener">ESPN injuries</a>` : ""}${LG.id === "nfl" ? `, <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>` : ""}.</p>`));
   return `<details class="why"><summary>Details and research</summary><div class="rp">${numsHtml(g)}${meter(g)}${out.join("")}</div></details>`;
 }
+
+/* ---------------------------- public confidence display ---------------------------- */
+const pc0 = v => Math.round(v * 100) + "%";
+function estLine(g, k){
+  ensureMC(g);
+  const e = g.m && g.m.est && g.m.est[k]; if(!e) return "";
+  if(estStale(g)) return `<div class="est">Estimate withheld: the data is more than 60 minutes old. Reload to refresh it.</div>`;
+  const fl = e.pShr <= 0.5 ? " \u00b7 no edge over the market" : "";
+  return `<div class="est">Confidence <b>${pc0(e.conf)}</b> <span>(${pc0(e.lo)}\u2013${pc0(e.hi)} range)</span> \u00b7 an estimate, not a guarantee${e.calibrated ? ` \u00b7 calibrated on ${e.calN} graded picks` : " \u00b7 not yet calibrated"}${fl}</div>`;
+}
+let SERVER_LOG = null;
+async function loadServerLog(seq){
+  let v = null;
+  try{ const r = await fetch(`data/archive/${LG.id}.json?t=${Math.floor(Date.now() / 600000)}`); if(r.ok) v = await r.json(); }catch(e){}
+  if(seq !== loadSeq) return;
+  SERVER_LOG = v;
+  if(SLOTS.length && view !== "results") renderGames();
+}
+function logBadge(g){
+  if(g.completed || g.voided) return "";
+  const r = SERVER_LOG && SERVER_LOG[g.id];
+  return r && Date.parse(r.predictedAt) < Date.parse(g.date) ? `<span class="logb ok">Logged before tip-off</span>` : `<span class="logb">Not yet in the public pick log</span>`;
+}
+function calibrationHtml(all){
+  const rows = ["ml", "ats", "ou"].map(k => {
+    const ps = [], ys = [], raw = [];
+    all.forEach(g => {
+      if(!g.completed || g.voided) return;
+      const rec = resMode === "arch" ? g.arch : g.m; if(!rec) return;
+      const e = resMode === "arch" ? rec.est && rec.est[k] : g.m.est && g.m.est[k], r = rec[k];
+      if(!e || (r !== "W" && r !== "L")) return;
+      ps.push(e.conf); raw.push(e.pRaw); ys.push(r === "W" ? 1 : 0);
+    });
+    return {k, ps, ys, raw, a: reliability(ps, ys), b: reliability(raw, ys)};
+  });
+  const name = {ml: "Moneyline", ats: "Spread", ou: "Totals"}, f = v => v == null ? "n/a" : v.toFixed(3), P = v => v == null ? "n/a" : pc0(v);
+  const svg = r => {
+    const pts = r.a.bins.filter(b => b.n).map(b => `<circle cx="${(10 + b.avg * 120).toFixed(1)}" cy="${(130 - b.rate * 120).toFixed(1)}" r="${Math.min(7, 2 + Math.sqrt(b.n) / 2).toFixed(1)}" fill="#0E7A4B"/>`).join("");
+    return `<svg viewBox="0 0 140 140" width="120" height="120" role="img" aria-label="Reliability chart: dots on the diagonal mean the score matched results"><rect x="10" y="10" width="120" height="120" fill="none" stroke="#D9E0D6"/><line x1="10" y1="130" x2="130" y2="10" stroke="#9AA9A0" stroke-dasharray="3 3"/>${pts}</svg>`;
+  };
+  return `<p>Each point is a group of picks with similar displayed confidence: horizontal is what was displayed, vertical is how often they won. On the dashed diagonal means well calibrated. ${resMode === "arch" ? "Archived pregame picks." : "Reconstructed walk-forward backtest, not a live record."} Pushes are left out. Small groups are noisy.</p>
+  ${rows.map(r => `<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:12px">${svg(r)}<div style="flex:1;min-width:240px"><b>${name[r.k]}</b> \u00b7 ${r.a.n} graded picks
+    <div class="note">Brier ${f(r.a.brier)} (before calibration and shrinkage: ${f(r.b.brier)}) \u00b7 log loss ${f(r.a.logLoss)} (before: ${f(r.b.logLoss)}) \u00b7 calibration error ${f(r.a.ece)} (before: ${f(r.b.ece)})</div>
+    <div class="tablewrap" style="padding:6px 0 0"><table style="min-width:360px"><thead><tr><th>Displayed</th><th>Picks</th><th>Average shown</th><th>Won</th></tr></thead><tbody>${r.a.bins.filter(b => b.n).map(b => `<tr><td>${P(b.lo)}\u2013${P(Math.min(b.hi, 1))}</td><td>${b.n}</td><td>${P(b.avg)}</td><td>${P(b.rate)}</td></tr>`).join("") || `<tr><td colspan="4">No graded picks yet</td></tr>`}</tbody></table></div></div></div>`).join("")}`;
+}
+
 const fmtEV = v => `${v >= 0 ? "+" : "\u2212"}${Math.abs(v * 100).toFixed(1)}%`;
 function spreadBlock(g){
   const m = g.m, q = g.q || {ok: false, reasons: []}, ec = pickEconomics(g).spread;
@@ -1479,9 +1716,9 @@ function spreadBlock(g){
   if(q.ok){
     const tier = ec ? tierOf(ec.ev, g.conf, TIER_UNLOCK.games) : null;
     return `<div><div class="l">Qualified spread pick</div><div class="v flag">${esc(pickText(g))}${pill(m.ats)}</div>
-      <div class="sub">Gap ${m.edge.toFixed(1)}${ec ? ` \u00b7 EV ${fmtEV(ec.ev)} at ${fmtML(ec.price)}${ec.assumed ? " (assumed)" : ""}` : ""} \u00b7 confidence ${g.conf}${tier ? ` \u00b7 ${tier}` : ""}</div></div>`;
+      <div class="sub">Gap ${m.edge.toFixed(1)}${ec ? ` \u00b7 EV ${fmtEV(ec.ev)} at ${fmtML(ec.price)}${ec.assumed ? " (assumed)" : ""}` : ""} \u00b7 input reliability ${g.conf}/100${tier ? ` \u00b7 ${tier}` : ""}</div>${estLine(g, "ats")}</div>`;
   }
-  return `<div><div class="l">Spread</div><div class="v small">No qualified pick</div><div class="sub">Lean: ${esc(pickText(g))}${pill(m.ats)}</div></div>`;
+  return `<div><div class="l">Spread</div><div class="v small">No qualified pick</div><div class="sub">Lean: ${esc(pickText(g))}${pill(m.ats)}</div>${estLine(g, "ats")}</div>`;
 }
 function numsHtml(g){
   const m = g.m, mk = g.market || {}, hasLine = m.edge != null;
@@ -1496,8 +1733,8 @@ function numsHtml(g){
 }
 function card(g){
   const m = g.m;
-  const status = g.state === "in" ? `<span class="status live">\u25cf Live \u00b7 ${esc(g.detail)}</span>`
-               : g.completed ? `<span class="status">Final</span>` : `<b>${esc(timeStr(g.date))}</b>`;
+  const status = (g.state === "in" ? `<span class="status live">\u25cf Live \u00b7 ${esc(g.detail)}</span>`
+               : g.completed ? `<span class="status">Final</span>` : `<b>${esc(timeStr(g.date))}</b>`) + logBadge(g);
   const joiner = g.neutral ? "versus" : "at";
   return `<article class="card" id="g${g.id}">
     <div class="card-head">${status}<span>${esc(g.venue)}${g.neutral ? " \u00b7 neutral site" : ""}${g.weather ? ` \u00b7 ${Math.round(g.weather.temp)}\u00b0F, ${Math.round(g.weather.wind)} mph wind${g.weather.snow ? ", snow" : g.weather.precip >= 0.02 ? ", rain" : ""}` : ""}</span></div>
@@ -1506,7 +1743,7 @@ function card(g){
       <div class="matchup" aria-label="${esc(g.away.name)} ${joiner} ${esc(g.home.name)}">${teamRow(g, "away")}${teamRow(g, "home")}</div>
       <div class="side"><div class="pickbox">
         ${spreadBlock(g)}
-        <div><div class="l">Projected winner</div><div class="v small">${esc(mlPickText(g))}${pill(m.ml)}</div><div class="sub">${(m.winProb * 100).toFixed(0)}% win probability</div></div>
+        <div><div class="l">Projected winner</div><div class="v small">${esc(mlPickText(g))}${pill(m.ml)}</div><div class="sub">Model ${(m.winProb * 100).toFixed(0)}% before calibration</div>${estLine(g, "ml")}</div>
       </div></div>
     </div>
     <div class="cdetails">${whyHtml(g)}</div>
@@ -1708,6 +1945,7 @@ function schedule(){
 function start(){
   document.getElementById("games").innerHTML = `<p class="empty">Loading games\u2026</p>`;
   load(true).catch(showError);
+  loadServerLog(loadSeq);
 }
 
 /* ---------------------------- optional odds provider: The Odds API (needs your own key) ---------------------------- */
@@ -2039,7 +2277,7 @@ function calcHtml(r){
   risks.push("Usage, snaps, targets and routes are not in this feed, so role changes are not modeled");
   const src = `${esc(entry.source)}${entry.updated ? `, updated ${esc(new Date(entry.updated).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}))}` : ""}${ev.stale ? " (STALE: refresh before using)" : ""}`;
   return `<div class="vline"><span class="rate ${ev.tier === "PASS" ? "lo" : ev.tier === "LEAN" ? "mid" : "hi"}">${ev.tier === "PASS" ? "PASS" : side + " " + line}</span> <b>${ev.tier}</b></div>
-    <small>Over ${P(ev.pr.over)} / under ${P(ev.pr.under)}${ev.pr.push ? ` / push ${P(ev.pr.push)}` : ""} \u00b7 ${side} at ${fmtML(ev.price)}${ev.assumed ? " (assumed)" : ""} \u00b7 EV ${fmtEV(ev.ev)} \u00b7 confidence ${ev.conf}</small>
+    <small>Over ${P(ev.pr.over)} / under ${P(ev.pr.under)}${ev.pr.push ? ` / push ${P(ev.pr.push)}` : ""} \u00b7 ${side} at ${fmtML(ev.price)}${ev.assumed ? " (assumed)" : ""} \u00b7 EV ${fmtEV(ev.ev)} \u00b7 input reliability ${ev.conf}/100 (not a probability)</small>
     <small>${proj}</small>
     <details class="pmore"><summary>Why</summary>
       <small>The break-even at this price is ${P(ev.be)}; edge ${ppts(ev.edge)}; expected value ${fmtEV(ev.ev)} per unit staked${ev.hold != null ? `; market margin ${(ev.hold * 100).toFixed(1)}%` : ""}. Line from ${src}.</small>
@@ -2209,7 +2447,7 @@ function passBoard(x){
 }
 function boardReport(list){
   return `${LG.name} player props, ranked (lines and odds as entered; model estimates, not guarantees)\n` + (list.length ? list.map((x, i) =>
-    `${i + 1}. ${x.r.name} (${x.r.team} vs ${x.r.opp}) ${x.r.mk.label} ${x.ev.side} ${x.e.line} at ${fmtML(x.ev.price)}${x.ev.assumed ? " (assumed)" : ""} | model ${Math.round(x.ev.p * 100)}% | EV ${fmtEV(x.ev.ev)} | confidence ${x.ev.conf}/100 | ${x.ev.tier}`).join("\n") : "NO QUALIFYING BETS");
+    `${i + 1}. ${x.r.name} (${x.r.team} vs ${x.r.opp}) ${x.r.mk.label} ${x.ev.side} ${x.e.line} at ${fmtML(x.ev.price)}${x.ev.assumed ? " (assumed)" : ""} | model ${Math.round(x.ev.p * 100)}% | EV ${fmtEV(x.ev.ev)} | input reliability ${x.ev.conf}/100 | ${x.ev.tier}`).join("\n") : "NO QUALIFYING BETS");
 }
 function renderPropsBoard(){
   const el = document.getElementById("games"), games = slateGames(), loaded = games.filter(g => PROPDATA[g.id]).length;
@@ -2235,9 +2473,9 @@ function renderPropsBoard(){
       ${sel("pbTier", [["ALL", "All tiers"], ["LEAN+", "Lean or better"]], PB.tier)}
       ${sel("pbP", [[0, "Any probability"], [55, "55%+"], [60, "60%+"], [65, "65%+"]], PB.minP)}
       ${sel("pbEdge", [[0, "Any edge"], [2, "Edge 2+ pts"], [4, "Edge 4+ pts"], [6, "Edge 6+ pts"]], PB.minEdge)}
-      ${sel("pbConf", [[0, "Any confidence"], [40, "Confidence 40+"], [55, "Confidence 55+"], [70, "Confidence 70+"]], PB.minConf)}
+      ${sel("pbConf", [[0, "Any reliability"], [40, "Reliability 40+"], [55, "Reliability 55+"], [70, "Reliability 70+"]], PB.minConf)}
       ${sel("pbEv", [[0, "Any EV"], [2, "EV 2%+"], [5, "EV 5%+"]], PB.minEv)}
-      ${sel("pbSort", [["ev", "Sort: expected value"], ["edge", "Sort: edge"], ["prob", "Sort: probability"], ["conf", "Sort: confidence"]], PB.sort)}
+      ${sel("pbSort", [["ev", "Sort: expected value"], ["edge", "Sort: edge"], ["prob", "Sort: probability"], ["conf", "Sort: input reliability"]], PB.sort)}
     </div></details>
     <p class="note" style="margin-top:10px">Ranked by value, not probability alone. Props from one game are correlated, so don't stack them as if independent. Confidence rates input reliability and is not a probability.</p>
     ${body}</section>`;
@@ -2324,7 +2562,7 @@ function totalsCard(g, H, leagueAvg){
   const recent = code => { const a = (H[code] || []).filter(x => x.t < kick); const l = a.slice(-5);
     return {n: l.length, avg: l.length ? l.reduce((x, y) => x + y.tot, 0) / l.length : null, rest: a.length ? (kick - a[a.length - 1].t) / 864e5 : null}; };
   const rh = recent(g.home.code), ra = recent(g.away.code);
-  const status = g.state === "in" ? `<span class="status live">● Live · ${esc(g.detail)}</span>` : g.completed ? `<span class="status">Final ${g.away.score + g.home.score}</span>` : `<b>${esc(timeStr(g.date))}</b>`;
+  const status = g.state === "in" ? `<span class="status live">\u25cf Live \u00b7 ${esc(g.detail)}</span>` : g.completed ? `<span class="status">Final ${g.away.score + g.home.score}</span>` : `<b>${esc(timeStr(g.date))}</b>`;
   const notes = [];
   if(rh.avg != null && ra.avg != null && mk.total != null){
     const env = (rh.avg + ra.avg) / 2;
@@ -2340,13 +2578,13 @@ function totalsCard(g, H, leagueAvg){
     <div class="card-head">${status}<span>${esc(g.away.name)} at ${esc(g.home.name)}</span></div>
     <div class="tbody">
       <div class="tnums">
-        <div>Market total<b>${mk.total != null ? mk.total.toFixed(1) : "—"}</b></div>
+        <div>Market total<b>${mk.total != null ? mk.total.toFixed(1) : "\u2014"}</b></div>
         <div>Model total<b class="hi">${m.total.toFixed(1)}</b></div>
-        <div>Gap<b>${mk.total != null ? (m.total - mk.total >= 0 ? "+" : "−") + Math.abs(m.total - mk.total).toFixed(1) : "—"}</b></div>
+        <div>Gap<b>${mk.total != null ? (m.total - mk.total >= 0 ? "+" : "\u2212") + Math.abs(m.total - mk.total).toFixed(1) : "\u2014"}</b></div>
       </div>
       <div class="tpick">${mk.total == null ? `<div class="l">Over/Under</div><div class="v small">No total posted</div>` :
-        q.ok ? `<div class="l">Qualified total</div><div class="v flag">${lean} ${mk.total.toFixed(1)}${pill(m.ou)}</div><div class="sub">${(pOf * 100).toFixed(0)}% model probability${ec ? ` · EV ${fmtEV(ec.ev)} at ${fmtML(ec.price)}${ec.assumed ? " (assumed)" : ""}` : ""}</div>`
-        : `<div class="l">Over/Under</div><div class="v small">No qualified pick</div><div class="sub">Lean: ${lean ? `${lean} ${mk.total.toFixed(1)}${pOf != null ? ` (${(pOf * 100).toFixed(0)}%)` : ""}` : "none"}${pill(m.ou)}</div>`}</div>
+        q.ok ? `<div class="l">Qualified total</div><div class="v flag">${lean} ${mk.total.toFixed(1)}${pill(m.ou)}</div><div class="sub">${ec ? `EV ${fmtEV(ec.ev)} at ${fmtML(ec.price)}${ec.assumed ? " (assumed)" : ""}` : ""}</div>${estLine(g, "ou")}`
+        : `<div class="l">Over/Under</div><div class="v small">No qualified pick</div><div class="sub">Lean: ${lean ? `${lean} ${mk.total.toFixed(1)}` : "none"}${pill(m.ou)}</div>${estLine(g, "ou")}`}</div>
     </div>
     <details class="why tdet"><summary>Why ${q.ok ? "it qualified" : "it did not qualify"} and research context</summary><div class="rp">
       ${q.ok ? "" : `<h4>Not qualified because</h4><p>${q.reasons.map(esc).join("</p><p>")}</p>`}
@@ -2362,7 +2600,7 @@ function renderTotalsBoard(){
   const H = totalsHistory();
   const head = `<section class="day"><h3>Over/Under research <small>${list.length} ${list.length === 1 ? "game" : "games"}, biggest model-market gap first</small></h3>
     <p class="note" style="max-width:72ch;margin-top:10px">The ratings model projects each team's points from its offensive and defensive ratings, then compares the total with the posted line. A pick only qualifies when the gap clears ${LG.totEdgeMin} points, both teams have at least ${LG.minGames} games, the experimental model agrees and the expected value is positive. Those thresholds are hand-set and have not been learned from data. Past results below are reconstructed walk-forward, not an archived live record.</p>
-    <p class="note" style="margin-top:8px"><b>Totals hit rate in the data loaded:</b> all games ${pc(rec.w, rec.l)} (${rec.w}-${rec.l}${rec.p ? `-${rec.p}` : ""}, ${rec.n} graded) · qualified only ${pc(rec.qw, rec.ql)} (${rec.qw}-${rec.ql}${rec.qp ? `-${rec.qp}` : ""}, ${rec.qn} graded). Small samples; no win rate is promised.</p></section>`;
+    <p class="note" style="margin-top:8px"><b>Totals hit rate in the data loaded:</b> all games ${pc(rec.w, rec.l)} (${rec.w}-${rec.l}${rec.p ? `-${rec.p}` : ""}, ${rec.n} graded) \u00b7 qualified only ${pc(rec.qw, rec.ql)} (${rec.qw}-${rec.ql}${rec.qp ? `-${rec.qp}` : ""}, ${rec.qn} graded). Small samples; no win rate is promised.</p></section>`;
   if(!list.length){ el.innerHTML = head + `<p class="empty">No games match these filters.</p>`; return; }
   const qn = list.filter(g => qualifyTotal(g).ok).length;
   el.innerHTML = head + `<p class="note" style="margin-top:14px">${qn ? `${qn} qualified ${qn === 1 ? "total" : "totals"} on this slate.` : "No qualified totals on this slate. Not every game has a pick, and that is intended."}</p>` + list.map(g => totalsCard(g, H)).join("");
@@ -2381,7 +2619,7 @@ function updateNav(){
   document.title = `${LG.name} Projections - Pointwise`;
 }
 function clearBoard(){
-  ["plays", "tiles", "weeklyTable", "methodBody", "compareBody", "sourcesBody", "reviewBody", "resMode", "dayFilter", "week"].forEach(id => { document.getElementById(id).innerHTML = ""; });
+  ["plays", "tiles", "weeklyTable", "methodBody", "compareBody", "calibBody", "sourcesBody", "reviewBody", "resMode", "dayFilter", "week"].forEach(id => { document.getElementById(id).innerHTML = ""; });
   document.getElementById("games").innerHTML = `<p class="empty">Loading games...</p>`;
   document.getElementById("heroTitle").textContent = "Loading";
   document.getElementById("heroLeague").textContent = LG.name;
@@ -2400,7 +2638,7 @@ function switchLeague(id){
   SLOTS = []; GAMES = []; selIdx = 0; followLatest = true; lastUpdated = null; INJ = {}; WX_COUNT = 0;
   dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = "";
   document.getElementById("rankedOnly").checked = false; document.getElementById("edgeOnly").checked = false; document.getElementById("search").value = "";
-  OPEN_PROPS.clear(); view = "games"; PB.msg = "";
+  OPEN_PROPS.clear(); view = "games"; PB.msg = ""; SERVER_LOG = null;
   updateNav(); clearBoard(); start();
 }
 function syncFromHash(){

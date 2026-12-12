@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit and requirement tests
+        run: node pointwise-tests.js index.html
+      - name: Calibration gate (fails on over-confidence, calibration error above 0.05, stale data, edited log)
+        run: node scripts/gate.js
