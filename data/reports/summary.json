@@ -1,0 +1,770 @@
+{
+ "generatedAt": "2026-12-13T07:38:42.426Z",
+ "note": "Admin report. ROI uses -110 where a price was not logged. Reconstructed backtests are not included; only the public pick log.",
+ "leagues": {
+  "cfb": {
+   "ml": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ats": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ou": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   }
+  },
+  "nba": {
+   "ml": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ats": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ou": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   }
+  },
+  "ncaab": {
+   "ml": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ats": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ou": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   }
+  },
+  "nfl": {
+   "ml": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ats": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   },
+   "ou": {
+    "n": 0,
+    "meanConf": null,
+    "hitRate": null,
+    "brier": null,
+    "logLoss": null,
+    "ece": null,
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.5,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0001,
+      "n": 0,
+      "avg": null,
+      "rate": null,
+      "gap": null
+     }
+    ],
+    "before": {
+     "brier": null,
+     "logLoss": null,
+     "ece": null
+    },
+    "roiAll": null,
+    "roiAssumedShare": null,
+    "roiLast": null,
+    "clvMean": null,
+    "clvN": 0,
+    "clvPositive": null,
+    "calibratedShare": null,
+    "rolling": []
+   }
+  }
+ }
+}
