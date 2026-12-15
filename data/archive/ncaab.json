@@ -476,7 +476,21 @@
   },
   "source": "server",
   "prevHash": "1aaa361e29ddfde6dab00f5e20a1d04f1bd22921570ef5f7770ce922d2f4a3dc",
-  "hash": "6868f3efbed96fa40a60194540dcd23b035199ee49c04d742f7207ae114ee5d2"
+  "hash": "6868f3efbed96fa40a60194540dcd23b035199ee49c04d742f7207ae114ee5d2",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -32.5,
+    "total": 146.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401906812": {
   "v": 1,
@@ -740,7 +754,21 @@
   },
   "source": "server",
   "prevHash": "6868f3efbed96fa40a60194540dcd23b035199ee49c04d742f7207ae114ee5d2",
-  "hash": "769781a7158fb26e51d29ffb317cad7a6b98c1db4c64fb69778479498d358ecc"
+  "hash": "769781a7158fb26e51d29ffb317cad7a6b98c1db4c64fb69778479498d358ecc",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -32.5,
+    "total": 151.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401909521": {
   "v": 1,
@@ -872,7 +900,21 @@
   },
   "source": "server",
   "prevHash": "769781a7158fb26e51d29ffb317cad7a6b98c1db4c64fb69778479498d358ecc",
-  "hash": "81c10b6858402aab5a924e9a70ec12c5394358a78a7cc8d03e98c86eed6089ef"
+  "hash": "81c10b6858402aab5a924e9a70ec12c5394358a78a7cc8d03e98c86eed6089ef",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -32.5,
+    "total": 150.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401909691": {
   "v": 1,
@@ -1070,7 +1112,87 @@
   },
   "source": "server",
   "prevHash": "81c10b6858402aab5a924e9a70ec12c5394358a78a7cc8d03e98c86eed6089ef",
-  "hash": "a7e7958f33c95e3c0ea8c4690d1118cd1f262c8f0f4cc6cc12fe73d44103057e"
+  "hash": "a7e7958f33c95e3c0ea8c4690d1118cd1f262c8f0f4cc6cc12fe73d44103057e",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -20.5,
+    "total": 136.5,
+    "mlHome": -3800,
+    "mlAway": 1860,
+    "spreadPriceHome": -107,
+    "spreadPriceAway": -112,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
+  }
+ },
+ "401909714": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401909714",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "PITT",
+   "name": "Pittsburgh Panthers"
+  },
+  "away": {
+   "code": "GAST",
+   "name": "Georgia State Panthers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 10.961994100381446,
+   "total": 149.14623043482885,
+   "ph": 80.05411226760515,
+   "pa": 69.0921181672237,
+   "pHome": 0.6844966918444391,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 11.067680148992011,
+   "total": 149.2053880943974,
+   "ph": 80.1365341216947,
+   "pa": 69.06885397270268,
+   "pHome": 0.6869815448052128,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "9ff00d1bdc54fbbaf992ee09f0b4ff022b57c78a3adf4efd0cc7784a848ad2fd",
+  "hash": "1537bd1d5392cf4ba709170530ce3048f8a2d7ff8be47a1fd12f83dd16825150"
  },
  "401909723": {
   "v": 1,
@@ -1202,7 +1324,21 @@
   },
   "source": "server",
   "prevHash": "a7e7958f33c95e3c0ea8c4690d1118cd1f262c8f0f4cc6cc12fe73d44103057e",
-  "hash": "6331c1cc49597aef8575c14483d50fb91343a849331bdf126c434a8e5fdbcc9e"
+  "hash": "6331c1cc49597aef8575c14483d50fb91343a849331bdf126c434a8e5fdbcc9e",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -28.5,
+    "total": 149.5,
+    "mlHome": -10000,
+    "mlAway": 4000,
+    "spreadPriceHome": -110,
+    "spreadPriceAway": -110,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401909767": {
   "v": 1,
@@ -1268,7 +1404,21 @@
   },
   "source": "server",
   "prevHash": "6331c1cc49597aef8575c14483d50fb91343a849331bdf126c434a8e5fdbcc9e",
-  "hash": "9901195a6b9121c26e68d20cf674a003c35c812aa4266db589c9232775792745"
+  "hash": "9901195a6b9121c26e68d20cf674a003c35c812aa4266db589c9232775792745",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -16.5,
+    "total": 156.5,
+    "mlHome": -1900,
+    "mlAway": 1160,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -113,
+    "underPrice": -107,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401909779": {
   "v": 1,
@@ -1457,6 +1607,138 @@
     "provider": "DraftKings"
    }
   }
+ },
+ "401909780": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401909780",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T02:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "MOST",
+   "name": "Missouri State Bears"
+  },
+  "away": {
+   "code": "ISU",
+   "name": "Iowa State Cyclones"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -7.810200270529137,
+   "total": 137.96348387552706,
+   "ph": 65.07664180249895,
+   "pa": 72.88684207302809,
+   "pHome": 0.36609585920815707,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -9.632380986885977,
+   "total": 137.84381291060845,
+   "ph": 64.10571596186124,
+   "pa": 73.73809694874721,
+   "pHome": 0.3357406538767434,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "1537bd1d5392cf4ba709170530ce3048f8a2d7ff8be47a1fd12f83dd16825150",
+  "hash": "1a2517dd2e83fa1becdb91d4d2c82bc57cf1b587eac2d5e3aa2c515e7bc9c6fd"
+ },
+ "401909804": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401909804",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "KSU",
+   "name": "Kansas State Wildcats"
+  },
+  "away": {
+   "code": "LR",
+   "name": "Little Rock Trojans"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 4.827294680137541,
+   "total": 156.9211376463976,
+   "ph": 80.87421616326756,
+   "pa": 76.04692148313002,
+   "pHome": 0.583756416228389,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 6.950380079644802,
+   "total": 156.89390370605605,
+   "ph": 81.92214189285042,
+   "pa": 74.97176181320562,
+   "pHome": 0.6202078695544362,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "1a2517dd2e83fa1becdb91d4d2c82bc57cf1b587eac2d5e3aa2c515e7bc9c6fd",
+  "hash": "2d3427ba582da80559154750011351d70d889ec9f6efc79fccafd0b8d23a620f"
  },
  "401911053": {
   "v": 1,
@@ -1720,7 +2002,153 @@
   },
   "source": "server",
   "prevHash": "9901195a6b9121c26e68d20cf674a003c35c812aa4266db589c9232775792745",
-  "hash": "3591edab4ce0eac003be1b024674107494ee16ab697aa84eacd48aa67175f9e3"
+  "hash": "3591edab4ce0eac003be1b024674107494ee16ab697aa84eacd48aa67175f9e3",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -12.5,
+    "total": 140.5,
+    "mlHome": -790,
+    "mlAway": 576,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "Draft Kings"
+   }
+  }
+ },
+ "401911235": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911235",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T19:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "LUC",
+   "name": "Loyola Chicago Ramblers"
+  },
+  "away": {
+   "code": "FAU",
+   "name": "Florida Atlantic Owls"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 3.0217853007155355,
+   "total": 147.98387650582487,
+   "ph": 75.5028309032702,
+   "pa": 72.48104560255466,
+   "pHome": 0.5526671639866954,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 3.5336696971424857,
+   "total": 147.96896425895267,
+   "ph": 75.75131697804757,
+   "pa": 72.21764728090508,
+   "pHome": 0.5618213290614573,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "2d3427ba582da80559154750011351d70d889ec9f6efc79fccafd0b8d23a620f",
+  "hash": "bbf7a634adafe80263413a8dc3ff60a445837b09874dd56bc8879277db099ace"
+ },
+ "401911246": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911246",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "RICH",
+   "name": "Richmond Spiders"
+  },
+  "away": {
+   "code": "W&M",
+   "name": "William & Mary Tribe"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 7.1076132843369635,
+   "total": 161.54272451170115,
+   "ph": 84.32516889801906,
+   "pa": 77.2175556136821,
+   "pHome": 0.6222619835734633,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 8.770330497287162,
+   "total": 161.52780577655068,
+   "ph": 85.14906813691891,
+   "pa": 76.37873763963175,
+   "pHome": 0.6503107568156912,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "bbf7a634adafe80263413a8dc3ff60a445837b09874dd56bc8879277db099ace",
+  "hash": "2102f19c6b462c7f58f1185447b02af6571bd609d13171a755c4733dc9b0bd38"
  },
  "401911258": {
   "v": 1,
@@ -1786,7 +2214,21 @@
   },
   "source": "server",
   "prevHash": "3591edab4ce0eac003be1b024674107494ee16ab697aa84eacd48aa67175f9e3",
-  "hash": "688a8d59dc8910875fc08a18c852d5520875abd987005ae718e2b70119e67fe1"
+  "hash": "688a8d59dc8910875fc08a18c852d5520875abd987005ae718e2b70119e67fe1",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -40.5,
+    "total": 159.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -105,
+    "underPrice": -115,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401911267": {
   "v": 1,
@@ -1854,6 +2296,204 @@
   "prevHash": "d39f1d192d485c1e498cafe6edea072b04c04e59fb0dbaeb794241f64b1f8815",
   "hash": "15c9edbe2832bf751ae8657e6b5a3ea20f98830c6cc5a1480ab4e72adc796364"
  },
+ "401911284": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911284",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T23:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "NIA",
+   "name": "Niagara Purple Eagles"
+  },
+  "away": {
+   "code": "BING",
+   "name": "Binghamton Bearcats"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -1.8499412008092406,
+   "total": 144.31218345190618,
+   "ph": 71.23112112554847,
+   "pa": 73.08106232635771,
+   "pHome": 0.4676981270774967,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 0.47099365190302933,
+   "total": 144.26210609537077,
+   "ph": 72.3665498736369,
+   "pa": 71.89555622173387,
+   "pHome": 0.5082728391492253,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "2102f19c6b462c7f58f1185447b02af6571bd609d13171a755c4733dc9b0bd38",
+  "hash": "3a26d4763bbe00a1a4dae2db0b297228817833a2d5f43a6cbd983369aef0924c"
+ },
+ "401911342": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911342",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "AF",
+   "name": "Air Force Falcons"
+  },
+  "away": {
+   "code": "ALST",
+   "name": "Alabama State Hornets"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 12.352139272667685,
+   "total": 155.47078837357856,
+   "ph": 83.91146382312313,
+   "pa": 71.55932455045544,
+   "pHome": 0.7058224145452878,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 12.710496271095664,
+   "total": 155.44577652628584,
+   "ph": 84.07813639869076,
+   "pa": 71.3676401275951,
+   "pHome": 0.7121395730848707,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "3a26d4763bbe00a1a4dae2db0b297228817833a2d5f43a6cbd983369aef0924c",
+  "hash": "3619e42e9bae8e9db16a36c8bea3e2569394195ad3049ace145562412eaecef5"
+ },
+ "401911353": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911353",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T23:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "FLA",
+   "name": "Florida Gators"
+  },
+  "away": {
+   "code": "GCU",
+   "name": "Grand Canyon Lopes"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 2.2919273148451538,
+   "total": 154.85093068432224,
+   "ph": 78.5714289995837,
+   "pa": 76.27950168473855,
+   "pHome": 0.5399959344653006,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 2.5923490066929844,
+   "total": 154.75505597021314,
+   "ph": 78.67370248845306,
+   "pa": 76.08135348176008,
+   "pHome": 0.5454374323778881,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "3619e42e9bae8e9db16a36c8bea3e2569394195ad3049ace145562412eaecef5",
+  "hash": "cae2f3cf50bc921bf3b07a38c72351b40f3f388ac3a57d5263cab5b202885383"
+ },
  "401911385": {
   "v": 1,
   "league": "ncaab",
@@ -1919,6 +2559,270 @@
   "source": "server",
   "prevHash": "15c9edbe2832bf751ae8657e6b5a3ea20f98830c6cc5a1480ab4e72adc796364",
   "hash": "5f1c720cab04f7693628ec499abb6bfe95c1ad9feb84f15a72c2d51cfed21245"
+ },
+ "401911386": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911386",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T19:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "CHSO",
+   "name": "Charleston Southern Buccaneers"
+  },
+  "away": {
+   "code": "PDMT",
+   "name": "Piedmont Lions"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 12.14697357935664,
+   "total": 151.20877833219902,
+   "ph": 81.67787595577784,
+   "pa": 69.5309023764212,
+   "pHome": 0.7027171977710398,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 13.583079317213503,
+   "total": 151.19927052827055,
+   "ph": 82.39117492274202,
+   "pa": 68.80809560552852,
+   "pHome": 0.7251021038367209,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "cae2f3cf50bc921bf3b07a38c72351b40f3f388ac3a57d5263cab5b202885383",
+  "hash": "c4d14abd2ef9e6b77e1d56d20a8f31d945bd9bf545b0f3624059a1b73a7be607"
+ },
+ "401911399": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911399",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T23:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "GWEB",
+   "name": "Gardner-Webb Runnin' Bulldogs"
+  },
+  "away": {
+   "code": "TOCC",
+   "name": "Toccoa Falls Eagles"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 6.36938642694588,
+   "total": 145.80698099516772,
+   "ph": 76.0881837110568,
+   "pa": 69.71879728411092,
+   "pHome": 0.6099086294092514,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 7.8305720657280204,
+   "total": 145.73665977908524,
+   "ph": 76.78361592240663,
+   "pa": 68.9530438566786,
+   "pHome": 0.634870793107982,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "c4d14abd2ef9e6b77e1d56d20a8f31d945bd9bf545b0f3624059a1b73a7be607",
+  "hash": "a936faf787de9361c47153216f0de3a9ca6b9a62d32f4c8b70bdad0a545f95d1"
+ },
+ "401911463": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911463",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T21:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "NEV",
+   "name": "Nevada Wolf Pack"
+  },
+  "away": {
+   "code": "CSU",
+   "name": "Colorado State Rams"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 6.105525986313694,
+   "total": 150.59072978779574,
+   "ph": 78.34812788705472,
+   "pa": 72.24260190074102,
+   "pHome": 0.6054654422068073,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 6.639487479509455,
+   "total": 150.5888885652567,
+   "ph": 78.61418802238308,
+   "pa": 71.97470054287362,
+   "pHome": 0.6149859405131064,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "a936faf787de9361c47153216f0de3a9ca6b9a62d32f4c8b70bdad0a545f95d1",
+  "hash": "83e622aea5f1a6022f2828428c933b978f2fed3157e282239f6b63e7b4e34180"
+ },
+ "401911477": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911477",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T03:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "STAN",
+   "name": "Stanford Cardinal"
+  },
+  "away": {
+   "code": "SJSU",
+   "name": "San José State Spartans"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 6.060080009909271,
+   "total": 147.68243317121147,
+   "ph": 76.87125659056038,
+   "pa": 70.81117658065111,
+   "pHome": 0.6046987656055502,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 7.270847340772164,
+   "total": 147.67302926704372,
+   "ph": 77.47193830390793,
+   "pa": 70.20109096313577,
+   "pHome": 0.6255677640148298,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "83e622aea5f1a6022f2828428c933b978f2fed3157e282239f6b63e7b4e34180",
+  "hash": "8ccf3ac6789e110e8441fcefe82957ebb07bcf31ed3c0d0413a0d8b6c2798d6b"
  },
  "401911527": {
   "v": 1,
@@ -1986,6 +2890,25 @@
   "prevHash": "5c379283cb9815892b99ffb49188a5c459d1b4e39ae85609dd47489cfd25ee2b",
   "hash": "60838eae44cdea712b6e8da595c2cea77b704464cf2c14e01661f23e7508f184",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -2.5,
+    "total": 142.5,
+    "mlHome": -155,
+    "mlAway": 128,
+    "spreadPriceHome": -118,
+    "spreadPriceAway": -103,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 71,
+   "awayScore": 53,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:36.507Z",
    "market": {
     "homeLine": -2.5,
@@ -2714,7 +3637,87 @@
   },
   "source": "server",
   "prevHash": "688a8d59dc8910875fc08a18c852d5520875abd987005ae718e2b70119e67fe1",
-  "hash": "b0e609641e7c9336d4fbfd325b117fdfc71d07899b7377144af5418ccf28b227"
+  "hash": "b0e609641e7c9336d4fbfd325b117fdfc71d07899b7377144af5418ccf28b227",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 151.5,
+    "mlHome": -116,
+    "mlAway": -104,
+    "spreadPriceHome": -101,
+    "spreadPriceAway": -120,
+    "overPrice": -105,
+    "underPrice": -115,
+    "provider": "Draft Kings"
+   }
+  }
+ },
+ "401916294": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401916294",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T22:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "IU",
+   "name": "Indiana Hoosiers"
+  },
+  "away": {
+   "code": "MIZ",
+   "name": "Missouri Tigers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 5.118316366928596,
+   "total": 152.78073087675398,
+   "ph": 78.94952362184128,
+   "pa": 73.83120725491268,
+   "pHome": 0.5887241114560566,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 7.258736499987066,
+   "total": 152.70734111274035,
+   "ph": 79.98303880636371,
+   "pa": 72.72430230637664,
+   "pHome": 0.6253656403698269,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "8ccf3ac6789e110e8441fcefe82957ebb07bcf31ed3c0d0413a0d8b6c2798d6b",
+  "hash": "10f284b5235345052282cd39241fe33b11764379840f1f1d8c76214db900942f"
  },
  "401916300": {
   "v": 1,
@@ -2780,7 +3783,21 @@
   },
   "source": "server",
   "prevHash": "b0e609641e7c9336d4fbfd325b117fdfc71d07899b7377144af5418ccf28b227",
-  "hash": "99afd8d24e7d5ee6e886e1a3ad4eb6be0fcd2477225ea08dbec5d8fef386a7f1"
+  "hash": "99afd8d24e7d5ee6e886e1a3ad4eb6be0fcd2477225ea08dbec5d8fef386a7f1",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -31.5,
+    "total": 150.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401916310": {
   "v": 1,
@@ -2912,7 +3929,21 @@
   },
   "source": "server",
   "prevHash": "99afd8d24e7d5ee6e886e1a3ad4eb6be0fcd2477225ea08dbec5d8fef386a7f1",
-  "hash": "9fd32ddc78afb2bcc2c0e64a6f709c02d87b70ec7d894eddad96f775d209e6b3"
+  "hash": "9fd32ddc78afb2bcc2c0e64a6f709c02d87b70ec7d894eddad96f775d209e6b3",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -19.5,
+    "total": 143.5,
+    "mlHome": -3300,
+    "mlAway": 1700,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401917180": {
   "v": 1,
@@ -3490,6 +4521,25 @@
     "underPrice": -114,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 86,
+   "awayScore": 84,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": 4.5,
+    "total": 153.5,
+    "mlHome": 164,
+    "mlAway": -200,
+    "spreadPriceHome": -110,
+    "spreadPriceAway": -110,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401917574": {
@@ -3556,7 +4606,21 @@
   },
   "source": "server",
   "prevHash": "9fd32ddc78afb2bcc2c0e64a6f709c02d87b70ec7d894eddad96f775d209e6b3",
-  "hash": "3a386b2170056587d5d4dd29edd674575285245c11e9ed858fff7534d2c7a9ae"
+  "hash": "3a386b2170056587d5d4dd29edd674575285245c11e9ed858fff7534d2c7a9ae",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -14.5,
+    "total": 145.5,
+    "mlHome": -1120,
+    "mlAway": 770,
+    "spreadPriceHome": -102,
+    "spreadPriceAway": -119,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401917575": {
   "v": 1,
@@ -3622,7 +4686,21 @@
   },
   "source": "server",
   "prevHash": "3a386b2170056587d5d4dd29edd674575285245c11e9ed858fff7534d2c7a9ae",
-  "hash": "4929e8cc44e8f6394a8da14bb5c20b97e2ed3cc5a0788093e9c75e10727da24d"
+  "hash": "4929e8cc44e8f6394a8da14bb5c20b97e2ed3cc5a0788093e9c75e10727da24d",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 135.5,
+    "mlHome": -119,
+    "mlAway": -101,
+    "spreadPriceHome": 102,
+    "spreadPriceAway": -123,
+    "overPrice": -111,
+    "underPrice": -109,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401917576": {
   "v": 1,
@@ -3690,6 +4768,138 @@
   "prevHash": "9d3666f55e94bc1a40a3acbf9adc501a158378768340fa9e801ca279e70a11d4",
   "hash": "73b889091a12c01d91d0f533bb5289bcafbd34b7260d458d69e9f8d0b54ed6fd"
  },
+ "401917577": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401917577",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T03:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "SMC",
+   "name": "Saint Mary's Gaels"
+  },
+  "away": {
+   "code": "IONA",
+   "name": "Iona Gaels"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 13.36265373670264,
+   "total": 149.15383547991127,
+   "ph": 81.25824460830695,
+   "pa": 67.89559087160431,
+   "pHome": 0.7208934939934966,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 10.751798484382604,
+   "total": 149.14178170733896,
+   "ph": 79.94679009586079,
+   "pa": 69.19499161147819,
+   "pHome": 0.6820375541183574,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "10f284b5235345052282cd39241fe33b11764379840f1f1d8c76214db900942f",
+  "hash": "c83125a60ca7aad8dccab205e100384d38f95a6f1a755f34a306124d675118d4"
+ },
+ "401917578": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401917578",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T04:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "PAC",
+   "name": "Pacific Tigers"
+  },
+  "away": {
+   "code": "SOU",
+   "name": "Southern Jaguars"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 20.864361761560602,
+   "total": 144.63812015133175,
+   "ph": 82.75124095644617,
+   "pa": 61.886879194885566,
+   "pHome": 0.8196920966794874,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 19.9733362700697,
+   "total": 144.57023867696012,
+   "ph": 82.2717874735149,
+   "pa": 62.298451203445204,
+   "pHome": 0.8104160342338921,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "c83125a60ca7aad8dccab205e100384d38f95a6f1a755f34a306124d675118d4",
+  "hash": "01c57fc5e5d198ef64ae66cf7f9a3319db90fd8b643113c57fac759db182fb39"
+ },
  "401917943": {
   "v": 1,
   "league": "ncaab",
@@ -3754,7 +4964,21 @@
   },
   "source": "server",
   "prevHash": "4929e8cc44e8f6394a8da14bb5c20b97e2ed3cc5a0788093e9c75e10727da24d",
-  "hash": "83b36a9599dd9b94ba15256c7ec9b4e143d38ea42d9a6411a5a7496bfaf28a6b"
+  "hash": "83b36a9599dd9b94ba15256c7ec9b4e143d38ea42d9a6411a5a7496bfaf28a6b",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -12.5,
+    "total": 143.5,
+    "mlHome": -880,
+    "mlAway": 630,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -116,
+    "overPrice": -109,
+    "underPrice": -111,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401917944": {
   "v": 1,
@@ -4101,7 +5325,21 @@
   },
   "source": "server",
   "prevHash": "83b36a9599dd9b94ba15256c7ec9b4e143d38ea42d9a6411a5a7496bfaf28a6b",
-  "hash": "7c8fec1e848b8b757f4ce2594b29d2be92ae551f3c3a15d5e7f9a5369653cbb2"
+  "hash": "7c8fec1e848b8b757f4ce2594b29d2be92ae551f3c3a15d5e7f9a5369653cbb2",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -3.5,
+    "total": 134.5,
+    "mlHome": -162,
+    "mlAway": 134,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -116,
+    "underPrice": -104,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401918953": {
   "v": 1,
@@ -4386,6 +5624,138 @@
    }
   }
  },
+ "401918984": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401918984",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "ECU",
+   "name": "East Carolina Pirates"
+  },
+  "away": {
+   "code": "CAM",
+   "name": "Campbell Fighting Camels"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 5.682772221296858,
+   "total": 150.7393454009148,
+   "ph": 78.21105881110583,
+   "pa": 72.52828658980897,
+   "pHome": 0.5983181684268513,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 4.11563677393336,
+   "total": 150.8052632537432,
+   "ph": 77.46045001383828,
+   "pa": 73.34481323990492,
+   "pHome": 0.5718996585533961,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "01c57fc5e5d198ef64ae66cf7f9a3319db90fd8b643113c57fac759db182fb39",
+  "hash": "80b7bd84ac5f67b4de54290ce330b67952a5f8ef0597359920dd418d80f4aad0"
+ },
+ "401919012": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401919012",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "TULN",
+   "name": "Tulane Green Wave"
+  },
+  "away": {
+   "code": "MVSU",
+   "name": "Mississippi Valley State Delta Devils"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 15.368280187935284,
+   "total": 148.67810698848675,
+   "ph": 82.02319358821102,
+   "pa": 66.65491340027573,
+   "pHome": 0.7496460596748098,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 16.75436999483361,
+   "total": 148.65622156029772,
+   "ph": 82.70529577756567,
+   "pa": 65.95092578273206,
+   "pHome": 0.7696512499171984,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "80b7bd84ac5f67b4de54290ce330b67952a5f8ef0597359920dd418d80f4aad0",
+  "hash": "6671cdbfa9c02208222ed84a608d8f6f71a3fc48d9ccfbbc0ea46b742e1f2222"
+ },
  "401919026": {
   "v": 1,
   "league": "ncaab",
@@ -4516,7 +5886,79 @@
   },
   "source": "server",
   "prevHash": "f257ef8ec9f4ba410a45615b5c50a832debc4616cc0a94c01e283bd3c6704caa",
-  "hash": "2a0d4cb6b442a0d8b4a7324da61a58764a9592ddd7e233886eaf87d65dff03ad"
+  "hash": "2a0d4cb6b442a0d8b4a7324da61a58764a9592ddd7e233886eaf87d65dff03ad",
+  "result": {
+   "homeScore": 102,
+   "awayScore": 65,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": null
+ },
+ "401919037": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401919037",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "WICH",
+   "name": "Wichita State Shockers"
+  },
+  "away": {
+   "code": "SCST",
+   "name": "South Carolina State Bulldogs"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 13.847192388548805,
+   "total": 148.92366453437876,
+   "ph": 81.38542846146377,
+   "pa": 67.53823607291497,
+   "pHome": 0.7279844133693489,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 14.234605572824563,
+   "total": 148.92175092494207,
+   "ph": 81.57817824888332,
+   "pa": 67.34357267605876,
+   "pHome": 0.7345894272337896,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "6671cdbfa9c02208222ed84a608d8f6f71a3fc48d9ccfbbc0ea46b742e1f2222",
+  "hash": "374f5d001ab756cd3e1a277c72821f4f44099de655215b11eae22455f2cf3914"
  },
  "401919044": {
   "v": 1,
@@ -4583,6 +6025,72 @@
   "source": "server",
   "prevHash": "c9507412bfc28f32b076e96aa2e26d47c20fcc9a598e1871e2e606b39a52c7ee",
   "hash": "b27e7769c6741390d9d6502574dc1a8e1244df4defc61161aaaf3961784342dc"
+ },
+ "401919765": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401919765",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "L-MD",
+   "name": "Loyola Maryland Greyhounds"
+  },
+  "away": {
+   "code": "FDU",
+   "name": "Fairleigh Dickinson Knights"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 0.8306329606410969,
+   "total": 142.22650927372877,
+   "ph": 71.52857111718492,
+   "pa": 70.69793815654383,
+   "pHome": 0.5145164950199583,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -0.6425730346014973,
+   "total": 142.19889780929944,
+   "ph": 70.77816238734897,
+   "pa": 71.42073542195047,
+   "pHome": 0.4887141853052386,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "374f5d001ab756cd3e1a277c72821f4f44099de655215b11eae22455f2cf3914",
+  "hash": "9db62fde31b678ee738262c4f8d6a03993aeefe6d26689211557c02d156e93b4"
  },
  "401919789": {
   "v": 1,
@@ -4801,6 +6309,72 @@
    }
   }
  },
+ "401919790": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401919790",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "SPU",
+   "name": "Saint Peter's Peacocks"
+  },
+  "away": {
+   "code": "LEM",
+   "name": "Le Moyne Dolphins"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 3.1099861753376388,
+   "total": 131.11565033682368,
+   "ph": 67.11281825608066,
+   "pa": 64.00283208074302,
+   "pHome": 0.5541950653783115,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 6.175850394155525,
+   "total": 131.13704719971255,
+   "ph": 68.65644879693404,
+   "pa": 62.48059840277852,
+   "pHome": 0.6071598085885088,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "9db62fde31b678ee738262c4f8d6a03993aeefe6d26689211557c02d156e93b4",
+  "hash": "230deafb2dbec3d118018ea61dbe6292952af4569ff635ef100d6f9d0b2de8d8"
+ },
  "401919833": {
   "v": 1,
   "league": "ncaab",
@@ -4865,7 +6439,13 @@
   },
   "source": "server",
   "prevHash": "2a0d4cb6b442a0d8b4a7324da61a58764a9592ddd7e233886eaf87d65dff03ad",
-  "hash": "f84e15792377f518b8040d88bc116c072258d97e437e3d09e2d0f6c55614b0cc"
+  "hash": "f84e15792377f518b8040d88bc116c072258d97e437e3d09e2d0f6c55614b0cc",
+  "result": {
+   "homeScore": 87,
+   "awayScore": 51,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": null
  },
  "401919834": {
   "v": 1,
@@ -5129,7 +6709,21 @@
   },
   "source": "server",
   "prevHash": "4af5a1a363e2aa8bee8eda0eb317ec877d1c764c57d4898efa9821b0ee251897",
-  "hash": "80d68ef57a14965835893497679dafab3a98d7ea6c524dc0949ab07640d5a1c3"
+  "hash": "80d68ef57a14965835893497679dafab3a98d7ea6c524dc0949ab07640d5a1c3",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -28.5,
+    "total": 138.5,
+    "mlHome": -10000,
+    "mlAway": 4500,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920242": {
   "v": 1,
@@ -5478,7 +7072,21 @@
   },
   "source": "server",
   "prevHash": "80d68ef57a14965835893497679dafab3a98d7ea6c524dc0949ab07640d5a1c3",
-  "hash": "52571c327bb75f4bca4c648f224ff45e7bf086dd810cd7488d66c925990a95aa"
+  "hash": "52571c327bb75f4bca4c648f224ff45e7bf086dd810cd7488d66c925990a95aa",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -5.5,
+    "total": 156.5,
+    "mlHome": -250,
+    "mlAway": 203,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -111,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920386": {
   "v": 1,
@@ -5759,7 +7367,87 @@
   },
   "source": "server",
   "prevHash": "52571c327bb75f4bca4c648f224ff45e7bf086dd810cd7488d66c925990a95aa",
-  "hash": "fdf0b86a579a2ef2fd8fad1885425430f9a0100d9075395419404995ad1bd491"
+  "hash": "fdf0b86a579a2ef2fd8fad1885425430f9a0100d9075395419404995ad1bd491",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -31.5,
+    "total": 146.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -110,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
+  }
+ },
+ "401920419": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401920419",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "LSU",
+   "name": "LSU Tigers"
+  },
+  "away": {
+   "code": "HPU",
+   "name": "High Point Panthers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 6.264536914318427,
+   "total": 148.25580281926008,
+   "ph": 77.26016986678925,
+   "pa": 70.99563295247083,
+   "pHome": 0.6081447351655915,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 6.098356346556827,
+   "total": 148.22336907438074,
+   "ph": 77.16086271046878,
+   "pa": 71.06250636391195,
+   "pHome": 0.6058473885306994,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "230deafb2dbec3d118018ea61dbe6292952af4569ff635ef100d6f9d0b2de8d8",
+  "hash": "f8a238dbf290ddf37b6b3e762197eabb2be9b06b41d8ad0d08161e42b13eb132"
  },
  "401920432": {
   "v": 1,
@@ -6042,6 +7730,72 @@
   "prevHash": "f1a7662b18b0eb59821528e92b8c8e184efe5dfba994b65363d5cd114705125e",
   "hash": "88116dffd2ff65b20dd6022b977ab73cb529724b42f82dd701de53c5ee78f38e"
  },
+ "401920562": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401920562",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "COFC",
+   "name": "Charleston Cougars"
+  },
+  "away": {
+   "code": "UNCO",
+   "name": "Northern Colorado Bears"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 11.845898000753081,
+   "total": 158.8851776436514,
+   "ph": 85.36553782220224,
+   "pa": 73.51963982144916,
+   "pHome": 0.6981334575667839,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 12.195476500421861,
+   "total": 158.83672699754146,
+   "ph": 85.51610174898167,
+   "pa": 73.32062524855981,
+   "pHome": 0.7043557088768448,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "f8a238dbf290ddf37b6b3e762197eabb2be9b06b41d8ad0d08161e42b13eb132",
+  "hash": "3de3d93c712f31614bbac6654c8f52eb17cd09a637e08838c28c1df161e58ec9"
+ },
  "401920689": {
   "v": 1,
   "league": "ncaab",
@@ -6106,7 +7860,21 @@
   },
   "source": "server",
   "prevHash": "fdf0b86a579a2ef2fd8fad1885425430f9a0100d9075395419404995ad1bd491",
-  "hash": "a28dff9f9439eb603119bd151b5f88b0479cec56027da118c7024938d20b0e7e"
+  "hash": "a28dff9f9439eb603119bd151b5f88b0479cec56027da118c7024938d20b0e7e",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -42.5,
+    "total": 139.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920698": {
   "v": 1,
@@ -6988,7 +8756,87 @@
   },
   "source": "server",
   "prevHash": "a28dff9f9439eb603119bd151b5f88b0479cec56027da118c7024938d20b0e7e",
-  "hash": "b6113163aa03fb7dc1ac632fd537391389ca782a2e8151e1509c6ebb06e0dc99"
+  "hash": "b6113163aa03fb7dc1ac632fd537391389ca782a2e8151e1509c6ebb06e0dc99",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -26.5,
+    "total": 146.5,
+    "mlHome": -10000,
+    "mlAway": 4000,
+    "spreadPriceHome": -116,
+    "spreadPriceAway": -104,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  }
+ },
+ "401920755": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401920755",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T16:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "YSU",
+   "name": "Youngstown State Penguins"
+  },
+  "away": {
+   "code": "PSSH",
+   "name": "Penn State Shenango Nittany Lions"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 9.5965147078319,
+   "total": 148.8264656597521,
+   "ph": 79.21149018379201,
+   "pa": 69.61497547596011,
+   "pHome": 0.6629328183479742,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 11.324076263512225,
+   "total": 148.92470547761235,
+   "ph": 80.12439087056228,
+   "pa": 68.80031460705005,
+   "pHome": 0.6909699827116071,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "3de3d93c712f31614bbac6654c8f52eb17cd09a637e08838c28c1df161e58ec9",
+  "hash": "a2964df6c4fb6871cfe6c8eed524d299841780c510544e8d8adc0e3162cd090c"
  },
  "401920764": {
   "v": 1,
@@ -7056,6 +8904,25 @@
   "prevHash": "f84e15792377f518b8040d88bc116c072258d97e437e3d09e2d0f6c55614b0cc",
   "hash": "5069fb180e2b2be65e6847a8d36f30f41aa7c85b17b0f32a1c638144ccc11630",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 154.5,
+    "mlHome": -110,
+    "mlAway": -110,
+    "spreadPriceHome": -129,
+    "spreadPriceAway": 106,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 81,
+   "awayScore": 74,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:36.507Z",
    "market": {
     "homeLine": 1.5,
@@ -7322,7 +9189,21 @@
   },
   "source": "server",
   "prevHash": "b6113163aa03fb7dc1ac632fd537391389ca782a2e8151e1509c6ebb06e0dc99",
-  "hash": "c512f92287e9f84a0901ddadc245989ffad988b44b240c420b5c1581719a5b6c"
+  "hash": "c512f92287e9f84a0901ddadc245989ffad988b44b240c420b5c1581719a5b6c",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -22.5,
+    "total": 144.5,
+    "mlHome": -4600,
+    "mlAway": 2100,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -108,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920813": {
   "v": 1,
@@ -7671,7 +9552,21 @@
   },
   "source": "server",
   "prevHash": "c512f92287e9f84a0901ddadc245989ffad988b44b240c420b5c1581719a5b6c",
-  "hash": "8eb8ca0c77bdd04010fc8578467e356045a115dea0798c6240cccdfaa7e1d46b"
+  "hash": "8eb8ca0c77bdd04010fc8578467e356045a115dea0798c6240cccdfaa7e1d46b",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -22.5,
+    "total": 135.5,
+    "mlHome": -4500,
+    "mlAway": 2000,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920909": {
   "v": 1,
@@ -7737,7 +9632,21 @@
   },
   "source": "server",
   "prevHash": "8eb8ca0c77bdd04010fc8578467e356045a115dea0798c6240cccdfaa7e1d46b",
-  "hash": "69bac4d246a984dffec2ce2a5687a02522daf9c5de4ea5bdc3613e7a4ce2f565"
+  "hash": "69bac4d246a984dffec2ce2a5687a02522daf9c5de4ea5bdc3613e7a4ce2f565",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -8.5,
+    "total": 135.5,
+    "mlHome": -357,
+    "mlAway": 284,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920927": {
   "v": 1,
@@ -7869,7 +9778,21 @@
   },
   "source": "server",
   "prevHash": "69bac4d246a984dffec2ce2a5687a02522daf9c5de4ea5bdc3613e7a4ce2f565",
-  "hash": "d5913a70d8af808750d94da79390c36a9e952e7cf10307884e58f337e4cfc859"
+  "hash": "d5913a70d8af808750d94da79390c36a9e952e7cf10307884e58f337e4cfc859",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 151.5,
+    "mlHome": 101,
+    "mlAway": -122,
+    "spreadPriceHome": -118,
+    "spreadPriceAway": -102,
+    "overPrice": -110,
+    "underPrice": null,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401920981": {
   "v": 1,
@@ -8001,7 +9924,21 @@
   },
   "source": "server",
   "prevHash": "d5913a70d8af808750d94da79390c36a9e952e7cf10307884e58f337e4cfc859",
-  "hash": "be65d989c1b63665abefc4d7766a4af083b67a28a40ffab342bdea5bdbbb16b4"
+  "hash": "be65d989c1b63665abefc4d7766a4af083b67a28a40ffab342bdea5bdbbb16b4",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -24.5,
+    "total": 146.5,
+    "mlHome": -7000,
+    "mlAway": 2600,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -109,
+    "underPrice": -111,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401921069": {
   "v": 1,
@@ -8480,7 +10417,21 @@
   },
   "source": "server",
   "prevHash": "be65d989c1b63665abefc4d7766a4af083b67a28a40ffab342bdea5bdbbb16b4",
-  "hash": "024813909399039d34bc1a90c84bfdd16898b8fe76bde1b561ebc6e74e8f878c"
+  "hash": "024813909399039d34bc1a90c84bfdd16898b8fe76bde1b561ebc6e74e8f878c",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -34.5,
+    "total": 138.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401921145": {
   "v": 1,
@@ -8882,7 +10833,21 @@
   },
   "source": "server",
   "prevHash": "024813909399039d34bc1a90c84bfdd16898b8fe76bde1b561ebc6e74e8f878c",
-  "hash": "8b4ab450f997f40afb300111939500e73baef692878e07c67aa9deef329170f6"
+  "hash": "8b4ab450f997f40afb300111939500e73baef692878e07c67aa9deef329170f6",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -13.5,
+    "total": 134.5,
+    "mlHome": -1060,
+    "mlAway": 730,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401921246": {
   "v": 1,
@@ -9958,6 +11923,25 @@
     "underPrice": -112,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 92,
+   "awayScore": 80,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -21.5,
+    "total": 140.5,
+    "mlHome": -4500,
+    "mlAway": 2000,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401921737": {
@@ -10038,6 +12022,25 @@
     "underPrice": -112,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 83,
+   "awayScore": 81,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 155.5,
+    "mlHome": -119,
+    "mlAway": -101,
+    "spreadPriceHome": -102,
+    "spreadPriceAway": -119,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401921744": {
@@ -10104,7 +12107,21 @@
   },
   "source": "server",
   "prevHash": "94bac0b78a163ae7f648f2a8ff5b8ae888971b06ba14b98333dcb294c394920a",
-  "hash": "7fabb3cc7cfda888eff2e18b6d88c96de40d23a3b4801c54ba8f7f8ef0961280"
+  "hash": "7fabb3cc7cfda888eff2e18b6d88c96de40d23a3b4801c54ba8f7f8ef0961280",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -33.5,
+    "total": 170.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -105,
+    "overPrice": -114,
+    "underPrice": -106,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401921750": {
   "v": 1,
@@ -10172,6 +12189,25 @@
   "prevHash": "49849ec20a9beb5d592cde7b513b8e5451552360ef1cca519af9dcdb7847f797",
   "hash": "f9427e0d0aa87193eefe2eff97ccab2dd1e634b9df71acb238a84353ee1773fa",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -31.5,
+    "total": 147.5,
+    "mlHome": null,
+    "mlAway": 5900,
+    "spreadPriceHome": -104,
+    "spreadPriceAway": -116,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 89,
+   "awayScore": 64,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:36.507Z",
    "market": {
     "homeLine": -31.5,
@@ -10506,6 +12542,72 @@
   "prevHash": "6348ed782a65a7096869f6e807052a9ce2838adeebc7e070cd34bc88f3ecbfaa",
   "hash": "245cd525ea90f588766ca922eff21d6e44f71d648dcad57186f460fdb5218e8b"
  },
+ "401921828": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401921828",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T22:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "VAN",
+   "name": "Vanderbilt Commodores"
+  },
+  "away": {
+   "code": "USI",
+   "name": "Southern Indiana Screaming Eagles"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 20.372191827195635,
+   "total": 147.21735201885264,
+   "ph": 83.79477192302413,
+   "pa": 63.42258009582849,
+   "pHome": 0.8139716398146727,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 21.38015017559656,
+   "total": 147.22813650157906,
+   "ph": 84.3041433385878,
+   "pa": 62.923993162991245,
+   "pHome": 0.8267430403938857,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "a2964df6c4fb6871cfe6c8eed524d299841780c510544e8d8adc0e3162cd090c",
+  "hash": "bc641874f0f3afed304b5368ca7351b0bfa084e7666ca77c7aab91b4a843e878"
+ },
  "401921890": {
   "v": 1,
   "league": "ncaab",
@@ -10720,6 +12822,72 @@
     "provider": "DraftKings"
    }
   }
+ },
+ "401922035": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401922035",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T02:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "MONT",
+   "name": "Montana Grizzlies"
+  },
+  "away": {
+   "code": "PEPP",
+   "name": "Pepperdine Waves"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -4.90590415419031,
+   "total": 146.7550750351768,
+   "ph": 70.92458544049323,
+   "pa": 75.83048959468354,
+   "pHome": 0.41490037754216236,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -6.130981035798072,
+   "total": 146.7576366328486,
+   "ph": 70.31332779852526,
+   "pa": 76.44430883432334,
+   "pHome": 0.39359994036150925,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "bc641874f0f3afed304b5368ca7351b0bfa084e7666ca77c7aab91b4a843e878",
+  "hash": "74d47cba89211d06d4561977e38ed4c00ad5f58f954c03c2ab88b716cf620ffc"
  },
  "401922057": {
   "v": 1,
@@ -11080,6 +13248,25 @@
     "underPrice": -110,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 85,
+   "awayScore": 89,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": 6.5,
+    "total": 166.5,
+    "mlHome": 214,
+    "mlAway": -264,
+    "spreadPriceHome": -110,
+    "spreadPriceAway": -109,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401922236": {
@@ -11280,6 +13467,72 @@
   "prevHash": "fc8b18c67b0ddf5e850142c63563ec99c29a6310777b745412958650a8808601",
   "hash": "2e34e704dd40cb2e575a8be0a5cadb23063106365a636105454a6869a16a9b74"
  },
+ "401922267": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401922267",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T02:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "IDHO",
+   "name": "Idaho Vandals"
+  },
+  "away": {
+   "code": "NWIC",
+   "name": "Northwest Indian RedHawks"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 23.393489824547046,
+   "total": 152.91049282048766,
+   "ph": 88.15199132251736,
+   "pa": 64.75850149797031,
+   "pHome": 0.8473203629864838,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 25.399353572098327,
+   "total": 152.97912050663302,
+   "ph": 89.18923703936568,
+   "pa": 63.78988346726735,
+   "pHome": 0.868288821451645,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "74d47cba89211d06d4561977e38ed4c00ad5f58f954c03c2ab88b716cf620ffc",
+  "hash": "eab63504906b0e1efeeabbbccd74c356ad857ae9034566318d5691eb949a1f8d"
+ },
  "401922511": {
   "v": 1,
   "league": "ncaab",
@@ -11344,7 +13597,21 @@
   },
   "source": "server",
   "prevHash": "1fd455bafca1dd3539602a1c9c36b67f2a47bbaf062942fdc2490eeb0581a597",
-  "hash": "b3d0448665a2483659e5295b3bc624e51eab95964ed01baf94cf386f039fa056"
+  "hash": "b3d0448665a2483659e5295b3bc624e51eab95964ed01baf94cf386f039fa056",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": 3.5,
+    "total": 143.5,
+    "mlHome": 139,
+    "mlAway": -168,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -111,
+    "underPrice": -109,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401922512": {
   "v": 1,
@@ -11410,7 +13677,21 @@
   },
   "source": "server",
   "prevHash": "b3d0448665a2483659e5295b3bc624e51eab95964ed01baf94cf386f039fa056",
-  "hash": "99f0384d158868be29e1eb49921dee48a7733ac3b64da39d97a1cef3959a6736"
+  "hash": "99f0384d158868be29e1eb49921dee48a7733ac3b64da39d97a1cef3959a6736",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -11.5,
+    "total": 139.5,
+    "mlHome": -770,
+    "mlAway": 564,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -110,
+    "underPrice": -109,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401922513": {
   "v": 1,
@@ -11477,6 +13758,138 @@
   "source": "server",
   "prevHash": "2d41356c3cb3dc7aaf503f4db576bc42ebabbd059fe75e4d083ab8172d32f6de",
   "hash": "b5ff6e554354c2c706c4edd57d574b8a902611728e484711cfcc682b5ff86e12"
+ },
+ "401922514": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401922514",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "BRAD",
+   "name": "Bradley Braves"
+  },
+  "away": {
+   "code": "BEL",
+   "name": "Belmont Bruins"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 0.6621240122324181,
+   "total": 127.91806363577774,
+   "ph": 64.29009382400508,
+   "pa": 63.627969811772665,
+   "pHome": 0.5115725274151182,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 0.2597436091837082,
+   "total": 127.93290418730152,
+   "ph": 64.09632389824262,
+   "pa": 63.83658028905891,
+   "pHome": 0.5045626033983985,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "eab63504906b0e1efeeabbbccd74c356ad857ae9034566318d5691eb949a1f8d",
+  "hash": "c8d29f8624f53d5410f734d6323ee50fe232182049014c7eeaf0d4b1d097cd56"
+ },
+ "401922515": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401922515",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "SIU",
+   "name": "Southern Illinois Salukis"
+  },
+  "away": {
+   "code": "UNI",
+   "name": "Northern Iowa Panthers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 9.504744366998253,
+   "total": 158.341827224006,
+   "ph": 83.92328579550214,
+   "pa": 74.41854142850389,
+   "pHome": 0.6614631521354183,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 10.083457012116838,
+   "total": 158.3453288206373,
+   "ph": 84.21439291637707,
+   "pa": 74.13093590426023,
+   "pHome": 0.6714703462690136,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "c8d29f8624f53d5410f734d6323ee50fe232182049014c7eeaf0d4b1d097cd56",
+  "hash": "c0f2af5a489945f5fa9406546513ec8b709663a1e0a3fa1d6900f94812be6e72"
  },
  "401923450": {
   "v": 1,
@@ -11812,7 +14225,21 @@
   },
   "source": "server",
   "prevHash": "99f0384d158868be29e1eb49921dee48a7733ac3b64da39d97a1cef3959a6736",
-  "hash": "c30bab57c43c198eecd0ae6440f579862b37da48b4e874bf67da30c31c2d370c"
+  "hash": "c30bab57c43c198eecd0ae6440f579862b37da48b4e874bf67da30c31c2d370c",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": 6.5,
+    "total": 167.5,
+    "mlHome": 215,
+    "mlAway": -264,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -105,
+    "overPrice": -109,
+    "underPrice": -111,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401924900": {
   "v": 1,
@@ -11878,7 +14305,21 @@
   },
   "source": "server",
   "prevHash": "c30bab57c43c198eecd0ae6440f579862b37da48b4e874bf67da30c31c2d370c",
-  "hash": "9118dfffa305f4012f103e8eca7205443703e2500bc3fece82b87d3851e44d08"
+  "hash": "9118dfffa305f4012f103e8eca7205443703e2500bc3fece82b87d3851e44d08",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -21.5,
+    "total": 162.5,
+    "mlHome": -4400,
+    "mlAway": 2000,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -108,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401924924": {
   "v": 1,
@@ -11958,7 +14399,92 @@
     "underPrice": -106,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 88,
+   "awayScore": 79,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -22.5,
+    "total": 161.5,
+    "mlHome": -3800,
+    "mlAway": 1860,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -115,
+    "underPrice": -106,
+    "provider": "Draft Kings"
+   }
   }
+ },
+ "401924942": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401924942",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "BUCK",
+   "name": "Bucknell Bison"
+  },
+  "away": {
+   "code": "IMCU",
+   "name": "Immaculata Mighty Macs"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -4.37862702469144,
+   "total": 148.88669071450934,
+   "ph": 72.25403184490895,
+   "pa": 76.63265886960039,
+   "pHome": 0.42392828122122045,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -2.741008344871645,
+   "total": 148.92744718813242,
+   "ph": 73.0932194216304,
+   "pa": 75.83422776650204,
+   "pHome": 0.4519692387539485,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "c0f2af5a489945f5fa9406546513ec8b709663a1e0a3fa1d6900f94812be6e72",
+  "hash": "9bdefa102a84bd7e77d730eb0f395f7ede6aa79aa8db74fe02f6d90fc63c6ed6"
  },
  "401924957": {
   "v": 1,
@@ -12373,6 +14899,138 @@
   "prevHash": "9118dfffa305f4012f103e8eca7205443703e2500bc3fece82b87d3851e44d08",
   "hash": "947f1394b7470eddf5991ef4685bc6fa2a54f68700a5b417bbd072d11e048ad9"
  },
+ "401925777": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925777",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "DAV",
+   "name": "Davidson Wildcats"
+  },
+  "away": {
+   "code": "DRKE",
+   "name": "Drake Bulldogs"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 0.8383410896640981,
+   "total": 139.78560936165712,
+   "ph": 70.31197522566062,
+   "pa": 69.47363413599652,
+   "pHome": 0.5146511436040804,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 2.1411082360835962,
+   "total": 139.77879758797135,
+   "ph": 70.95995291202748,
+   "pa": 68.81884467594388,
+   "pHome": 0.5375542217245021,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "9bdefa102a84bd7e77d730eb0f395f7ede6aa79aa8db74fe02f6d90fc63c6ed6",
+  "hash": "b9b334890abdb6fa141b8f345323f80f7e44bf905ef6fcbee1a5dbbd8bcdba0b"
+ },
+ "401925817": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925817",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "LAS",
+   "name": "La Salle Explorers"
+  },
+  "away": {
+   "code": "DVU",
+   "name": "Delaware Valley Aggies"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 0.6310638805725404,
+   "total": 152.58873847187203,
+   "ph": 76.60990117622228,
+   "pa": 75.97883729564974,
+   "pHome": 0.511029811650977,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 1.2054818468023996,
+   "total": 152.56813543531902,
+   "ph": 76.88680864106071,
+   "pa": 75.68132679425831,
+   "pHome": 0.5211651764071115,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "b9b334890abdb6fa141b8f345323f80f7e44bf905ef6fcbee1a5dbbd8bcdba0b",
+  "hash": "477ec6a0d348c1f8eb48f925d983ad2a8df32565e2dca5d651f3df9a72ab2842"
+ },
  "401925824": {
   "v": 1,
   "league": "ncaab",
@@ -12445,6 +15103,72 @@
   },
   "closing": null
  },
+ "401925825": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925825",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T17:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "UIC",
+   "name": "UIC Flames"
+  },
+  "away": {
+   "code": "CLT",
+   "name": "Charlotte 49ers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 4.250000573666526,
+   "total": 140.20134585073095,
+   "ph": 72.22567321219873,
+   "pa": 67.9756726385322,
+   "pHome": 0.5738631474323705,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 4.5020762515151915,
+   "total": 140.23733477163137,
+   "ph": 72.36970551157329,
+   "pa": 67.8676292600581,
+   "pHome": 0.5785665023006215,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "477ec6a0d348c1f8eb48f925d983ad2a8df32565e2dca5d651f3df9a72ab2842",
+  "hash": "70acd9d4697c8fc65e694774aabcb1cf6c4acf4f800010fe1c1bb1e341eddf24"
+ },
  "401925834": {
   "v": 1,
   "league": "ncaab",
@@ -12510,6 +15234,72 @@
   "source": "server",
   "prevHash": "5e17ee48a4a9b94404d2ec5cc4220dc4442266644792833c711c07572aaa9311",
   "hash": "89e5a258e7656e0cb294f80963088308a5680bc851c3b4d58e15ece2d8e23a0c"
+ },
+ "401925902": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925902",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "NORF",
+   "name": "Norfolk State Spartans"
+  },
+  "away": {
+   "code": "VUL",
+   "name": "Virginia Lynchburg Dragons"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 29.47677937249108,
+   "total": 156.45624711635813,
+   "ph": 92.9665132444246,
+   "pa": 63.489733871933524,
+   "pHome": 0.9017440279347486,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 33.104797451753754,
+   "total": 156.75087326551642,
+   "ph": 94.9278353586351,
+   "pa": 61.82303790688134,
+   "pHome": 0.9275260899118399,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "70acd9d4697c8fc65e694774aabcb1cf6c4acf4f800010fe1c1bb1e341eddf24",
+  "hash": "ca8e0e20fcaf006d4ad01ad3afe1ba89432801aaef43d3067cefe648f81df844"
  },
  "401925945": {
   "v": 1,
@@ -12589,7 +15379,158 @@
     "underPrice": -107,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 89,
+   "awayScore": 78,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 145.5,
+    "mlHome": -134,
+    "mlAway": 111,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -104,
+    "overPrice": -113,
+    "underPrice": -107,
+    "provider": "Draft Kings"
+   }
   }
+ },
+ "401925946": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925946",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "UCR",
+   "name": "UC Riverside Highlanders"
+  },
+  "away": {
+   "code": "UTU",
+   "name": "Utah Tech Trailblazers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 7.263248306642467,
+   "total": 151.46102627283966,
+   "ph": 79.36213728974106,
+   "pa": 72.09888898309859,
+   "pHome": 0.6248509400458842,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 5.29641456962122,
+   "total": 151.4948042944341,
+   "ph": 78.39560943202765,
+   "pa": 73.09919486240643,
+   "pHome": 0.5921978823958675,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "ca8e0e20fcaf006d4ad01ad3afe1ba89432801aaef43d3067cefe648f81df844",
+  "hash": "4018c4b41ea3c4a23ff21c37707f90ea30873b34455f88385cbe768d81367c21"
+ },
+ "401925952": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925952",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T02:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "UCSB",
+   "name": "UC Santa Barbara Gauchos"
+  },
+  "away": {
+   "code": "WEB",
+   "name": "Weber State Wildcats"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 21.721223163990786,
+   "total": 151.70315099385016,
+   "ph": 86.71218707892048,
+   "pa": 64.9909639149297,
+   "pHome": 0.8293846709505328,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 19.429012803183582,
+   "total": 151.70818081479007,
+   "ph": 85.56859680898683,
+   "pa": 66.13958400580324,
+   "pHome": 0.8038527811406802,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "4018c4b41ea3c4a23ff21c37707f90ea30873b34455f88385cbe768d81367c21",
+  "hash": "df06a669ffa99802b062c1009750ab68cc1661842fcfb056a9ce5a55864d306e"
  },
  "401926075": {
   "v": 1,
@@ -12721,7 +15662,21 @@
   },
   "source": "server",
   "prevHash": "947f1394b7470eddf5991ef4685bc6fa2a54f68700a5b417bbd072d11e048ad9",
-  "hash": "ab05db1ce348de9b2ce4f0017ef707dcebdd043af6f0e8cd3d03dae8e6c60131"
+  "hash": "ab05db1ce348de9b2ce4f0017ef707dcebdd043af6f0e8cd3d03dae8e6c60131",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -6.5,
+    "total": 144.5,
+    "mlHome": -313,
+    "mlAway": 251,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -106,
+    "overPrice": -113,
+    "underPrice": -107,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401926115": {
   "v": 1,
@@ -13059,6 +16014,72 @@
   },
   "closing": null
  },
+ "401926150": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401926150",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "VAL",
+   "name": "Valparaiso Beacons"
+  },
+  "away": {
+   "code": "SIUE",
+   "name": "SIU Edwardsville Cougars"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 7.741948080191392,
+   "total": 145.6294412413862,
+   "ph": 76.68569466078878,
+   "pa": 68.94374658059739,
+   "pHome": 0.6327783678584484,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 7.776771686288868,
+   "total": 145.57051663516907,
+   "ph": 76.67364416072897,
+   "pa": 68.8968724744401,
+   "pHome": 0.6339799322275961,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "df06a669ffa99802b062c1009750ab68cc1661842fcfb056a9ce5a55864d306e",
+  "hash": "430414ad3ea28e2aa23ca97422e424c472f5c23367005e4eff44d4b73fd09f8a"
+ },
  "401926163": {
   "v": 1,
   "league": "ncaab",
@@ -13257,6 +16278,25 @@
   "prevHash": "4fe7eb05ce242b1b949c35fafb91b137dbfe638aa5fbed0dd949d4e3bf414fcf",
   "hash": "a1d0066f82dfe0f28db339329f0927256cbf43ac97a3d976193e80a4bfb46887",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": -9.5,
+    "total": 130.5,
+    "mlHome": -469,
+    "mlAway": 365,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 65,
+   "awayScore": 72,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:36.507Z",
    "market": {
     "homeLine": -9.5,
@@ -13618,6 +16658,72 @@
    }
   }
  },
+ "401926837": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401926837",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T23:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "STBK",
+   "name": "Stony Brook Seawolves"
+  },
+  "away": {
+   "code": "NHVN",
+   "name": "New Haven Chargers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 14.393305731451086,
+   "total": 130.63867531265998,
+   "ph": 72.51599052205553,
+   "pa": 58.122684790604445,
+   "pHome": 0.7358675565265571,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 15.395406265821066,
+   "total": 130.60721250332537,
+   "ph": 73.00130938457322,
+   "pa": 57.60590311875215,
+   "pHome": 0.751070827533382,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "430414ad3ea28e2aa23ca97422e424c472f5c23367005e4eff44d4b73fd09f8a",
+  "hash": "1ba5ef33ddf19bf101d66286912358be17df00c4ba0fed2e1eb2793a118cb9bc"
+ },
  "401926860": {
   "v": 1,
   "league": "ncaab",
@@ -13696,6 +16802,25 @@
     "underPrice": -106,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 49,
+   "awayScore": 78,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:36.507Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 136.5,
+    "mlHome": -101,
+    "mlAway": -119,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -104,
+    "overPrice": -114,
+    "underPrice": -106,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401926872": {
@@ -13762,7 +16887,21 @@
   },
   "source": "server",
   "prevHash": "3957ffbce4bb789785fc9e7ab23c48d36c20e11ad5834410ac3eecb03bdd3b1f",
-  "hash": "f7e13f99041bcfc2ae9b1608706ce372b4aaedb455b013f02845eb5523652bae"
+  "hash": "f7e13f99041bcfc2ae9b1608706ce372b4aaedb455b013f02845eb5523652bae",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": -3.5,
+    "total": 150.5,
+    "mlHome": -185,
+    "mlAway": 152,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -103,
+    "overPrice": -114,
+    "underPrice": -106,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401927376": {
   "v": 1,
@@ -14045,7 +17184,13 @@
   },
   "source": "server",
   "prevHash": "768c3f192f2d744d9d3f298c9905eb5139fd35072f1fca4e2fc8c7983394c47d",
-  "hash": "d3920cc565caa2d1dbafe0666702ffcbad1b82c35d4cd5f870363876cd05db98"
+  "hash": "d3920cc565caa2d1dbafe0666702ffcbad1b82c35d4cd5f870363876cd05db98",
+  "result": {
+   "homeScore": 93,
+   "awayScore": 65,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": null
  },
  "401928349": {
   "v": 1,
@@ -14179,6 +17324,72 @@
   "prevHash": "976b6a9436a619fea9f2a4453d69dee655463356cc023d4e3346549f2ddf9f23",
   "hash": "21a783d1582a4be778eb537c211082cb820e9cba95e767b4618a798aaf230f8e"
  },
+ "401928401": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401928401",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-18T17:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "UAPB",
+   "name": "Arkansas-Pine Bluff Golden Lions"
+  },
+  "away": {
+   "code": "CHCC",
+   "name": "Champion Christian Tigers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -4.114685142454206,
+   "total": 149.16826080079431,
+   "ph": 72.52678782917006,
+   "pa": 76.64147297162427,
+   "pHome": 0.42846277832482604,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -3.605582868079196,
+   "total": 149.3141556237672,
+   "ph": 72.85428637784399,
+   "pa": 76.45986924592319,
+   "pHome": 0.43693098933452656,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "1ba5ef33ddf19bf101d66286912358be17df00c4ba0fed2e1eb2793a118cb9bc",
+  "hash": "d3f2658d8975c6600e786f058518352fe85b1194cbbb8addd7c5e85374ac0c72"
+ },
  "401928792": {
   "v": 1,
   "league": "ncaab",
@@ -14309,7 +17520,21 @@
   },
   "source": "server",
   "prevHash": "517489ad7eebd2bbc37227092768ac435e23b7e1034e09b01bdabfa773f0e303",
-  "hash": "ac91c849fb4764e90b23108cc213272ba76f1dd8dabd86bdcb2732b133d472af"
+  "hash": "ac91c849fb4764e90b23108cc213272ba76f1dd8dabd86bdcb2732b133d472af",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:14.715Z",
+   "market": {
+    "homeLine": 5.5,
+    "total": 151.5,
+    "mlHome": 178,
+    "mlAway": -217,
+    "spreadPriceHome": -110,
+    "spreadPriceAway": -110,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401928805": {
   "v": 1,
@@ -14659,6 +17884,72 @@
   },
   "closing": null
  },
+ "401928851": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401928851",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "WMU",
+   "name": "Western Michigan Broncos"
+  },
+  "away": {
+   "code": "GLCC",
+   "name": "Great Lakes Christian Crusaders"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 19.577620918333025,
+   "total": 145.08818022692708,
+   "ph": 82.33290057263005,
+   "pa": 62.75527965429703,
+   "pHome": 0.8045020232325766,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 18.314730172775576,
+   "total": 145.11191703746547,
+   "ph": 81.71332360512052,
+   "pa": 63.398593432344946,
+   "pHome": 0.7899943811294665,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "d3f2658d8975c6600e786f058518352fe85b1194cbbb8addd7c5e85374ac0c72",
+  "hash": "57f342254073872bc0dabd89b5d2f4d4599cbab342b625e79aa916adda05ed56"
+ },
  "401929043": {
   "v": 1,
   "league": "ncaab",
@@ -15006,6 +18297,72 @@
   "prevHash": "b135305c49a6d689b642dbc39b549203582535722889b8927a60d3826cb7ac15",
   "hash": "d7debe3d72a451b6d3227526d04a87a279e5e65d267541590d1eea040c6a4f7c"
  },
+ "401929388": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401929388",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "EKU",
+   "name": "Eastern Kentucky Colonels"
+  },
+  "away": {
+   "code": "SDST",
+   "name": "South Dakota State Jackrabbits"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 2.8981623974786146,
+   "total": 152.60837959131783,
+   "ph": 77.75327099439822,
+   "pa": 74.8551085969196,
+   "pHome": 0.5505243365548941,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 0.6700141433839519,
+   "total": 152.71767149839152,
+   "ph": 76.69384282088774,
+   "pa": 76.02382867750379,
+   "pHome": 0.5117676317271656,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "57f342254073872bc0dabd89b5d2f4d4599cbab342b625e79aa916adda05ed56",
+  "hash": "95a8f7970a9aa02ea56e151004ab8dbe8bb41b63183a6592a06e1e8fbb67b9d4"
+ },
  "401929435": {
   "v": 1,
   "league": "ncaab",
@@ -15070,7 +18427,13 @@
   },
   "source": "server",
   "prevHash": "d3920cc565caa2d1dbafe0666702ffcbad1b82c35d4cd5f870363876cd05db98",
-  "hash": "f94993ffd726632c3a35b14b8a2e09ec3920a64c79566ae1f60fac387bf179f9"
+  "hash": "f94993ffd726632c3a35b14b8a2e09ec3920a64c79566ae1f60fac387bf179f9",
+  "result": {
+   "homeScore": 93,
+   "awayScore": 39,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": null
  },
  "401929443": {
   "v": 1,
@@ -15136,7 +18499,13 @@
   },
   "source": "server",
   "prevHash": "f94993ffd726632c3a35b14b8a2e09ec3920a64c79566ae1f60fac387bf179f9",
-  "hash": "1aaa361e29ddfde6dab00f5e20a1d04f1bd22921570ef5f7770ce922d2f4a3dc"
+  "hash": "1aaa361e29ddfde6dab00f5e20a1d04f1bd22921570ef5f7770ce922d2f4a3dc",
+  "result": {
+   "homeScore": 70,
+   "awayScore": 43,
+   "recordedAt": "2026-12-15T12:05:14.715Z"
+  },
+  "closing": null
  },
  "401929448": {
   "v": 1,
@@ -15275,6 +18644,72 @@
   "source": "server",
   "prevHash": "d7debe3d72a451b6d3227526d04a87a279e5e65d267541590d1eea040c6a4f7c",
   "hash": "257b64bda6d48c10f6af125babe9be371d60f0363b5002050e8e4764f643a656"
+ },
+ "401929626": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401929626",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 48,
+  "predictedAt": "2026-12-15T12:05:14.586Z",
+  "kickoff": "2026-12-19T03:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "UCI",
+   "name": "UC Irvine Anteaters"
+  },
+  "away": {
+   "code": "UNM",
+   "name": "New Mexico Lobos"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 3.543194818715577,
+   "total": 152.82433201298664,
+   "ph": 78.1837634158511,
+   "pa": 74.64056859713553,
+   "pHome": 0.561687425500252,
+   "sdM": 22.82273363807939,
+   "sdT": 18.467224255951997,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 4.291457445506225,
+   "total": 152.74350442886055,
+   "ph": 78.5174809371834,
+   "pa": 74.22602349167717,
+   "pHome": 0.5749355768763974,
+   "sdM": 22.711680300918967,
+   "sdT": 18.464574446025143,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336308726,
+   "ageMs": 5860
+  },
+  "source": "server",
+  "prevHash": "95a8f7970a9aa02ea56e151004ab8dbe8bb41b63183a6592a06e1e8fbb67b9d4",
+  "hash": "c10c3324e33cc75a9ee1bd8da84b5027a8a5bbbc1414a97379f3d6176ce91889"
  },
  "401930159": {
   "v": 1,

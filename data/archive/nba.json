@@ -1373,6 +1373,25 @@
     "underPrice": -113,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 110,
+   "awayScore": 99,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 212.5,
+    "mlHome": -105,
+    "mlAway": -112,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -103,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910105": {
@@ -1441,6 +1460,25 @@
   "prevHash": "3f21c496d1dfb766ea94f82bbf795b8b937ff2d0248f6277ce9331b6f602dfbc",
   "hash": "1e1f86f4a1ba1cc053975ca73c3813b4d95021b871eb48b4b9f381e1009168f3",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -8.5,
+    "total": 213.5,
+    "mlHome": -325,
+    "mlAway": 262,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -109,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 106,
+   "awayScore": 108,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:30.541Z",
    "market": {
     "homeLine": -8.5,
@@ -1533,6 +1571,25 @@
     "underPrice": -110,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 133,
+   "awayScore": 101,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 210.5,
+    "mlHome": 108,
+    "mlAway": -128,
+    "spreadPriceHome": -106,
+    "spreadPriceAway": -114,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910107": {
@@ -1601,6 +1658,25 @@
   "prevHash": "3820c8615c9341bccba97025054c390d031645260e95308e414c34a8a95cbcec",
   "hash": "4a5826b43b43b83fa3284d4df87ebfb679bd5ae636ed39cb0488cb866b7612c1",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -9.5,
+    "total": 214.5,
+    "mlHome": -392,
+    "mlAway": 309,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 134,
+   "awayScore": 103,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:30.541Z",
    "market": {
     "homeLine": -9.5,
@@ -1693,6 +1769,25 @@
     "underPrice": -108,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 120,
+   "awayScore": 125,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": 8.5,
+    "total": 235.5,
+    "mlHome": 243,
+    "mlAway": -300,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -103,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910109": {
@@ -1761,6 +1856,25 @@
   "prevHash": "7626855914ff864bd71cab7573094c4b9fcab13b500128ddf6be2ad009d3cac8",
   "hash": "b1df429193dabe02211759403189c0fe3bbe623b8a198eb29e33e4e4b1d639f2",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 231.5,
+    "mlHome": -279,
+    "mlAway": 228,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -109,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 119,
+   "awayScore": 104,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:30.541Z",
    "market": {
     "homeLine": -7.5,
@@ -1853,6 +1967,25 @@
     "underPrice": -110,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 135,
+   "awayScore": 129,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 223.5,
+    "mlHome": -101,
+    "mlAway": -117,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -105,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910111": {
@@ -1921,6 +2054,25 @@
   "prevHash": "0224aaa85e454d7d6b440657e82c20dab16247e6fc7cdd96c36e5c6d63d90f74",
   "hash": "fedf63d4cf343c35457d67b9f0849125e2a206db984baede94a700d59a51527f",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -4.5,
+    "total": 212.5,
+    "mlHome": -179,
+    "mlAway": 150,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 107,
+   "awayScore": 113,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:30.541Z",
    "market": {
     "homeLine": -4.5,
@@ -2013,6 +2165,25 @@
     "underPrice": -113,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 124,
+   "awayScore": 106,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 223.5,
+    "mlHome": -124,
+    "mlAway": 105,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910113": {
@@ -2081,6 +2252,25 @@
   "prevHash": "3c137f2562af287ccc7540d9a8c30e995284ebbf556591bc4733ef99248e180a",
   "hash": "aa816ae01129f472fb4fd0c9c2ce1d0cce41b980eb36d2f5820b0a7a3a18f866",
   "lastPregame": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": 4.5,
+    "total": 225.5,
+    "mlHome": 163,
+    "mlAway": -195,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "Draft Kings"
+   }
+  },
+  "result": {
+   "homeScore": 115,
+   "awayScore": 119,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
    "observedAt": "2026-12-14T14:25:30.541Z",
    "market": {
     "homeLine": 4.5,
@@ -2173,6 +2363,25 @@
     "underPrice": -115,
     "provider": "Draft Kings"
    }
+  },
+  "result": {
+   "homeScore": 111,
+   "awayScore": 103,
+   "recordedAt": "2026-12-15T12:05:06.863Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-14T14:25:30.541Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 228.5,
+    "mlHome": -265,
+    "mlAway": 217,
+    "spreadPriceHome": -103,
+    "spreadPriceAway": -117,
+    "overPrice": -105,
+    "underPrice": -115,
+    "provider": "Draft Kings"
+   }
   }
  },
  "401910115": {
@@ -2239,7 +2448,21 @@
   },
   "source": "server",
   "prevHash": "e61c0aa3efac3e7cda9143c9740f82fb98c5eee25602b4c4a5318b59e7b593ff",
-  "hash": "efcbc53664db314799d08048d605c2b31302fd32e133c432e872b108d297289e"
+  "hash": "efcbc53664db314799d08048d605c2b31302fd32e133c432e872b108d297289e",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:06.863Z",
+   "market": {
+    "homeLine": 4.5,
+    "total": 225.5,
+    "mlHome": 162,
+    "mlAway": -194,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401910116": {
   "v": 1,
@@ -2305,7 +2528,21 @@
   },
   "source": "server",
   "prevHash": "efcbc53664db314799d08048d605c2b31302fd32e133c432e872b108d297289e",
-  "hash": "a3c35a1ffc7440fb3881a0b6b5c003fed4ec8196ca295e978e556fead41c2516"
+  "hash": "a3c35a1ffc7440fb3881a0b6b5c003fed4ec8196ca295e978e556fead41c2516",
+  "lastPregame": {
+   "observedAt": "2026-12-15T12:05:06.863Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 231.5,
+    "mlHome": 102,
+    "mlAway": -121,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "Draft Kings"
+   }
+  }
  },
  "401910117": {
   "v": 1,
@@ -3362,5 +3599,797 @@
   "source": "server",
   "prevHash": "676dea25097316de9d0c4c67111144567a00ee082f0f19e568767aa4e2b74c90",
   "hash": "6c2efbb2a7cc016d99b5ac03f68e301fdad45c1e4265f15056b8c0c383e97c34"
+ },
+ "401910133": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910133",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "CHA",
+   "name": "Charlotte Hornets"
+  },
+  "away": {
+   "code": "OKC",
+   "name": "Oklahoma City Thunder"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -3.7717320470299427,
+   "total": 210.97255123114144,
+   "ph": 103.60040959205575,
+   "pa": 107.3721416390857,
+   "pHome": 0.3998214036686199,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -4.360059817565514,
+   "total": 210.9612194310066,
+   "ph": 103.30057980672055,
+   "pa": 107.66063962428606,
+   "pHome": 0.38387149643837304,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "6c2efbb2a7cc016d99b5ac03f68e301fdad45c1e4265f15056b8c0c383e97c34",
+  "hash": "2a4f0f802d7ab16a12226c5ed2b7e661e23d44faf57bcc311d3c665b68ee6e8a"
+ },
+ "401910134": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910134",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "MIA",
+   "name": "Miami Heat"
+  },
+  "away": {
+   "code": "LAC",
+   "name": "LA Clippers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 4.953897432522453,
+   "total": 229.46211216750936,
+   "ph": 117.2080048000159,
+   "pa": 112.25410736749345,
+   "pHome": 0.6305688021525649,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 5.271335124392593,
+   "total": 229.52309784316344,
+   "ph": 117.39721648377802,
+   "pa": 112.12588135938543,
+   "pHome": 0.6394741597642742,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "2a4f0f802d7ab16a12226c5ed2b7e661e23d44faf57bcc311d3c665b68ee6e8a",
+  "hash": "d174de07c635b20a83a12bd32a4d1771244dce47a7557b853aedb270cf5bce6a"
+ },
+ "401910135": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910135",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "WSH",
+   "name": "Washington Wizards"
+  },
+  "away": {
+   "code": "NY",
+   "name": "New York Knicks"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -3.3905586712255484,
+   "total": 215.17339733929435,
+   "ph": 105.89141933403441,
+   "pa": 109.28197800525996,
+   "pHome": 0.4097611854420018,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -5.482469194047425,
+   "total": 215.20551805467477,
+   "ph": 104.86152443031368,
+   "pa": 110.3439936243611,
+   "pHome": 0.355186659674464,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "d174de07c635b20a83a12bd32a4d1771244dce47a7557b853aedb270cf5bce6a",
+  "hash": "be52f8009bbb9c699c2930da78910e0ce50dcaf35edcf1f6e728bf269529c895"
+ },
+ "401910136": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910136",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:30Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "BOS",
+   "name": "Boston Celtics"
+  },
+  "away": {
+   "code": "UTAH",
+   "name": "Utah Jazz"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 12.308004780673258,
+   "total": 216.84874172381012,
+   "ph": 114.57837325224169,
+   "pa": 102.27036847156843,
+   "pHome": 0.7962317722263441,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 13.522410079772754,
+   "total": 216.73992463638376,
+   "ph": 115.13116735807826,
+   "pa": 101.6087572783055,
+   "pHome": 0.8201507450325136,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "be52f8009bbb9c699c2930da78910e0ce50dcaf35edcf1f6e728bf269529c895",
+  "hash": "4af9de3396395e6768502264f5369a90fb48ff5b8c6c821284cfd7e4b9400b77"
+ },
+ "401910137": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910137",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:30Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "BKN",
+   "name": "Brooklyn Nets"
+  },
+  "away": {
+   "code": "ORL",
+   "name": "Orlando Magic"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -2.4938782371913817,
+   "total": 220.64852719081858,
+   "ph": 109.0773244768136,
+   "pa": 111.57120271400498,
+   "pHome": 0.4333625976147997,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -2.9079425788270328,
+   "total": 220.6222356897628,
+   "ph": 108.85714655546788,
+   "pa": 111.76508913429491,
+   "pHome": 0.4219256906662611,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "4af9de3396395e6768502264f5369a90fb48ff5b8c6c821284cfd7e4b9400b77",
+  "hash": "c224dd06dd4827f8efe111049cc9eddcaa18992ddab2117e7e8617b8faf8e67a"
+ },
+ "401910138": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910138",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:30Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "DET",
+   "name": "Detroit Pistons"
+  },
+  "away": {
+   "code": "CLE",
+   "name": "Cleveland Cavaliers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 8.754003441863532,
+   "total": 222.65106442478543,
+   "ph": 115.70253393332449,
+   "pa": 106.94853049146096,
+   "pHome": 0.722095886512891,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 9.155061843968113,
+   "total": 222.64858007352285,
+   "ph": 115.90182095874549,
+   "pa": 106.74675911477738,
+   "pHome": 0.7324098925563349,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "c224dd06dd4827f8efe111049cc9eddcaa18992ddab2117e7e8617b8faf8e67a",
+  "hash": "18a8698643dd02ea79cc875ecdde48b8dd94484a6e533275e6cb5b7d9a37e61a"
+ },
+ "401910139": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910139",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T00:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "TOR",
+   "name": "Toronto Raptors"
+  },
+  "away": {
+   "code": "GS",
+   "name": "Golden State Warriors"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 3.8986721069865666,
+   "total": 225.29506833327721,
+   "ph": 114.59687022013189,
+   "pa": 110.69819811314532,
+   "pHome": 0.6034747723050535,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 2.439735873212655,
+   "total": 225.26480137627146,
+   "ph": 113.85226862474207,
+   "pa": 111.41253275152941,
+   "pHome": 0.5656286216224164,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "18a8698643dd02ea79cc875ecdde48b8dd94484a6e533275e6cb5b7d9a37e61a",
+  "hash": "c66de7e9e51c2f111d1052326939534b4dc2bffa8db056edc3bde4c3031e8c15"
+ },
+ "401910140": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910140",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "MEM",
+   "name": "Memphis Grizzlies"
+  },
+  "away": {
+   "code": "HOU",
+   "name": "Houston Rockets"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 2.3884729602119137,
+   "total": 223.9094564311897,
+   "ph": 113.14896469570081,
+   "pa": 110.7604917354889,
+   "pHome": 0.5638456480301799,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 3.0028353217371944,
+   "total": 223.89011868790334,
+   "ph": 113.44647700482027,
+   "pa": 110.44364168308307,
+   "pHome": 0.5805876550730703,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "c66de7e9e51c2f111d1052326939534b4dc2bffa8db056edc3bde4c3031e8c15",
+  "hash": "4c085f621f3caf25194dea4d4a4c1302d4fe9858cca11b428a3942044cded0e5"
+ },
+ "401910141": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910141",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "MIL",
+   "name": "Milwaukee Bucks"
+  },
+  "away": {
+   "code": "PHX",
+   "name": "Phoenix Suns"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": -2.3983545258392667,
+   "total": 232.3060141345165,
+   "ph": 114.95382980433861,
+   "pa": 117.35218433017788,
+   "pHome": 0.43589249234908906,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": -3.2153687916664353,
+   "total": 232.31924169635892,
+   "ph": 114.55193645234624,
+   "pa": 117.76730524401268,
+   "pHome": 0.4137952075881861,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "away",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "4c085f621f3caf25194dea4d4a4c1302d4fe9858cca11b428a3942044cded0e5",
+  "hash": "0212f4479b0cb6e83acb877031010d1bf8630dbf6d8e4062183b739d35be61f3"
+ },
+ "401910142": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910142",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "MIN",
+   "name": "Minnesota Timberwolves"
+  },
+  "away": {
+   "code": "LAL",
+   "name": "Los Angeles Lakers"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 5.184578154930676,
+   "total": 224.1015702342322,
+   "ph": 114.64307419458144,
+   "pa": 109.45849603965077,
+   "pHome": 0.6364115354386495,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 5.195873438083595,
+   "total": 224.1242871792059,
+   "ph": 114.66008030864475,
+   "pa": 109.46420687056116,
+   "pHome": 0.6375591969840697,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "0212f4479b0cb6e83acb877031010d1bf8630dbf6d8e4062183b739d35be61f3",
+  "hash": "17e11da6defa49c67ad7934d8ce28e6c1f8f14d5cf1cd68c59d0222a1475ec2a"
+ },
+ "401910143": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910143",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "NO",
+   "name": "New Orleans Pelicans"
+  },
+  "away": {
+   "code": "SAC",
+   "name": "Sacramento Kings"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 7.7145873629564505,
+   "total": 230.1643716090637,
+   "ph": 118.93947948601007,
+   "pa": 111.22489212305362,
+   "pHome": 0.698166382570544,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 7.904510589251146,
+   "total": 230.20010581617194,
+   "ph": 119.05230820271154,
+   "pa": 111.1477976134604,
+   "pHome": 0.7038174122497463,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "17e11da6defa49c67ad7934d8ce28e6c1f8f14d5cf1cd68c59d0222a1475ec2a",
+  "hash": "258af3c10cb7d8071519a7713e64e69b21dc23358aa68dde33909c11f8c1f790"
+ },
+ "401910144": {
+  "v": 1,
+  "league": "nba",
+  "id": "401910144",
+  "season": 2027,
+  "seasonType": 2,
+  "week": 57,
+  "predictedAt": "2026-12-15T12:05:06.805Z",
+  "kickoff": "2026-12-19T01:00Z",
+  "modelVersion": "nba-ratings-1.1",
+  "experimentalVersion": "nba-adjusted-0.2",
+  "home": {
+   "code": "SA",
+   "name": "San Antonio Spurs"
+  },
+  "away": {
+   "code": "CHI",
+   "name": "Chicago Bulls"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 13.390101281489095,
+   "total": 227.0778056480139,
+   "ph": 120.2339534647515,
+   "pa": 106.8438521832624,
+   "pHome": 0.8162200888161977,
+   "sdM": 14.860498100116974,
+   "sdT": 18.811434005744623,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 11.765759954863128,
+   "total": 227.08721344330644,
+   "ph": 119.42648669908478,
+   "pa": 107.66072674422165,
+   "pHome": 0.7872609206356995,
+   "sdM": 14.763431889760845,
+   "sdT": 18.809363445440436,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": true,
+   "weatherLoaded": false,
+   "fetchedAt": 1797336304597,
+   "ageMs": 2208
+  },
+  "source": "server",
+  "prevHash": "258af3c10cb7d8071519a7713e64e69b21dc23358aa68dde33909c11f8c1f790",
+  "hash": "4232b23236bc5aed8845faeffdfa1d5eb52a7fa6013459b05aebfebf85362ec8"
  }
 }
