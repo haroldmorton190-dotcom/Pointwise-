@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-15T12:05:14.763Z",
+ "generatedAt": "2026-12-16T06:00:17.951Z",
  "note": "Admin report. ROI uses -110 where a price was not logged. Reconstructed backtests are not included; only the public pick log.",
  "leagues": {
   "cfb": {
    "ml": {
-    "n": 0,
-    "meanConf": null,
-    "hitRate": null,
-    "brier": null,
-    "logLoss": null,
-    "ece": null,
+    "n": 2,
+    "meanConf": 0.7209863707334254,
+    "hitRate": 1,
+    "brier": 0.07950138908356363,
+    "logLoss": 0.3287273392145147,
+    "ece": 0.27901362926657464,
     "bins": [
      {
       "lo": 0,
@@ -30,18 +30,18 @@
      {
       "lo": 0.6,
       "hi": 0.7,
-      "n": 0,
-      "avg": null,
-      "rate": null,
-      "gap": null
+      "n": 1,
+      "avg": 0.6803319273470244,
+      "rate": 1,
+      "gap": -0.3196680726529756
      },
      {
       "lo": 0.7,
       "hi": 0.8,
-      "n": 0,
-      "avg": null,
-      "rate": null,
-      "gap": null
+      "n": 1,
+      "avg": 0.7616408141198263,
+      "rate": 1,
+      "gap": -0.23835918588017369
      },
      {
       "lo": 0.8,
@@ -53,34 +53,47 @@
      }
     ],
     "before": {
-     "brier": null,
-     "logLoss": null,
-     "ece": null
+     "brier": 0.18410420574729636,
+     "logLoss": 0.5604925520830168,
+     "ece": 0.42906785267146796
     },
-    "roiAll": null,
-    "roiAssumedShare": null,
-    "roiLast": null,
+    "roiAll": 0.3136363636363636,
+    "roiAssumedShare": 0,
+    "roiLast": 0.3136363636363636,
     "clvMean": null,
     "clvN": 0,
     "clvPositive": null,
-    "calibratedShare": null,
-    "rolling": []
+    "calibratedShare": 1,
+    "rolling": [
+     {
+      "n": 1,
+      "roi": 0.3999999999999999,
+      "rate": 1,
+      "conf": 0.7616408141198263
+     },
+     {
+      "n": 2,
+      "roi": 0.3136363636363636,
+      "rate": 1,
+      "conf": 0.7209863707334254
+     }
+    ]
    },
    "ats": {
-    "n": 0,
-    "meanConf": null,
-    "hitRate": null,
-    "brier": null,
-    "logLoss": null,
-    "ece": null,
+    "n": 2,
+    "meanConf": 0.4524959742351047,
+    "hitRate": 1,
+    "brier": 0.2997606582287672,
+    "logLoss": 0.792976412599733,
+    "ece": 0.5475040257648953,
     "bins": [
      {
       "lo": 0,
       "hi": 0.5,
-      "n": 0,
-      "avg": null,
-      "rate": null,
-      "gap": null
+      "n": 2,
+      "avg": 0.4524959742351047,
+      "rate": 1,
+      "gap": -0.5475040257648953
      },
      {
       "lo": 0.5,
@@ -116,34 +129,47 @@
      }
     ],
     "before": {
-     "brier": null,
-     "logLoss": null,
-     "ece": null
+     "brier": 0.17355897482693156,
+     "logLoss": 0.537623051968145,
+     "ece": 0.41405598990689735
     },
-    "roiAll": null,
-    "roiAssumedShare": null,
-    "roiLast": null,
-    "clvMean": null,
-    "clvN": 0,
-    "clvPositive": null,
-    "calibratedShare": null,
-    "rolling": []
+    "roiAll": 0.9391534391534392,
+    "roiAssumedShare": 0,
+    "roiLast": 0.9391534391534392,
+    "clvMean": 0.75,
+    "clvN": 2,
+    "clvPositive": 0.5,
+    "calibratedShare": 1,
+    "rolling": [
+     {
+      "n": 1,
+      "roi": 0.925925925925926,
+      "rate": 1,
+      "conf": 0.4524959742351047
+     },
+     {
+      "n": 2,
+      "roi": 0.9391534391534392,
+      "rate": 1,
+      "conf": 0.4524959742351047
+     }
+    ]
    },
    "ou": {
-    "n": 0,
-    "meanConf": null,
-    "hitRate": null,
-    "brier": null,
-    "logLoss": null,
-    "ece": null,
+    "n": 2,
+    "meanConf": 0.4686907020872865,
+    "hitRate": 1,
+    "brier": 0.28228957004850047,
+    "logLoss": 0.7578122119133851,
+    "ece": 0.5313092979127134,
     "bins": [
      {
       "lo": 0,
       "hi": 0.5,
-      "n": 0,
-      "avg": null,
-      "rate": null,
-      "gap": null
+      "n": 2,
+      "avg": 0.4686907020872865,
+      "rate": 1,
+      "gap": -0.5313092979127134
      },
      {
       "lo": 0.5,
@@ -179,18 +205,31 @@
      }
     ],
     "before": {
-     "brier": null,
-     "logLoss": null,
-     "ece": null
+     "brier": 0.20322348761572823,
+     "logLoss": 0.5991584431771907,
+     "ece": 0.4503760618366037
     },
-    "roiAll": null,
-    "roiAssumedShare": null,
-    "roiLast": null,
-    "clvMean": null,
-    "clvN": 0,
-    "clvPositive": null,
-    "calibratedShare": null,
-    "rolling": []
+    "roiAll": 0.8782742681047766,
+    "roiAssumedShare": 0,
+    "roiLast": 0.8782742681047766,
+    "clvMean": 0,
+    "clvN": 2,
+    "clvPositive": 0,
+    "calibratedShare": 1,
+    "rolling": [
+     {
+      "n": 1,
+      "roi": 0.9090909090909092,
+      "rate": 1,
+      "conf": 0.4686907020872865
+     },
+     {
+      "n": 2,
+      "roi": 0.8782742681047766,
+      "rate": 1,
+      "conf": 0.4686907020872865
+     }
+    ]
    }
   },
   "nba": {
