@@ -3935,17 +3935,17 @@
   "prevHash": "0c1db0af54b7ad4efdc0820cfe3df0212c4a49472010d81afe90a3a474e81967",
   "hash": "13e9e05afeefd9130afe76a474ce4f2e4e763c83b81b2d5fdae40c9ccc5473e7",
   "lastPregame": {
-   "observedAt": "2026-12-17T06:12:30.479Z",
+   "observedAt": "2026-12-17T13:22:57.904Z",
    "market": {
-    "homeLine": 1.5,
-    "total": 225.5,
-    "mlHome": 105,
-    "mlAway": -124,
-    "spreadPriceHome": -111,
-    "spreadPriceAway": -109,
-    "overPrice": -111,
-    "underPrice": -109,
-    "provider": "Draft Kings"
+    "homeLine": 2.5,
+    "total": 227.5,
+    "mlHome": 109,
+    "mlAway": -129,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -104,
+    "overPrice": -115,
+    "underPrice": -106,
+    "provider": "DraftKings"
    }
   }
  },
@@ -4015,17 +4015,17 @@
   "prevHash": "13e9e05afeefd9130afe76a474ce4f2e4e763c83b81b2d5fdae40c9ccc5473e7",
   "hash": "676dea25097316de9d0c4c67111144567a00ee082f0f19e568767aa4e2b74c90",
   "lastPregame": {
-   "observedAt": "2026-12-17T06:12:30.479Z",
+   "observedAt": "2026-12-17T13:22:57.904Z",
    "market": {
     "homeLine": -7.5,
-    "total": 224.5,
-    "mlHome": -309,
-    "mlAway": 250,
-    "spreadPriceHome": -117,
-    "spreadPriceAway": -103,
-    "overPrice": -105,
-    "underPrice": -115,
-    "provider": "Draft Kings"
+    "total": 225.5,
+    "mlHome": -299,
+    "mlAway": 243,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -105,
+    "overPrice": -107,
+    "underPrice": -113,
+    "provider": "DraftKings"
    }
   }
  },
@@ -4095,17 +4095,17 @@
   "prevHash": "676dea25097316de9d0c4c67111144567a00ee082f0f19e568767aa4e2b74c90",
   "hash": "6c2efbb2a7cc016d99b5ac03f68e301fdad45c1e4265f15056b8c0c383e97c34",
   "lastPregame": {
-   "observedAt": "2026-12-17T06:12:30.479Z",
+   "observedAt": "2026-12-17T13:22:57.904Z",
    "market": {
-    "homeLine": -5.5,
+    "homeLine": -4.5,
     "total": 233.5,
-    "mlHome": -198,
-    "mlAway": 165,
-    "spreadPriceHome": -106,
-    "spreadPriceAway": -114,
-    "overPrice": -113,
-    "underPrice": -107,
-    "provider": "Draft Kings"
+    "mlHome": -178,
+    "mlAway": 149,
+    "spreadPriceHome": -108,
+    "spreadPriceAway": -112,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "DraftKings"
    }
   }
  },
