@@ -146,6 +146,13 @@ main{padding:30px 0 20px}
 .pill.W{background:#DDF3E5;color:#146B3E}
 .pill.L{background:#FBE0E0;color:#A32A2A}
 .pill.P{background:#E6E9E6;color:#5A6B61}
+.oddsbar{margin:0 16px 12px;border:1px solid #DCE5DF;border-radius:12px;background:#F6F9F7;padding:10px 12px}
+.oddsbar .oh{display:flex;justify-content:space-between;font-size:11px;color:#5A6B61;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.oddsgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 10px;font-size:13px;align-items:center}
+.oddsgrid .oc{font-weight:700;color:#14201A;text-align:center;background:#fff;border:1px solid #DCE5DF;border-radius:8px;padding:5px 4px;font-variant-numeric:tabular-nums}
+.oddsgrid .ot{font-weight:700;color:#14201A}.oddsgrid .oc small{display:block;font-weight:500;color:#5A6B61;font-size:11px}
+.oddsgrid .ocol{font-size:11px;color:#5A6B61;text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.oddsbar .on{font-size:11px;color:#5A6B61;margin-top:6px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .nums div{font-size:12px;color:#5A6B61}
 .nums b{display:block;font-size:16px;color:#14201A;font-weight:700}
@@ -244,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 19) ===== */
+/* ===== modern theme (build 20) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -419,7 +426,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 19</span>
+    <span>Information and entertainment only &#183; build 20</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1960,6 +1967,26 @@ function numsHtml(g){
     <div>Model win chance<b class="hi">${esc(g.away.code)} ${((m.winner === "away" ? m.winProb : 1 - m.winProb) * 100).toFixed(0)}% \u00b7 ${esc(g.home.code)} ${((m.winner === "home" ? m.winProb : 1 - m.winProb) * 100).toFixed(0)}%</b></div>
   </div>`;
 }
+function oddsBar(g){
+  const mk = g.market;
+  if(!mk) return `<div class="oddsbar"><div class="oh"><span>Odds</span></div><div class="on">No odds posted yet for this game. Lines usually appear a few days before kickoff.</div></div>`;
+  const sg = n => n == null ? "\u2014" : (n > 0 ? "+" + n : n < 0 ? "\u2212" + Math.abs(n) : "PK");
+  const pr = v => v == null ? "" : `<small>${fmtML(v)}</small>`;
+  const hl = mk.homeLine, al = hl == null ? null : -hl;
+  const sp = (l, p) => l == null ? `<div class="oc">\u2014</div>` : `<div class="oc">${sg(l)}${pr(p)}</div>`;
+  const tot = mk.total != null ? mk.total.toFixed(1).replace(/\.0$/, ".0") : null;
+  let move = "";
+  if(mk.openHomeLine != null && hl != null && mk.openHomeLine !== hl) move += `Spread opened ${esc(g.home.code)} ${sg(mk.openHomeLine)}, now ${sg(hl)}. `;
+  if(mk.openTotal != null && mk.total != null && mk.openTotal !== mk.total) move += `Total opened ${mk.openTotal}, now ${mk.total}. `;
+  return `<div class="oddsbar" aria-label="Betting odds"><div class="oh"><span>Odds</span><span>${esc(mk.provider || "ESPN")}</span></div>
+    <div class="oddsgrid">
+      <span></span><span class="ocol">Spread</span><span class="ocol">Moneyline</span>
+      <span class="ot">${esc(g.away.code)}</span>${sp(al, mk.spreadPriceAway)}<div class="oc">${fmtML(mk.mlAway)}</div>
+      <span class="ot">${esc(g.home.code)}</span>${sp(hl, mk.spreadPriceHome)}<div class="oc">${fmtML(mk.mlHome)}</div>
+      <span></span><span class="ocol">Over</span><span class="ocol">Under</span>
+      <span class="ot">Total ${tot == null ? "\u2014" : tot}</span><div class="oc">${tot == null ? "\u2014" : "O " + tot}${pr(mk.overPrice)}</div><div class="oc">${tot == null ? "\u2014" : "U " + tot}${pr(mk.underPrice)}</div>
+    </div>${move ? `<div class="on">${move}</div>` : ""}</div>`;
+}
 function card(g){
   const m = g.m;
   const status = (g.state === "in" ? `<span class="status live">\u25cf Live \u00b7 ${esc(g.detail)}</span>`
@@ -1975,6 +2002,7 @@ function card(g){
         <div><div class="l">Projected winner</div><div class="v small">${esc(mlPickText(g))}${pill(m.ml)}</div><div class="sub">Model ${(m.winProb * 100).toFixed(0)}% before calibration</div>${estLine(g, "ml")}</div>
       </div></div>
     </div>
+    ${oddsBar(g)}
     <div class="cdetails"><details class="why"><summary>Full game breakdown: stats, matchup, players and reasons</summary><div class="rp">${breakdownHtml(g)}<details class="tech"><summary>Technical model details</summary><div class="rp">${whyHtml(g, true)}</div></details></div></details></div>
   </article>`;
 }
