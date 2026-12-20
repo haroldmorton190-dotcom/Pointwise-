@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T06:32:27.925Z",
+ "generatedAt": "2026-12-20T13:30:07.943Z",
  "note": "Admin report. ROI uses -110 where a price was not logged. Reconstructed backtests are not included; only the public pick log.",
  "leagues": {
   "cfb": {
