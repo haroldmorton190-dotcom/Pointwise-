@@ -7350,6 +7350,72 @@
    }
   }
  },
+ "401911260": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401911260",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 54,
+  "predictedAt": "2026-12-24T11:39:27.660Z",
+  "kickoff": "2026-12-27T20:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "SLU",
+   "name": "Saint Louis Billikens"
+  },
+  "away": {
+   "code": "MOBU",
+   "name": "Missouri Baptist Spartans"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 22.119699018437117,
+   "total": 155.9909904109914,
+   "ph": 89.05534471471425,
+   "pa": 66.93564569627713,
+   "pHome": 0.8365111147208496,
+   "sdM": 22.566069905013798,
+   "sdT": 18.30675056465199,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 22.400282278116293,
+   "total": 156.04638895578802,
+   "ph": 89.22333561695216,
+   "pa": 66.82305333883586,
+   "pHome": 0.8409291250472171,
+   "sdM": 22.438793718606924,
+   "sdT": 18.303554783213336,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1798112367231,
+   "ageMs": 429
+  },
+  "source": "server",
+  "prevHash": "49851f536c00534d4056b601dfc1f458d8963abc443a0ea4bbde43d045c839cd",
+  "hash": "6d3d79a0aea8739226cbc16e144b9fb890cdda2a4ba1e4b0664a4b845c2ccdb0"
+ },
  "401911267": {
   "v": 1,
   "league": "ncaab",
@@ -20602,6 +20668,72 @@
    }
   }
  },
+ "401920083": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401920083",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 54,
+  "predictedAt": "2026-12-24T11:39:27.660Z",
+  "kickoff": "2026-12-27T21:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "GMU",
+   "name": "George Mason Patriots"
+  },
+  "away": {
+   "code": "MCD",
+   "name": "McDaniel Green Terror"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 19.119221053834558,
+   "total": 141.9990014477691,
+   "ph": 80.55911125080183,
+   "pa": 61.439890196967276,
+   "pHome": 0.8015736607535265,
+   "sdM": 22.566069905013798,
+   "sdT": 18.30675056465199,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 19.212093915256084,
+   "total": 142.00815152396868,
+   "ph": 80.61012271961238,
+   "pa": 61.398028804356294,
+   "pHome": 0.8040564940239263,
+   "sdM": 22.438793718606924,
+   "sdT": 18.303554783213336,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1798112367231,
+   "ageMs": 429
+  },
+  "source": "server",
+  "prevHash": "6d3d79a0aea8739226cbc16e144b9fb890cdda2a4ba1e4b0664a4b845c2ccdb0",
+  "hash": "8af0afea1cb693023299eb59384ac696d67da8e881004394011bb83cdd48052c"
+ },
  "401920127": {
   "v": 1,
   "league": "ncaab",
@@ -24501,6 +24633,25 @@
   "prevHash": "498ddfc90bafbaccbb49b6a5ef4ec7cc2b2eb704632a94ad2aa80ba9383a21c5",
   "hash": "0f65e90d6856d15caf08c88228913cbd9cd77ff23af6d1e88ebe0b5320a73a52",
   "lastPregame": {
+   "observedAt": "2026-12-23T23:10:33.561Z",
+   "market": {
+    "homeLine": 7.5,
+    "total": 140.5,
+    "mlHome": 278,
+    "mlAway": -349,
+    "spreadPriceHome": -103,
+    "spreadPriceAway": -117,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 68,
+   "awayScore": 75,
+   "recordedAt": "2026-12-24T11:39:27.742Z"
+  },
+  "closing": {
    "observedAt": "2026-12-23T23:10:33.561Z",
    "market": {
     "homeLine": 7.5,
@@ -41508,6 +41659,72 @@
    }
   }
  },
+ "401925784": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401925784",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 54,
+  "predictedAt": "2026-12-24T11:39:27.660Z",
+  "kickoff": "2026-12-27T19:00Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "DUQ",
+   "name": "Duquesne Dukes"
+  },
+  "away": {
+   "code": "CLRY",
+   "name": "Cleary University Cougars"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 11.820123347449496,
+   "total": 145.03193671332718,
+   "ph": 78.42603003038835,
+   "pa": 66.60590668293885,
+   "pHome": 0.6997915109549183,
+   "sdM": 22.566069905013798,
+   "sdT": 18.30675056465199,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 10.80365977109679,
+   "total": 145.0040434521873,
+   "ph": 77.90385161164204,
+   "pa": 67.10019184054525,
+   "pHome": 0.6849096773580735,
+   "sdM": 22.438793718606924,
+   "sdT": 18.303554783213336,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1798112367231,
+   "ageMs": 429
+  },
+  "source": "server",
+  "prevHash": "8af0afea1cb693023299eb59384ac696d67da8e881004394011bb83cdd48052c",
+  "hash": "0e70ab46f1ebf8715f998b2d6d4e7f279e1fdcacf074be222c1ae1e47d069c7c"
+ },
  "401925817": {
   "v": 1,
   "league": "ncaab",
@@ -46583,6 +46800,72 @@
     "provider": "Draft Kings"
    }
   }
+ },
+ "401928799": {
+  "v": 1,
+  "league": "ncaab",
+  "id": "401928799",
+  "season": 2026,
+  "seasonType": 2,
+  "week": 54,
+  "predictedAt": "2026-12-24T11:39:27.660Z",
+  "kickoff": "2026-12-27T20:30Z",
+  "modelVersion": "ncaab-ratings-1.1",
+  "experimentalVersion": "ncaab-adjusted-0.2",
+  "home": {
+   "code": "SHSU",
+   "name": "Sam Houston Bearkats"
+  },
+  "away": {
+   "code": "OLLU",
+   "name": "Our Lady of the Lake Saints"
+  },
+  "market": null,
+  "qualified": false,
+  "reasons": [
+   "No spread posted yet"
+  ],
+  "baseline": {
+   "margin": 14.109539452425409,
+   "total": 150.9459807550473,
+   "ph": 82.52776010373636,
+   "pa": 68.41822065131095,
+   "pHome": 0.734098143858012,
+   "sdM": 22.566069905013798,
+   "sdT": 18.30675056465199,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "experimental": {
+   "margin": 14.685500559746217,
+   "total": 150.9394568351192,
+   "ph": 82.81247869743271,
+   "pa": 68.12697813768649,
+   "pHome": 0.7435953624489096,
+   "sdM": 22.438793718606924,
+   "sdT": 18.303554783213336,
+   "edge": null,
+   "spreadPick": null,
+   "mlPick": "home",
+   "totalPick": null,
+   "pCover": null,
+   "pTotal": null
+  },
+  "est": {},
+  "confVersion": "conf-1.0",
+  "inputs": {
+   "injuriesLoaded": false,
+   "weatherLoaded": false,
+   "fetchedAt": 1798112367231,
+   "ageMs": 429
+  },
+  "source": "server",
+  "prevHash": "0e70ab46f1ebf8715f998b2d6d4e7f279e1fdcacf074be222c1ae1e47d069c7c",
+  "hash": "959e146bdc0c936f9dfa1685aea70ffb2c6b78c1927834bca08d3c7f43882a68"
  },
  "401928805": {
   "v": 1,
