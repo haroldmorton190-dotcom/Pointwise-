@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 20) ===== */
+/* ===== modern theme (build 21) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -314,6 +314,58 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
   .side{border-left:0;border-top:1px solid var(--line)}
   .bar .wrap{height:56px}.viewbar{top:56px}
   .field{margin:12px 10px 0}
+}
+
+
+/* ===== search and list layout (build 21) ===== */
+.viewbar{position:static;padding:10px 0 0}
+.controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.controls .wrap{display:block}
+.srow{display:flex;gap:10px;align-items:center}
+.sbox{position:relative;flex:1;min-width:0}
+.sbox .sx{width:100%;box-sizing:border-box;font-size:16px;padding:12px 38px 12px 40px;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,21,.05)}
+.sbox .sx:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+.sico{position:absolute;left:14px;top:50%;transform:translateY(-52%) scaleX(-1);font-size:18px;color:var(--mut);pointer-events:none}
+.sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#EAEFEC;color:var(--mut);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:12px}
+.slate{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.slate select{font-size:14px;text-transform:none;letter-spacing:0;max-width:160px}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;white-space:nowrap;padding:7px 14px;font-size:13px}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:12px}
+.fbar .chips{margin-top:0;max-width:100%}
+.fright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vmode button{padding:6px 14px;font-size:13px}
+.fcount{width:100%;font-size:13px;color:var(--mut)}
+.fcount b{color:var(--ink)}
+.fcount button{border:0;background:none;color:var(--brand-d);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 0 0 8px}
+mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
+.crow{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,27,21,.04);overflow:hidden}
+.crow[open]{box-shadow:0 8px 24px rgba(15,27,21,.08)}
+.crow>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
+.crow>summary::-webkit-details-marker{display:none}
+.crow .ct{font-size:12px;color:var(--mut);font-weight:700;line-height:1.25}
+.crow .ct .live{color:#C0262D}
+.crow .tm{display:flex;flex-direction:column;gap:5px;min-width:0}
+.crow .tl{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:14px}
+.crow .tl .chip{width:26px;height:26px;font-size:8px;flex:0 0 26px;border-radius:8px}
+.crow .tl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .tl .rc{font-weight:500;color:var(--mut);font-size:12px}
+.crow .tl .sn{margin-left:auto;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.crow .tl.win .nm{color:var(--brand-d)}
+.crow .ln{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.crow .ln b{color:var(--ink);font-size:13px}
+.crow .pk{text-align:right;font-size:12px;color:var(--mut);min-width:84px}
+.crow .pk b{display:block;color:var(--ink);font-size:13px}
+.crow .pk .cf{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
+.crow .pk .cf.q{background:var(--gold);color:#3A2D00}
+.crow .cbody{border-top:1px solid var(--line);background:var(--bg)}
+.crow .cbody .card{margin:0;border:0;box-shadow:none;border-radius:0}
+@media (max-width:640px){
+  .controls{top:56px}
+  .slate span{display:none}.slate select{max-width:112px}.crow .tl .rc{display:none}.fright{width:100%}.fbar .chips{width:100%}
+  .crow>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ct pk" "tm pk" "ln ln"}
+  .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
 }
 
 /* basketball court for NBA */
@@ -383,20 +435,27 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 
 <div class="controls" id="controls">
   <div class="wrap">
-    <div class="seg" id="dayFilter" role="group" aria-label="Filter by day"></div>
-    <div class="right">
-      <label>Slate <select id="week" aria-label="Slate"></select></label>
-      <input type="search" id="search" class="sx" placeholder="Search teams" aria-label="Search teams">
-      <details class="moreflt"><summary>More</summary>
-        <div class="moreflt-body">
-          <label>Sort <select id="sort"><option value="time">Kickoff</option><option value="edge">Biggest edge</option><option value="conf">Highest confidence</option></select></label>
-          <label id="rankWrap" style="display:none"><input type="checkbox" id="rankedOnly"> Top 25 only</label>
-          <label><input type="checkbox" id="edgeOnly"> <span id="edgeLbl">Edge 2+ only</span></label>
-          <button class="btn" id="copy" type="button">Copy qualified picks</button>
-        </div>
-      </details>
+    <div class="srow">
+      <div class="sbox"><span class="sico" aria-hidden="true">&#9906;</span><input type="search" id="search" class="sx" placeholder="Search team, city, stadium or &quot;live&quot;" aria-label="Search games" autocomplete="off"><button type="button" id="sclear" class="sclear" aria-label="Clear search" hidden>&#10005;</button></div>
+      <label class="slate"><span>Slate</span> <select id="week" aria-label="Slate"></select></label>
     </div>
+    <div class="seg chips" id="dayFilter" role="group" aria-label="Filter by day"></div>
   </div>
+</div>
+<div class="wrap fbar" id="fbar">
+  <div class="seg chips" id="quick" role="group" aria-label="Quick filters"></div>
+  <div class="fright">
+    <label class="slate"><span>Sort</span> <select id="sort"><option value="time">Kickoff</option><option value="edge">Biggest edge</option><option value="conf">Highest confidence</option></select></label>
+    <div class="seg vmode" id="vmode" role="group" aria-label="Layout"><button type="button" data-v="compact">List</button><button type="button" data-v="detail">Cards</button></div>
+    <details class="moreflt"><summary>More</summary>
+      <div class="moreflt-body">
+        <label id="rankWrap" style="display:none"><input type="checkbox" id="rankedOnly"> Top 25 only</label>
+        <label><input type="checkbox" id="edgeOnly"> <span id="edgeLbl">Edge 2+ only</span></label>
+        <button class="btn" id="copy" type="button">Copy qualified picks</button>
+      </div>
+    </details>
+  </div>
+  <div class="fcount" id="fcount" aria-live="polite"></div>
 </div>
 
 <main>
@@ -426,7 +485,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 20</span>
+    <span>Information and entertainment only &#183; build 21</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1342,6 +1401,7 @@ const pct = p => p == null ? "\u2014" : (p * 100).toFixed(1) + "%";
 
 /* ---------------------------- state ---------------------------- */
 let SLOTS = [], GAMES = [], selIdx = 0, followLatest = true;
+let statusF = "all", pickOnly = false, oddsOnly = false, layout = (store.get("pw2:layout") === "detail" ? "detail" : "compact"), OPEN_ROWS = new Set();
 let dayFilter = "All", sortBy = "time", edgeOnly = false, rankedOnly = false, searchText = "", lastUpdated = null, timer = null;
 
 const slotLabel = s => s.label ? s.label : s.type === 3 ? (LG.po[s.week] || "Postseason") : `Week ${s.week}`;
@@ -1861,7 +1921,7 @@ function deepHtml(g, r){
 }
 function deepBox(g){ const r = DEEP.get(LG.id + ":" + g.id) || store.get("pw1:deep:" + LG.id + ":" + g.id); return `<div class="deepbox" data-g="${esc(g.id)}">${deepHtml(g, r && Date.now() - r.t < (g.completed ? 864e5 : 3 * 3600000) ? r : null)}</div>`; }
 document.addEventListener("toggle", async e => {
-  const d = e.target; if(!d || !d.open || !d.querySelector) return;
+  const d = e.target; if(!d || !d.open || !d.querySelector || (d.classList && d.classList.contains("crow"))) return;
   const box = d.querySelector(".deepbox"); if(!box || box.dataset.loaded) return;
   const g = GAMES.find(x => String(x.id) === box.dataset.g); if(!g) return;
   box.dataset.loaded = "1";
@@ -2007,20 +2067,79 @@ function card(g){
   </article>`;
 }
 
+function hay(g){
+  return [g.home.name, g.away.name, g.home.code, g.away.code, g.venue || "", g.home.rec || "", g.away.rec || "",
+    g.state === "in" ? "live in progress" : g.completed ? "final finished" : "upcoming scheduled", g.neutral ? "neutral" : "", dayName(g.date)].join(" ").toLowerCase();
+}
+function baseFilter(g, skipStatus){
+  if(dayFilter !== "All" && dayName(g.date) !== dayFilter) return false;
+  if(edgeOnly && !((g.m.edge || 0) >= LG.edgeMin)) return false;
+  if(rankedOnly && !(g.home.rank || g.away.rank)) return false;
+  if(oddsOnly && !g.market) return false;
+  if(pickOnly && !(g.q && g.q.ok)) return false;
+  if(!skipStatus){
+    if(statusF === "live" && g.state !== "in") return false;
+    if(statusF === "upcoming" && !(g.state === "pre" && !g.completed)) return false;
+    if(statusF === "final" && !g.completed) return false;
+  }
+  if(searchText){ const h = hay(g); if(!searchText.split(/\s+/).every(w => h.includes(w))) return false; }
+  return true;
+}
 function visible(){
-  let list = GAMES.filter(g => (dayFilter === "All" || dayName(g.date) === dayFilter) && (!edgeOnly || (g.m.edge || 0) >= LG.edgeMin)
-    && (!rankedOnly || g.home.rank || g.away.rank)
-    && (!searchText || (g.home.name + " " + g.away.name + " " + g.home.code + " " + g.away.code).toLowerCase().includes(searchText)));
+  let list = GAMES.filter(g => baseFilter(g));
   const topConf = g => Math.max(0, ...["ml", "ats", "ou"].map(k => g.m.est && g.m.est[k] ? g.m.est[k].conf : 0));
   if(sortBy === "conf") list.sort((a,b) => topConf(b) - topConf(a));
   else if(sortBy === "edge") list.sort((a,b) => (b.m.edge ?? -1) - (a.m.edge ?? -1));
   else list.sort((a,b) => new Date(a.date) - new Date(b.date));
   return list;
 }
+function hl(s){
+  const x = esc(s); if(!searchText) return x;
+  let out = x; searchText.split(/\s+/).filter(w => w.length > 1).forEach(w => { try{ out = out.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![^<]*>)", "ig"), "<mark class=\"hit\">$1</mark>"); }catch(e){} });
+  return out;
+}
+function compactRow(g){
+  const m = g.m, mk = g.market || {}, live = g.state === "in", started = g.state !== "pre";
+  const when = live ? `<span class="live">\u25cf LIVE</span><br>${esc(g.detail || "")}` : g.completed ? "Final" : esc(timeStr(g.date)).replace(/,\s*/, "<br>");
+  const row = side => { const t = teamOf(g, side), w = m.winner === side;
+    return `<div class="tl${w ? " win" : ""}">${chipHtml(t)}<span class="nm">${t.rank ? "#" + t.rank + " " : ""}${hl(t.name)}</span><span class="rc">${esc(t.rec || "")}</span>${started && t.score != null ? `<span class="sn">${t.score}</span>` : ""}</div>`; };
+  const spread = m.edge != null ? favText(teamOf(g, m.favSide).code, m.line) : "\u2014";
+  const tot = mk.total != null ? mk.total.toFixed(1) : "\u2014";
+  const ml = (mk.mlAway != null || mk.mlHome != null) ? `${esc(g.away.code)} ${fmtML(mk.mlAway)} / ${esc(g.home.code)} ${fmtML(mk.mlHome)}` : "\u2014";
+  const e = m.est && m.est.ml, ok = !!(g.q && g.q.ok);
+  const cf = e && !estStale(g) ? `<span class="cf${ok ? " q" : ""}">${pc0(e.conf)}</span>` : "";
+  return `<details class="crow" id="g${g.id}" data-gid="${esc(g.id)}"${OPEN_ROWS.has(String(g.id)) ? " open" : ""}><summary>
+    <div class="ct">${when}</div>
+    <div class="tm">${row("away")}${row("home")}</div>
+    <div class="ln"><span>Spread <b>${spread}</b></span><span>Total <b>${tot}</b></span><span>ML <b>${ml}</b></span></div>
+    <div class="pk">Pick<b>${esc(mlPickText(g))}</b>${cf}</div>
+  </summary><div class="cbody">${OPEN_ROWS.has(String(g.id)) ? card(g) : ""}</div></details>`;
+}
+function gameHtml(g){ return layout === "compact" ? compactRow(g) : card(g); }
+function renderQuick(){
+  const base = GAMES.filter(g => baseFilter(g, true));
+  const n = f => base.filter(f).length;
+  const defs = [["all", "All", base.length], ["live", "Live", n(g => g.state === "in")], ["upcoming", "Upcoming", n(g => g.state === "pre" && !g.completed)], ["final", "Final", n(g => g.completed)]];
+  document.getElementById("quick").innerHTML = defs.map(([k, l, c]) => `<button type="button" data-s="${k}" aria-pressed="${statusF === k}">${l}<span class="n">${c}</span></button>`).join("")
+    + `<button type="button" data-f="pick" aria-pressed="${pickOnly}">Qualified picks</button><button type="button" data-f="odds" aria-pressed="${oddsOnly}">Has odds</button>`;
+  document.querySelectorAll("#vmode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === layout)));
+  const sb = document.getElementById("sclear"); if(sb) sb.hidden = !searchText && !document.getElementById("search").value;
+}
+function renderCount(list){
+  const el = document.getElementById("fcount"); if(!el) return;
+  const filtered = searchText || pickOnly || oddsOnly || statusF !== "all" || dayFilter !== "All" || edgeOnly || rankedOnly;
+  el.innerHTML = GAMES.length ? `Showing <b>${list.length}</b> of ${GAMES.length} games${filtered ? `<button type="button" id="clrAll">Clear all filters</button>` : ""}` : "";
+}
+function clearFilters(){
+  dayFilter = "All"; statusF = "all"; pickOnly = false; oddsOnly = false; edgeOnly = false; rankedOnly = false; searchText = "";
+  document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false; document.getElementById("rankedOnly").checked = false;
+  renderFilters(); renderGames();
+}
 function renderFilters(){
   const names = [];
   [...GAMES].sort((a,b) => new Date(a.date) - new Date(b.date)).forEach(g => { const n = dayName(g.date); if(!names.includes(n)) names.push(n); });
   if(dayFilter !== "All" && !names.includes(dayFilter)) dayFilter = "All";
+  renderQuick();
   if(names.length < 2){ document.getElementById("dayFilter").innerHTML = ""; return; }
   document.getElementById("dayFilter").innerHTML = ["All", ...names].map(d => {
     const n = d === "All" ? GAMES.length : GAMES.filter(g => dayName(g.date) === d).length;
@@ -2029,16 +2148,17 @@ function renderFilters(){
 }
 function renderGamesInner(){
   const list = visible(), el = document.getElementById("games");
+  renderCount(list); renderQuick();
   if(!GAMES.length){ el.innerHTML = `<p class="empty">No games are scheduled for this week.</p>`; return; }
-  if(!list.length){ el.innerHTML = `<p class="empty">No games match these filters. Clear the filters or choose another day.</p>`; return; }
+  if(!list.length){ el.innerHTML = `<p class="empty">No games match${searchText ? ` &ldquo;${esc(searchText)}&rdquo;` : " these filters"}. Try a team name, city or stadium, or clear the filters.</p>`; return; }
   if(sortBy === "edge" || sortBy === "conf"){
-    el.innerHTML = `<section class="day"><h3>Ranked by ${sortBy === "conf" ? "confidence" : "edge"} <small>${list.length} games</small></h3>${list.map(card).join("")}</section>`;
+    el.innerHTML = `<section class="day"><h3>Ranked by ${sortBy === "conf" ? "confidence" : "edge"} <small>${list.length} games</small></h3>${list.map(gameHtml).join("")}</section>`;
     return;
   }
   const groups = new Map();
   list.forEach(g => { const k = dayKey(g.date); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
   el.innerHTML = [...groups].map(([k, items]) => `
-    <section class="day"><h3>${esc(k)} <small>${items.length} ${items.length === 1 ? "game" : "games"}</small></h3>${items.map(card).join("")}</section>`).join("");
+    <section class="day"><h3>${esc(k)} <small>${items.length} ${items.length === 1 ? "game" : "games"}</small></h3>${items.map(gameHtml).join("")}</section>`).join("");
 }
 function renderGames(){ if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
 function renderWeekSelect(){
@@ -2895,7 +3015,7 @@ function switchLeague(id){
   setLeague(id);
   loadSeq++;   // any request still running for the old sport is ignored
   SLOTS = []; GAMES = []; selIdx = 0; followLatest = true; lastUpdated = null; INJ = {}; WX_COUNT = 0;
-  dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = "";
+  dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = ""; statusF = "all"; pickOnly = false; oddsOnly = false; OPEN_ROWS.clear();
   document.getElementById("rankedOnly").checked = false; document.getElementById("edgeOnly").checked = false; document.getElementById("search").value = "";
   OPEN_PROPS.clear(); view = "games"; PB.msg = ""; SERVER_LOG = null;
   updateNav(); clearBoard(); start();
@@ -2915,13 +3035,30 @@ document.querySelectorAll(".league-tabs a").forEach(a => a.addEventListener("cli
   switchLeague(id);
 }));
 document.getElementById("search").addEventListener("input", e => { if(!SLOTS.length) return; searchText = e.target.value.trim().toLowerCase(); renderFilters(); renderGames(); });
+document.getElementById("sclear").addEventListener("click", () => { const s = document.getElementById("search"); s.value = ""; searchText = ""; s.focus(); if(SLOTS.length){ renderFilters(); renderGames(); } });
+document.getElementById("quick").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b || !SLOTS.length) return;
+  if(b.dataset.s) statusF = b.dataset.s; else if(b.dataset.f === "pick") pickOnly = !pickOnly; else if(b.dataset.f === "odds") oddsOnly = !oddsOnly;
+  renderFilters(); renderGames();
+});
+document.getElementById("vmode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  layout = b.dataset.v; store.set("pw2:layout", layout); if(SLOTS.length){ renderFilters(); renderGames(); }
+});
+document.getElementById("fbar").addEventListener("click", e => { if(e.target.id === "clrAll") clearFilters(); });
+document.getElementById("games").addEventListener("toggle", e => {
+  const d = e.target; if(!d.classList || !d.classList.contains("crow")) return;
+  const g = GAMES.find(x => String(x.id) === d.dataset.gid); if(!g) return;
+  if(d.open){ OPEN_ROWS.add(String(g.id)); const b = d.querySelector(".cbody"); if(b && !b.firstChild) b.innerHTML = card(g); } else OPEN_ROWS.delete(String(g.id));
+}, true);
 document.getElementById("rankedOnly").addEventListener("change", e => { if(!SLOTS.length) return; rankedOnly = e.target.checked; renderGames(); });
 
 /* ---------------------------- events ---------------------------- */
 function jumpTo(id){
-  dayFilter = "All"; edgeOnly = false; document.getElementById("edgeOnly").checked = false;
+  dayFilter = "All"; edgeOnly = false; statusF = "all"; pickOnly = false; oddsOnly = false; searchText = ""; document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false;
   renderFilters(); renderGames();
   const el = document.getElementById(id);
+  if(el && el.classList.contains("crow") && !el.open) el.open = true;
   if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
 }
 function toast(msg){

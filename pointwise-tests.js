@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -276,7 +276,16 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   CB.setHash("#ncaab"); CB.T.switchLeague("ncaab"); await delay(500);
   check("College basketball: loads its own league, scoreboard path and Division I filter", CB.T.LG.id === "ncaab" && CB.urls.some(u => /mens-college-basketball\/scoreboard\?dates=\d{8}.*groups=50/.test(u)));
   check("College basketball: has its own results heading and archive, not NBA's", /College basketball results/.test(CB.g("recTitle").textContent) && !!CB.mem["pw2:archive:ncaab"] && !CB.mem["pw2:archive:nba"]);
+  check("List view: games show as compact rows (court hidden until a row is opened)", CB.T.LAYOUT === "compact" && /class="crow"/.test(CB.g("games").innerHTML) && !/field court/.test(CB.g("games").innerHTML));
+  CB.T.setLayout("detail"); CB.T.renderGames();
   check("College basketball: shows the court and has no player props view", /field court/.test(CB.g("games").innerHTML));
+  {
+    const all = CB.T.visible().length;
+    CB.T.setSearch("duke"); const d = CB.T.visible().length; CB.T.setSearch("duke unc"); const du = CB.T.visible().length; CB.T.setSearch("zzzz"); const z = CB.T.visible().length; CB.T.setSearch("final"); const fin = CB.T.visible().length;
+    CB.T.setSearch(""); CB.T.setStatus("upcoming"); const up = CB.T.visible().length; CB.T.setStatus("all");
+    check("Search: finds games by team name, needs every word, and shows nothing for a miss", d === all && du === all && z === 0 && all >= 1);
+    check("Search and filters: an upcoming game is found by Upcoming, and not by the word 'final'", fin === 0 && up === all);
+  }
   CB.T.setView("totals"); await delay(50);
   check("College basketball: Over/Under board renders", /Over\/Under research/.test(CB.g("games").innerHTML));
 
