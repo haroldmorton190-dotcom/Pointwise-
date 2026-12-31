@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 24) ===== */
+/* ===== modern theme (build 25) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 24) ===== */
+/* ===== search and list layout (build 25) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -369,7 +369,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
 }
 
-/* ===== matchup breakdown (build 24) ===== */
+/* ===== matchup breakdown (build 25) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -517,7 +517,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 24</span>
+    <span>Information and entertainment only &#183; build 25</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -890,8 +890,8 @@ function factors(g, S){
 }
 
 /* ---------------------------- model: pure pick and grading rules (covered by the test file) ---------------------------- */
-const MODEL_VERSION = {nfl: "nfl-ratings-1.1", cfb: "cfb-ratings-1.1", nba: "nba-ratings-1.1", ncaab: "ncaab-ratings-1.1"};            // makes the headline picks
-const EXP_VERSION = {nfl: "nfl-adjusted-0.2", cfb: "cfb-adjusted-0.2", nba: "nba-adjusted-0.2", ncaab: "ncaab-adjusted-0.2"};          // research only, not used for picks
+const MODEL_VERSION = {nfl: "nfl-ratings-1.2", cfb: "cfb-ratings-1.2", nba: "nba-ratings-1.2", ncaab: "ncaab-ratings-1.2"};            // makes the headline picks
+const EXP_VERSION = {nfl: "nfl-adjusted-0.3", cfb: "cfb-adjusted-0.3", nba: "nba-adjusted-0.3", ncaab: "ncaab-adjusted-0.3"};          // research only, not used for picks
 const MIN_CAL = 100;   // graded games needed before a probability may be called calibrated
 const MIN_SD = 40;     // graded games needed before measured error replaces the assumed spread
 
@@ -1180,6 +1180,42 @@ function splitAdj(g, S){
   const he = K.H === Infinity ? 0 : (S.hv.sH[h] || 0) / ((S.hv.nH[h] || 0) + K.H), re = K.R === Infinity ? 0 : (S.hv.sR[a] || 0) / ((S.hv.nR[a] || 0) + K.R);
   return {adj: he - re, he, re, tauH: K.tauH, tauR: K.tauR, nH: S.hv.nH[h] || 0, nR: S.hv.nR[a] || 0};
 }
+/* Hand-entered absences (data/absences.json): reported opt-outs and injuries ESPN's feed does not carry.
+   Point values are hand-set by position, NOT fitted to data, so they are labelled as such, kept small, capped per team, and they widen the
+   margin uncertainty. Players who have already missed games are marked inRatings and get zero weight, because the walk-forward ratings
+   have seen those games without them. Only games that have not started are adjusted. */
+const ABS_FB = {QB: 3.0, RB: 0.8, WR: 0.7, TE: 0.4, OL: 0.6, OT: 0.6, OG: 0.6, C: 0.6, K: 0.3, P: 0.1, DL: 0.5, DE: 0.5, DT: 0.5, EDGE: 0.5, LB: 0.5, DB: 0.5, CB: 0.5, S: 0.4, DEF: 0.5};
+const ABS_OFF = /^(QB|RB|WR|TE|OL|OT|OG|C|K|P|FB)$/i;
+const ABS_CAP = 6, ABS_WINDOW_DAYS = 10;
+function absWeight(s){ s = String(s || ""); return /^(out|opt|injured reserve|ir$|suspen)/i.test(s) ? 1 : /doubtful/i.test(s) ? 0.75 : /questionable/i.test(s) ? 0.25 : 0; }
+function absAdj(g){
+  const none = {own: {home: 0, away: 0}, opp: {home: 0, away: 0}, list: [], total: 0};
+  if(!ABS.length || g.completed || g.state !== "pre") return none;
+  const kick = Date.parse(g.date), out = {own: {home: 0, away: 0}, opp: {home: 0, away: 0}, list: [], total: 0};
+  ["home", "away"].forEach(side => {
+    const t = g[side], other = side === "home" ? "away" : "home", fb = LG.id === "nfl" || LG.id === "cfb";
+    let sum = 0; const rows = [];
+    absFor(t).forEach(x => {
+      const asOf = Date.parse(x.asOf || ""); if(isFinite(asOf) && isFinite(kick) && Math.abs(kick - asOf) > ABS_WINDOW_DAYS * 864e5) return;
+      const w = absWeight(x.status); if(!w) return;
+      const base = x.impact != null ? +x.impact : fb ? (ABS_FB[String(x.pos || "").toUpperCase()] ?? 0.3) : 1.0;
+      const inR = !!x.inRatings, pts = inR ? 0 : base * w;
+      rows.push({side, name: x.player, pos: x.pos || "", status: x.status, pts, inRatings: inR});
+      sum += pts;
+    });
+    // each player's loss goes to the offence or the defence; the team total is capped
+    const scale = sum > ABS_CAP ? ABS_CAP / sum : 1;
+    rows.forEach(r => {
+      r.pts *= scale; if(r.pts <= 0) return;
+      const offense = fb ? ABS_OFF.test(r.pos) : true, share = fb ? 1 : 0.5;
+      if(offense) out.own[side] += r.pts * share; else out.opp[other] += r.pts * share;
+      if(!fb) out.opp[other] += r.pts * 0.5;
+    });
+    out.list.push(...rows);
+  });
+  out.total = out.list.reduce((a, r) => a + r.pts, 0);
+  return out;
+}
 function predict(g, S, mu, key, useFactors, kMI){
   const o = t => S.off[t] || 0, d = t => S.def[t] || 0;
   const hfa = g.neutral ? 0 : HFA;
@@ -1188,10 +1224,12 @@ function predict(g, S, mu, key, useFactors, kMI){
   let pa = mu - hfa/2 - sp.adj/2 + o(g.away.code) + d(g.home.code);
   const baseMargin = ph - pa;
   const F = useFactors ? factors(g, S) : {margin: 0, total: 0, list: []};
-  ph = Math.max(3, ph + F.margin/2 + F.total/2);
-  pa = Math.max(3, pa - F.margin/2 + F.total/2);
-  const margin = ph - pa, sdM = S.sdM, sdT = S.sdT;
-  const m = {ph, pa, margin, total: ph + pa, baseMargin, split: sp, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
+  const AB = absAdj(g);
+  ph = Math.max(3, ph + F.margin/2 + F.total/2 - AB.own.home + AB.opp.home);
+  pa = Math.max(3, pa - F.margin/2 + F.total/2 - AB.own.away + AB.opp.away);
+  const abMag = AB.own.home + AB.opp.home + AB.own.away + AB.opp.away;
+  const margin = ph - pa, sdM = abMag > 0 ? Math.sqrt(S.sdM * S.sdM + Math.pow(0.5 * abMag, 2)) : S.sdM, sdT = S.sdT;
+  const m = {ph, pa, margin, total: ph + pa, baseMargin, split: sp, abs: AB.list.length ? AB : null, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
     gamesH: S.n[g.home.code] || 0, gamesA: S.n[g.away.code] || 0,
     streak: {home: strk(S, g.home.code), away: strk(S, g.away.code)}};
   m.pHome = cdf(margin / sdM);
@@ -1350,7 +1388,7 @@ function archivePregame(games, slot){
       market: g.market ? Object.assign({}, g.market, {observedAt: new Date(now).toISOString(), source: "ESPN scoreboard"}) : null,
       qualified: !!(g.q && g.q.ok), reasons: g.q ? g.q.reasons : [],
       baseline: snapshot(g.m), experimental: snapshot(g.mx), est: JSON.parse(JSON.stringify(g.m.est || {})), confVersion: CONF_VERSION,
-      inputs: {injuriesLoaded: Object.keys(INJ).length > 0, weatherLoaded: !!g.weather, fetchedAt: g.fetchedAt || null, ageMs: g.fetchedAt ? Math.max(0, now - g.fetchedAt) : null}};
+      inputs: {absAdj: g.m.abs ? {home: +(g.m.abs.own.home - g.m.abs.opp.home).toFixed(2), away: +(g.m.abs.own.away - g.m.abs.opp.away).toFixed(2), players: g.m.abs.list.filter(r => r.pts > 0).map(r => r.name +  + r.status).slice(0, 12)} : null, injuriesLoaded: Object.keys(INJ).length > 0, weatherLoaded: !!g.weather, fetchedAt: g.fetchedAt || null, ageMs: g.fetchedAt ? Math.max(0, now - g.fetchedAt) : null}};
     changed = true;
   });
   if(changed) store.set(archKey(), a);
@@ -2078,6 +2116,11 @@ function breakdownHtml(g){
     one(A, H, as, hs, m.pa); one(H, A, hs, as, m.ph);
     if(cross.length) out.push(sec("Offense against defense", `<div class="tablewrap" style="padding:0"><table style="min-width:520px"><thead><tr><th>Matchup</th><th>Scores</th><th>Allows</th><th>Average of the two</th><th>Model</th><th>Read</th></tr></thead><tbody>${cross.join("")}</tbody></table></div><p class="note">${lgAvg ? `League average is ${f1(lgAvg)} points a team. ` : ""}Ranks (#) are for scoring offense and scoring defense. The model also adjusts for home field, rest and opponent strength, which is why its number differs from the plain average.${m.total != null && mk.total != null ? ` Market total ${mk.total.toFixed(1)}, model ${m.total.toFixed(1)}.` : ""}</p>`));
   } else out.push(sec("Head to head", `<p>Not enough games have been played in the loaded data to compare these teams (needs at least one game each). The projection leans on ratings that are still settling.</p>`));
+  if(m.abs && m.abs.list.some(r => r.pts > 0 || r.inRatings)){
+    const rows = m.abs.list.map(r => `<li><span class="ist ${r.inRatings ? "dtd" : "out"}">${esc(r.status)}</span> <b>${esc(r.name)}</b> <small>${esc(r.side === "home" ? H.code : A.code)} ${esc(r.pos)}</small> ${r.inRatings ? "<small>already in the ratings: no adjustment</small>" : r.pts > 0 ? `<small>about ${r.pts.toFixed(1)} points</small>` : ""}</li>`).join("");
+    const hAdj = m.abs.own.home - m.abs.opp.home, aAdj = m.abs.own.away - m.abs.opp.away;
+    out.push(sec("Players out: how the projection changed", `<ul class="inl">${rows}</ul><p class="note">Net effect on the projected score: ${esc(H.code)} ${(hAdj > 0 ? "\u2212" : "+") + Math.abs(hAdj).toFixed(1)}, ${esc(A.code)} ${(aAdj > 0 ? "\u2212" : "+") + Math.abs(aAdj).toFixed(1)} points. These point values are hand-set by position, not fitted to data, so they are small, capped, and they widen the margin range (now \u00b1${(1.645 * m.sdM).toFixed(0)} points at 90%). Reported absences are usually already in the market line, so this mostly moves the model toward the market rather than creating new edges.</p>`));
+  }
   // 3. ESPN offense/defense stat ranks + injuries (filled when opened)
   out.push(deepBox(g));
   // 4. home and road splits
@@ -2308,7 +2351,7 @@ async function load(forceLatest){
   catch(e){ if(seq !== loadSeq) return; throw e; }
 }
 async function loadInner(forceLatest, seq){
-  loadAbsences().then(() => { if(ABS.length && SLOTS.length && seq === loadSeq) renderGames(); });
+  await loadAbsences();
   if(LG.daily) return loadDailyInner(forceLatest, seq);
   const slots = await buildSlots();
   if(seq !== loadSeq) return;
@@ -2372,6 +2415,7 @@ async function loadDay(day, force){
   return games;
 }
 async function loadDailyInner(forceLatest, seq){
+  await loadAbsences();
   const d = await getJSON(`${API}/scoreboard`);
   if(seq !== loadSeq) return;
   const lg = (d.leagues && d.leagues[0]) || {}, now = new Date(), today = todayET();

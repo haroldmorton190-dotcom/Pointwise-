@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -134,7 +134,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   await delay(30); await I.T.load(true); await delay(200);
   check("duplicate events are dropped (2 unique games in week 2)", I.T.GAMES.length === 2, I.T.GAMES.map(g => g.id).join(","));
   const arch1 = JSON.parse(I.mem["pw2:archive:nfl"] || "{}");
-  check("pregame prediction archived for the real upcoming game", !!arch1["201"] && arch1["201"].modelVersion === "nfl-ratings-1.1");
+  check("pregame prediction archived for the real upcoming game", !!arch1["201"] && arch1["201"].modelVersion === "nfl-ratings-1.2");
   check("postponed game is not archived", !arch1["202"]);
   check("archive record keeps the line, timestamp and picks", arch1["201"] && arch1["201"].market.homeLine === -2.5 && !!arch1["201"].predictedAt && !!arch1["201"].baseline);
   const frozen = JSON.stringify(arch1["201"]);
@@ -232,7 +232,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("NBA: default view is today's slate or the next game day", NB.T.SLOTS[NB.T.SELIDX].day >= new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"}));
   check("NBA: only NBA content is shown", /Boston Celtics/.test(NB.g("games").innerHTML) && !/Chiefs|Ohio State/.test(NB.g("games").innerHTML + NB.g("plays").innerHTML));
   check("NBA: results heading and archive are NBA-specific", /NBA results/.test(NB.g("recTitle").textContent) && !!NB.mem["pw2:archive:nba"] && !NB.mem["pw2:archive:nfl"]);
-  check("NBA: archive records carry the NBA model version", Object.values(JSON.parse(NB.mem["pw2:archive:nba"])).every(r => r.modelVersion === "nba-ratings-1.1" && r.league === "nba") || Object.keys(JSON.parse(NB.mem["pw2:archive:nba"])).length === 0);
+  check("NBA: archive records carry the NBA model version", Object.values(JSON.parse(NB.mem["pw2:archive:nba"])).every(r => r.modelVersion === "nba-ratings-1.2" && r.league === "nba") || Object.keys(JSON.parse(NB.mem["pw2:archive:nba"])).length === 0);
   const nbaUp = NB.T.GAMES.find(g => g.id === "n3");
   check("NBA: back-to-back rest penalty appears in the experimental model", !!nbaUp && nbaUp.mx.factors.some(f => f.label === "Rest"), nbaUp && JSON.stringify(nbaUp.mx.factors));
   check("NBA: ratings-only headline model ignores the experimental adjustment", !!nbaUp && nbaUp.m.factors.length === 0);
@@ -403,7 +403,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("CFB shows only college games", /Ohio State/.test(I.g("games").innerHTML) && !/Chiefs|Bills/.test(I.g("games").innerHTML + I.g("plays").innerHTML));
   const archKeys = Object.keys(I.mem).filter(k => k.startsWith("pw2:archive:"));
   check("CFB archive is stored separately from NFL", archKeys.includes("pw2:archive:cfb") && JSON.parse(I.mem["pw2:archive:cfb"])["902"] && !JSON.parse(I.mem["pw2:archive:nfl"])["902"]);
-  check("CFB uses its own model version", JSON.parse(I.mem["pw2:archive:cfb"])["902"].modelVersion === "cfb-ratings-1.1");
+  check("CFB uses its own model version", JSON.parse(I.mem["pw2:archive:cfb"])["902"].modelVersion === "cfb-ratings-1.2");
   check("CFB results heading is college-specific", /College football results/.test(I.g("recTitle").textContent));
   I.T.switchLeague("nfl"); await delay(400);
   check("back on NFL, no college content remains", /Chiefs|Bills/.test(I.g("games").innerHTML) && !/Ohio State/.test(I.g("games").innerHTML));
@@ -583,6 +583,30 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     check("absences: the out count on a game counts out and opt-out players but not probable ones", T.outCount(gx) === 2);
     check("absences: a team with no entry is not matched by accident", T.absFor({code: "OHIO", name: "Ohio State Buckeyes"}).length === 0);
     T.setAbs([]);
+  }
+
+  // ---------- absences change the projection ----------
+  {
+    const T = NB.T, slots = T.SLOTS.map(s => s._games), up = T.GAMES.find(g => g.id === "n3");
+    if (up) {
+      const base = {margin: up.m.margin, total: up.m.total, sdM: up.m.sdM};
+      const asOf = new Date().toISOString().slice(0, 10);
+      T.setAbs([{team: "Boston", player: "Star Guard", pos: "G", status: "Out", impact: 4, asOf}]);
+      T.runModel(slots);
+      const withOut = up.m, hmw = withOut.margin;
+      check("absences: a home star being out lowers the home projection and the margin", hmw < base.margin - 1 && withOut.abs && withOut.abs.list.length === 1);
+      check("absences: the margin range widens when an adjustment is made", withOut.sdM > base.sdM);
+      T.setAbs([{team: "Boston", player: "Star Guard", pos: "G", status: "Out", impact: 4, asOf, inRatings: true}]);
+      T.runModel(slots);
+      check("absences: a player the ratings already reflect (inRatings) adds no adjustment", Math.abs(up.m.margin - base.margin) < 1e-9);
+      T.setAbs([{team: "Boston", player: "Star Guard", pos: "G", status: "Out", impact: 4, asOf: "2020-01-01"}]);
+      T.runModel(slots);
+      check("absences: a report older than ten days is ignored", Math.abs(up.m.margin - base.margin) < 1e-9);
+      T.setAbs([{team: "Boston", player: "Star Guard", pos: "G", status: "Probable", impact: 4, asOf}]);
+      T.runModel(slots);
+      check("absences: a probable player adds no adjustment", Math.abs(up.m.margin - base.margin) < 1e-9);
+      T.setAbs([]); T.runModel(slots);
+    }
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);
