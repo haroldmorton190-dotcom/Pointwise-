@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 25) ===== */
+/* ===== modern theme (build 26) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 25) ===== */
+/* ===== search and list layout (build 26) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -369,7 +369,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
 }
 
-/* ===== matchup breakdown (build 25) ===== */
+/* ===== matchup breakdown (build 26) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -517,7 +517,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 25</span>
+    <span>Information and entertainment only &#183; build 26</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -725,7 +725,10 @@ async function loadAbsences(){
 }
 function absFor(t){
   const n = String(t.name || "").toLowerCase(), c = String(t.code || "").toLowerCase();
-  return ABS.filter(x => { const k = String(x.team).toLowerCase(); return k === c || (n && n.includes(k)); });
+  return ABS.filter(x => {
+    if(x.name || x.code) return (x.name && String(x.name).toLowerCase() === n) || (x.code && String(x.code).toLowerCase() === c);
+    const k = String(x.team).toLowerCase(); return k === c || n === k || (n.startsWith(k + " ") && !/^(state|st\b|tech|a&m)/.test(n.slice(k.length + 1)));
+  });
 }
 function outCount(g){
   const bad = s => /^(out|opt|injured reserve|ir$|suspen)/i.test(String(s || ""));
@@ -1228,8 +1231,9 @@ function predict(g, S, mu, key, useFactors, kMI){
   ph = Math.max(3, ph + F.margin/2 + F.total/2 - AB.own.home + AB.opp.home);
   pa = Math.max(3, pa - F.margin/2 + F.total/2 - AB.own.away + AB.opp.away);
   const abMag = AB.own.home + AB.opp.home + AB.own.away + AB.opp.away;
+  const marginNoAbs = ph - pa + AB.own.home - AB.opp.home - AB.own.away + AB.opp.away;
   const margin = ph - pa, sdM = abMag > 0 ? Math.sqrt(S.sdM * S.sdM + Math.pow(0.5 * abMag, 2)) : S.sdM, sdT = S.sdT;
-  const m = {ph, pa, margin, total: ph + pa, baseMargin, split: sp, abs: AB.list.length ? AB : null, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
+  const m = {ph, pa, margin, total: ph + pa, baseMargin, split: sp, abs: AB.list.length ? AB : null, marginNoAbs, factors: F.list, mu, sdM, sdT, sdMeasured: S.resM.length >= MIN_SD,
     gamesH: S.n[g.home.code] || 0, gamesA: S.n[g.away.code] || 0,
     streak: {home: strk(S, g.home.code), away: strk(S, g.away.code)}};
   m.pHome = cdf(margin / sdM);
@@ -2119,7 +2123,7 @@ function breakdownHtml(g){
   if(m.abs && m.abs.list.some(r => r.pts > 0 || r.inRatings)){
     const rows = m.abs.list.map(r => `<li><span class="ist ${r.inRatings ? "dtd" : "out"}">${esc(r.status)}</span> <b>${esc(r.name)}</b> <small>${esc(r.side === "home" ? H.code : A.code)} ${esc(r.pos)}</small> ${r.inRatings ? "<small>already in the ratings: no adjustment</small>" : r.pts > 0 ? `<small>about ${r.pts.toFixed(1)} points</small>` : ""}</li>`).join("");
     const hAdj = m.abs.own.home - m.abs.opp.home, aAdj = m.abs.own.away - m.abs.opp.away;
-    out.push(sec("Players out: how the projection changed", `<ul class="inl">${rows}</ul><p class="note">Net effect on the projected score: ${esc(H.code)} ${(hAdj > 0 ? "\u2212" : "+") + Math.abs(hAdj).toFixed(1)}, ${esc(A.code)} ${(aAdj > 0 ? "\u2212" : "+") + Math.abs(aAdj).toFixed(1)} points. These point values are hand-set by position, not fitted to data, so they are small, capped, and they widen the margin range (now \u00b1${(1.645 * m.sdM).toFixed(0)} points at 90%). Reported absences are usually already in the market line, so this mostly moves the model toward the market rather than creating new edges.</p>`));
+    out.push(sec("Players out: how the projection changed", `<ul class="inl">${rows}</ul><p class="note">Projected margin (home minus away) moves from ${m.marginNoAbs >= 0 ? "+" : "\u2212"}${Math.abs(m.marginNoAbs).toFixed(1)} to ${m.margin >= 0 ? "+" : "\u2212"}${Math.abs(m.margin).toFixed(1)}. Net effect on each team's projected score: ${esc(H.code)} ${(hAdj > 0 ? "\u2212" : "+") + Math.abs(hAdj).toFixed(1)}, ${esc(A.code)} ${(aAdj > 0 ? "\u2212" : "+") + Math.abs(aAdj).toFixed(1)} points. These point values are hand-set by position, not fitted to data, so they are small, capped, and they widen the margin range (now \u00b1${(1.645 * m.sdM).toFixed(0)} points at 90%). Reported absences are usually already in the market line, so this mostly moves the model toward the market rather than creating new edges.</p>`));
   }
   // 3. ESPN offense/defense stat ranks + injuries (filled when opened)
   out.push(deepBox(g));

@@ -582,6 +582,10 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     check("absences: opt-outs are listed for the right team, with a report link and a hand-entered note", /Star RB/.test(h) && /Opt-out/.test(h) && /href="https:\/\/example\.com\/r"/.test(h) && /hand-entered/.test(h) && /Tackle/.test(h));
     check("absences: the out count on a game counts out and opt-out players but not probable ones", T.outCount(gx) === 2);
     check("absences: a team with no entry is not matched by accident", T.absFor({code: "OHIO", name: "Ohio State Buckeyes"}).length === 0);
+    T.setAbs([{team: "Utah", name: "Utah Utes", code: "UTAH", player: "X", status: "Out"}]);
+    check("absences: Utah does not match Utah State", T.absFor({code: "USU", name: "Utah State Aggies"}).length === 0 && T.absFor({code: "UTAH", name: "Utah Utes"}).length === 1);
+    T.setAbs([{team: "Utah", player: "Y", status: "Out"}]);
+    check("absences: with no name or code a team still matches its own full name but not Utah State", T.absFor({code: "USU", name: "Utah State Aggies"}).length === 0 && T.absFor({code: "UTAH", name: "Utah Utes"}).length === 1);
     T.setAbs([]);
   }
 
