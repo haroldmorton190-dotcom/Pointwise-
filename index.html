@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 22) ===== */
+/* ===== modern theme (build 23) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 22) ===== */
+/* ===== search and list layout (build 23) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -368,7 +368,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
 }
 
-/* ===== matchup breakdown (build 22) ===== */
+/* ===== matchup breakdown (build 23) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -516,7 +516,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 22</span>
+    <span>Information and entertainment only &#183; build 23</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1434,7 +1434,7 @@ const pct = p => p == null ? "\u2014" : (p * 100).toFixed(1) + "%";
 
 /* ---------------------------- state ---------------------------- */
 let SLOTS = [], GAMES = [], selIdx = 0, followLatest = true;
-let statusF = "all", pickOnly = false, oddsOnly = false, layout = (store.get("pw2:layout") === "detail" ? "detail" : "compact"), OPEN_ROWS = new Set();
+let statusF = "active", pickOnly = false, oddsOnly = false, layout = (store.get("pw2:layout") === "detail" ? "detail" : "compact"), OPEN_ROWS = new Set();
 let dayFilter = "All", sortBy = "time", edgeOnly = false, rankedOnly = false, searchText = "", lastUpdated = null, timer = null;
 
 const slotLabel = s => s.label ? s.label : s.type === 3 ? (LG.po[s.week] || "Postseason") : `Week ${s.week}`;
@@ -2153,6 +2153,7 @@ function hay(g){
   return [g.home.name, g.away.name, g.home.code, g.away.code, g.venue || "", g.home.rec || "", g.away.rec || "",
     g.state === "in" ? "live in progress" : g.completed ? "final finished" : "upcoming scheduled", g.neutral ? "neutral" : "", dayName(g.date)].join(" ").toLowerCase();
 }
+function hideFinal(g){ return statusF === "active" && !searchText && g.completed && GAMES.some(x => !x.completed); }
 function baseFilter(g, skipStatus){
   if(dayFilter !== "All" && dayName(g.date) !== dayFilter) return false;
   if(edgeOnly && !((g.m.edge || 0) >= LG.edgeMin)) return false;
@@ -2160,6 +2161,7 @@ function baseFilter(g, skipStatus){
   if(oddsOnly && !g.market) return false;
   if(pickOnly && !(g.q && g.q.ok)) return false;
   if(!skipStatus){
+    if(hideFinal(g)) return false;
     if(statusF === "live" && g.state !== "in") return false;
     if(statusF === "upcoming" && !(g.state === "pre" && !g.completed)) return false;
     if(statusF === "final" && !g.completed) return false;
@@ -2201,7 +2203,7 @@ function gameHtml(g){ return layout === "compact" ? compactRow(g) : card(g); }
 function renderQuick(){
   const base = GAMES.filter(g => baseFilter(g, true));
   const n = f => base.filter(f).length;
-  const defs = [["all", "All", base.length], ["live", "Live", n(g => g.state === "in")], ["upcoming", "Upcoming", n(g => g.state === "pre" && !g.completed)], ["final", "Final", n(g => g.completed)]];
+  const defs = [["active", "Live & upcoming", base.filter(g => !g.completed || !GAMES.some(x => !x.completed)).length], ["all", "All", base.length], ["live", "Live", n(g => g.state === "in")], ["upcoming", "Upcoming", n(g => g.state === "pre" && !g.completed)], ["final", "Final", n(g => g.completed)]];
   document.getElementById("quick").innerHTML = defs.map(([k, l, c]) => `<button type="button" data-s="${k}" aria-pressed="${statusF === k}">${l}<span class="n">${c}</span></button>`).join("")
     + `<button type="button" data-f="pick" aria-pressed="${pickOnly}">Qualified picks</button><button type="button" data-f="odds" aria-pressed="${oddsOnly}">Has odds</button>`;
   document.querySelectorAll("#vmode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === layout)));
@@ -2209,22 +2211,23 @@ function renderQuick(){
 }
 function renderCount(list){
   const el = document.getElementById("fcount"); if(!el) return;
-  const filtered = searchText || pickOnly || oddsOnly || statusF !== "all" || dayFilter !== "All" || edgeOnly || rankedOnly;
-  el.innerHTML = GAMES.length ? `Showing <b>${list.length}</b> of ${GAMES.length} games${filtered ? `<button type="button" id="clrAll">Clear all filters</button>` : ""}` : "";
+  const hiddenFinal = statusF === "active" && !searchText ? GAMES.filter(g => g.completed && baseFilter(g, true)).length : 0;
+  const filtered = searchText || pickOnly || oddsOnly || (statusF !== "all" && statusF !== "active") || dayFilter !== "All" || edgeOnly || rankedOnly;
+  el.innerHTML = GAMES.length ? `Showing <b>${list.length}</b> of ${GAMES.length} games${hiddenFinal && GAMES.some(x => !x.completed) ? ` &middot; ${hiddenFinal} finished hidden<button type="button" data-showfinal="1">Show finished</button>` : ""}${filtered ? `<button type="button" id="clrAll">Clear all filters</button>` : ""}` : "";
 }
 function clearFilters(){
-  dayFilter = "All"; statusF = "all"; pickOnly = false; oddsOnly = false; edgeOnly = false; rankedOnly = false; searchText = "";
+  dayFilter = "All"; statusF = "active"; pickOnly = false; oddsOnly = false; edgeOnly = false; rankedOnly = false; searchText = "";
   document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false; document.getElementById("rankedOnly").checked = false;
   renderFilters(); renderGames();
 }
 function renderFilters(){
   const names = [];
-  [...GAMES].sort((a,b) => new Date(a.date) - new Date(b.date)).forEach(g => { const n = dayName(g.date); if(!names.includes(n)) names.push(n); });
+  GAMES.filter(g => !hideFinal(g)).sort((a,b) => new Date(a.date) - new Date(b.date)).forEach(g => { const n = dayName(g.date); if(!names.includes(n)) names.push(n); });
   if(dayFilter !== "All" && !names.includes(dayFilter)) dayFilter = "All";
   renderQuick();
   if(names.length < 2){ document.getElementById("dayFilter").innerHTML = ""; return; }
   document.getElementById("dayFilter").innerHTML = ["All", ...names].map(d => {
-    const n = d === "All" ? GAMES.length : GAMES.filter(g => dayName(g.date) === d).length;
+    const vis = GAMES.filter(g => !hideFinal(g)), n = d === "All" ? vis.length : vis.filter(g => dayName(g.date) === d).length;
     return `<button type="button" data-d="${d}" aria-pressed="${d === dayFilter}">${d === "All" ? "All games" : d}<span class="n">${n}</span></button>`;
   }).join("");
 }
@@ -3097,7 +3100,7 @@ function switchLeague(id){
   setLeague(id);
   loadSeq++;   // any request still running for the old sport is ignored
   SLOTS = []; GAMES = []; selIdx = 0; followLatest = true; lastUpdated = null; INJ = {}; INJ_T = 0; INJ_OK = false; WX_COUNT = 0;
-  dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = ""; statusF = "all"; pickOnly = false; oddsOnly = false; OPEN_ROWS.clear();
+  dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = ""; statusF = "active"; pickOnly = false; oddsOnly = false; OPEN_ROWS.clear();
   document.getElementById("rankedOnly").checked = false; document.getElementById("edgeOnly").checked = false; document.getElementById("search").value = "";
   OPEN_PROPS.clear(); view = "games"; PB.msg = ""; SERVER_LOG = null;
   updateNav(); clearBoard(); start();
@@ -3127,7 +3130,7 @@ document.getElementById("vmode").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   layout = b.dataset.v; store.set("pw2:layout", layout); if(SLOTS.length){ renderFilters(); renderGames(); }
 });
-document.getElementById("fbar").addEventListener("click", e => { if(e.target.id === "clrAll") clearFilters(); });
+document.getElementById("fbar").addEventListener("click", e => { if(e.target.id === "clrAll") clearFilters(); else if(e.target.dataset && e.target.dataset.showfinal){ statusF = "final"; renderFilters(); renderGames(); } });
 document.getElementById("games").addEventListener("toggle", e => {
   const d = e.target; if(!d.classList || !d.classList.contains("crow")) return;
   const g = GAMES.find(x => String(x.id) === d.dataset.gid); if(!g) return;
@@ -3137,7 +3140,7 @@ document.getElementById("rankedOnly").addEventListener("change", e => { if(!SLOT
 
 /* ---------------------------- events ---------------------------- */
 function jumpTo(id){
-  dayFilter = "All"; edgeOnly = false; statusF = "all"; pickOnly = false; oddsOnly = false; searchText = ""; document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false;
+  dayFilter = "All"; edgeOnly = false; statusF = "active"; pickOnly = false; oddsOnly = false; searchText = ""; document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false;
   renderFilters(); renderGames();
   const el = document.getElementById(id);
   if(el && el.classList.contains("crow") && !el.open) el.open = true;

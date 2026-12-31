@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -558,6 +558,19 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     check("rankings: stats are sorted into offense and defense and lower-is-better is set correctly", sx.def && sx.lower && !sy.def && !sy.lower && sz.lower && sw.def && !sw.lower);
     const cr = NB.T.cmpRow("Points allowed / game", "110.0", "100.0", 110, 100, true, 20, 3, {away: {color: "#111"}, home: {color: "#222"}}, 10);
     check("rankings: the better side (lower points allowed) is marked and ranks are shown", /cv h win/.test(cr) && !/cv a win/.test(cr) && /#20/.test(cr) && /#3/.test(cr));
+  }
+
+  // ---------- finished games are pushed to Final ----------
+  {
+    const mk = (id, done, st) => ({id, completed: done, state: st, date: new Date().toISOString(), home: {name: "Home " + id, code: "H" + id, rec: ""}, away: {name: "Away " + id, code: "A" + id, rec: ""}, venue: "", m: {}});
+    const fin = mk("f1", true, "post"), up = mk("u1", false, "pre"), live = mk("l1", false, "in");
+    const T = NB.T; T.setGames([fin, up, live]); T.setSearch(""); T.setStatus("active");
+    const shown = [fin, up, live].filter(g => T.baseFilter(g)).map(g => g.id);
+    check("bowl slate: by default finished games are hidden and live and upcoming games show", T.STATUSF === "active" && shown.join() === "u1,l1");
+    T.setStatus("final"); check("bowl slate: the Final filter shows the finished games", [fin, up, live].filter(g => T.baseFilter(g)).map(g => g.id).join() === "f1");
+    T.setStatus("active"); T.setSearch("away f1"); check("bowl slate: searching a finished team still finds it", T.baseFilter(fin)); T.setSearch("");
+    T.setGames([fin]); check("bowl slate: when every game is final they all show instead of an empty page", T.baseFilter(fin));
+    T.setGames(NB.T.SLOTS[NB.T.SELIDX]._games || []);
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);
