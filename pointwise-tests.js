@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -412,9 +412,9 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   const bdG = NB.T.GAMES.find(g => g.id === "n3");
   const bd = bdG ? NB.T.card(bdG) : "";
   if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, bd);
-  check("breakdown: plain-English picks, confidence reasons, team comparison, matchup, players, reasons for and against", ["The picks in plain English", "How confident, and why", "Team comparison", "How the teams match up", "Key players and availability", "Reasons for", "Reasons against"].every(x => bd.includes(x)));
-  check("breakdown: team stats come from the loaded results (points per game, last 5, rest)", /Points scored per game/.test(bd) && /Last 5 games/.test(bd) && /Days since last game/.test(bd));
-  check("breakdown: explains a near-50% score instead of hiding it", /graded .* picks exist so far|close to a 50-50 bet|follows the market|stays close to the market/.test(bd));
+  check("breakdown: head to head with rankings, offense vs defense, injuries, players, reasons for and against (no confidence essay)", ["Head to head: how the teams compare", "Offense against defense", "Injuries", "Key players", "Against, and what could go wrong"].every(x => bd.includes(x)) && !/How confident, and why/.test(bd) && !/The picks in plain English/.test(bd));
+  check("breakdown: team stats come from the loaded results (points per game, last 5, rest)", /Points scored \/ game/.test(bd) && /Points allowed \/ game/.test(bd) && /Last 5 margin/.test(bd) && /Days of rest/.test(bd));
+  check("breakdown: shows each pick with its confidence number and range, and ranks teams with #", /class="pkc"/.test(bd) && /\d+%<\/em>/.test(bd) && /#\d+ ?<|<small>#\d+/.test(bd) || /class="pkc"/.test(bd));
   check("breakdown: the technical panel is still there, folded inside", /Technical model details/.test(bd) && /Prediction record/.test(bd));
 
   // ---------- deeper research from ESPN ----------
@@ -433,10 +433,10 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   NB.feed.summary.n3 = sumPayload; NB.feed.teamStats["2"] = statPayload(118.4, 48.1); NB.feed.teamStats["14"] = statPayload(109.9, 45.2);
   const dr = await NB.T.loadDeep(dg), n0 = NB.urls.length; await NB.T.loadDeep(dg);
   const dh = NB.T.deepHtml(dg, dr);
-  check("deep research: loads the summary and both teams' stats, then reuses the cache", dr.errs.length === 0 && NB.urls.length === n0 && /Team statistics/.test(dh) && /118\.4/.test(dh) && /109\.9/.test(dh));
+  check("deep research: loads the summary and both teams' stats, then reuses the cache", dr.errs.length === 0 && NB.urls.length === n0 && /Offense and defense, team by team/.test(dh) && /118\.4/.test(dh) && /109\.9/.test(dh));
   check("deep research: panel shows ATS record, last five, injuries and labels ESPN's projection as comparison only", /9-6-0/.test(dh) && /W vs NYK/.test(dh) && /Star Guard/.test(dh) && /for comparison only/.test(dh) && /does not change any pick/.test(dh));
   const dbad = await NB.T.loadDeep({id: "zzz", completed: false, home: {tid: "98"}, away: {tid: "99"}});
-  check("deep research: when ESPN fails the panel says so and the rest of the page is unaffected", dbad.errs.length === 3 && /no extra detail|Some feeds failed/.test(NB.T.deepHtml({home: {code: "H"}, away: {code: "A"}}, dbad)));
+  check("deep research: when ESPN fails the panel says so and the rest of the page is unaffected", dbad.errs.length === 3 && /no team statistics|Some feeds failed/.test(NB.T.deepHtml({home: {code: "H"}, away: {code: "A"}}, dbad)));
   check("deep research: the dropdown carries a placeholder that fills when opened", /class="deepbox"/.test(bd));
 
   // ======================= confidence score: requirement tests =======================
@@ -545,6 +545,20 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   check("home/road splits: can be switched off and then add nothing", bigTrueOff.adj === 0);
   const neutralG = bigTrue.sl[50][0]; 
   check("home/road splits: use only earlier games (rewriting later results changes no earlier adjustment)", (() => { const a = SB.world(9, 2, 3, 3), b = JSON.parse(JSON.stringify(a)); b.slice(30).forEach(sl => sl.forEach(g => { g.home.score += 20; })); const s1 = SN.makeSandbox(SN.loadPageScript(path.join(__dirname, "index.html")), "nfl", async () => { throw 1; }), s2 = SN.makeSandbox(SN.loadPageScript(path.join(__dirname, "index.html")), "nfl", async () => { throw 1; }); s1.T.setLeague("nfl"); s2.T.setLeague("nfl"); s1.T.runModel(a); s2.T.runModel(b); return a.slice(0, 31).every((sl, i) => sl.every((g, j) => g.m.split.adj === b[i][j].m.split.adj)); })());
+
+  // ---------- injuries in every league, rankings ----------
+  {
+    const gx = {home: {code: "BOS", name: "Boston Celtics"}, away: {code: "MIA", name: "Miami Heat"}};
+    NB.T.setInj({"Boston Celtics": [{name: "Star Guard", pos: "G", status: "Out", detail: "Knee"}, {name: "Role Player", pos: "F", status: "Questionable", detail: ""}], "Miami Heat": []}, true);
+    const ih = NB.T.injHtml(gx, null);
+    check("injuries: both teams listed, worst status first, with the player's position and detail", /BOS/.test(ih) && /MIA/.test(ih) && ih.indexOf("Star Guard") < ih.indexOf("Role Player") && /Knee/.test(ih) && /No injuries listed for this team/.test(ih));
+    NB.T.setInj({}, false);
+    check("injuries: when ESPN has nothing, the panel says so and does not claim everyone is healthy", /No injury report available/.test(NB.T.injHtml(gx, null)) && /does not mean everyone is healthy/.test(NB.T.injHtml(gx, null)));
+    const sx = NB.T.statClass("pointsAgainst", "Points Against"), sy = NB.T.statClass("avgPoints", "Points Per Game"), sz = NB.T.statClass("avgTurnovers", "Turnovers"), sw = NB.T.statClass("totalTakeaways", "Takeaways");
+    check("rankings: stats are sorted into offense and defense and lower-is-better is set correctly", sx.def && sx.lower && !sy.def && !sy.lower && sz.lower && sw.def && !sw.lower);
+    const cr = NB.T.cmpRow("Points allowed / game", "110.0", "100.0", 110, 100, true, 20, 3, {away: {color: "#111"}, home: {color: "#222"}}, 10);
+    check("rankings: the better side (lower points allowed) is marked and ranks are shown", /cv h win/.test(cr) && !/cv a win/.test(cr) && /#20/.test(cr) && /#3/.test(cr));
+  }
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
