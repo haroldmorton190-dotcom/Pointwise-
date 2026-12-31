@@ -883,6 +883,25 @@
     "underPrice": -108,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 56,
+   "awayScore": 54,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 136.5,
+    "mlHome": -341,
+    "mlAway": 272,
+    "spreadPriceHome": -107,
+    "spreadPriceAway": -113,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "DraftKings"
+   }
   }
  },
  "401905213": {
@@ -951,6 +970,25 @@
   "prevHash": "33396d584f8f9f63161083d34924b809f87167c6cef5845a40ad7ef0315264da",
   "hash": "a611005b3a576876ddcfc54e08103c399f3378e121d35852dea98161729f6287",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -10.5,
+    "total": 154.5,
+    "mlHome": -568,
+    "mlAway": 434,
+    "spreadPriceHome": -105,
+    "spreadPriceAway": -115,
+    "overPrice": -111,
+    "underPrice": -109,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 90,
+   "awayScore": 76,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -10.5,
@@ -1043,6 +1081,25 @@
     "underPrice": -107,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 65,
+   "awayScore": 74,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -5.5,
+    "total": 146.5,
+    "mlHome": -267,
+    "mlAway": 216,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -113,
+    "underPrice": -107,
+    "provider": "DraftKings"
+   }
   }
  },
  "401905215": {
@@ -1111,6 +1168,25 @@
   "prevHash": "0a8a01e577c392f36087e1bd0d80a573ead78a15362817390169f1451927fe49",
   "hash": "e8a876fb391fe23c8455157af131e86427bed085482c0ad895f2c10fc5796b8b",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 152.5,
+    "mlHome": -355,
+    "mlAway": 283,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -111,
+    "underPrice": -108,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 85,
+   "awayScore": 78,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -7.5,
@@ -1747,16 +1823,16 @@
   "prevHash": "4230193c7cf84d9479fecafcd18a8843e06c1c37f04bbe14a44a82e0bf30309d",
   "hash": "2630f308b940293cccbbadc04201077f1d2265ff0ce3ccf4985e1b099c5ac80d",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
-    "homeLine": 2.5,
-    "total": 158.5,
-    "mlHome": 112,
-    "mlAway": -135,
-    "spreadPriceHome": -112,
-    "spreadPriceAway": -108,
-    "overPrice": -110,
-    "underPrice": -110,
+    "homeLine": 1.5,
+    "total": 157.5,
+    "mlHome": 103,
+    "mlAway": -124,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -109,
+    "overPrice": -108,
+    "underPrice": -112,
     "provider": "DraftKings"
    }
   }
@@ -1827,6 +1903,25 @@
   "prevHash": "2630f308b940293cccbbadc04201077f1d2265ff0ce3ccf4985e1b099c5ac80d",
   "hash": "6012a6b3119b854e7a7e1cfa81f71e891e64a22c34395344b8e2a92efb84372d",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -14.5,
+    "total": 143.5,
+    "mlHome": -1380,
+    "mlAway": 910,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 70,
+   "awayScore": 76,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -14.5,
@@ -14849,14 +14944,14 @@
   "prevHash": "f009d0489734ea81d63f5058465f1bea690358179032413e47ebf7243ae4cfaf",
   "hash": "a04b1bc8f8ec3c699ac9b2863d4e2416192f5cf6cee0421977d1aa72e9daaf3c",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
-    "homeLine": 8.5,
+    "homeLine": 9.5,
     "total": 149.5,
-    "mlHome": 306,
-    "mlAway": -387,
-    "spreadPriceHome": -113,
-    "spreadPriceAway": -107,
+    "mlHome": 337,
+    "mlAway": -429,
+    "spreadPriceHome": -116,
+    "spreadPriceAway": -105,
     "overPrice": -109,
     "underPrice": -111,
     "provider": "DraftKings"
@@ -17845,6 +17940,25 @@
     "underPrice": -111,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 75,
+   "awayScore": 85,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 135.5,
+    "mlHome": -391,
+    "mlAway": 309,
+    "spreadPriceHome": -118,
+    "spreadPriceAway": -103,
+    "overPrice": -109,
+    "underPrice": -111,
+    "provider": "DraftKings"
+   }
   }
  },
  "401911958": {
@@ -17913,6 +18027,25 @@
   "prevHash": "b2e48e6c22e0b89f82648945c9bb8617d34193476158433c7b35d0429bdfc3e0",
   "hash": "9c45d03710b8b9b2569c3e364d817ff42ea799924e1ee6b8ebefdee2e1f3a1d2",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 137.5,
+    "mlHome": -104,
+    "mlAway": -116,
+    "spreadPriceHome": -116,
+    "spreadPriceAway": -104,
+    "overPrice": -104,
+    "underPrice": -116,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 68,
+   "awayScore": 86,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": 1.5,
@@ -18005,6 +18138,25 @@
     "underPrice": -108,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 77,
+   "awayScore": 74,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -1.5,
+    "total": 138.5,
+    "mlHome": -120,
+    "mlAway": -101,
+    "spreadPriceHome": -104,
+    "spreadPriceAway": -117,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "DraftKings"
+   }
   }
  },
  "401911960": {
@@ -18085,6 +18237,25 @@
     "underPrice": -108,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 82,
+   "awayScore": 64,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 148.5,
+    "mlHome": -318,
+    "mlAway": 255,
+    "spreadPriceHome": -102,
+    "spreadPriceAway": -118,
+    "overPrice": -111,
+    "underPrice": -108,
+    "provider": "DraftKings"
+   }
   }
  },
  "401911961": {
@@ -18153,6 +18324,25 @@
   "prevHash": "ed532af84f22035fa28dd235557aee6a5d18fe82f7a91144876a5d0b94290504",
   "hash": "48f2f3b11740942ddf89b8036a60f93461406598a337be5815a48c4db70cc113",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -2.5,
+    "total": 163.5,
+    "mlHome": -145,
+    "mlAway": 120,
+    "spreadPriceHome": -110,
+    "spreadPriceAway": -110,
+    "overPrice": -109,
+    "underPrice": -111,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 96,
+   "awayScore": 93,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -2.5,
@@ -18313,6 +18503,25 @@
   "prevHash": "6998435f585a93fbcfaacd6561bed7653559d65bd15e1167207f02590ce1e34e",
   "hash": "6ae7a4dbc894788cd050affae7c5db3b2b57f0acfaef5ea58cefcfec7df5f606",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -13.5,
+    "total": 137.5,
+    "mlHome": -1080,
+    "mlAway": 750,
+    "spreadPriceHome": -104,
+    "spreadPriceAway": -116,
+    "overPrice": -108,
+    "underPrice": -112,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 68,
+   "awayScore": 61,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -13.5,
@@ -19882,7 +20091,7 @@
   "prevHash": "27927baefde8d2f1b6ac02a918ad824a49df8e7cc80f4c5e3edce366fef10057",
   "hash": "a0f44847dc0adf0744198b9c40526193e0f91d49d270aa42d476db292856fa0a",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": -6.5,
     "total": 154.5,
@@ -19962,16 +20171,16 @@
   "prevHash": "a0f44847dc0adf0744198b9c40526193e0f91d49d270aa42d476db292856fa0a",
   "hash": "36d469782b97bdb407ed97e5e1892094be3ea9df34e5de678213c0e9fd585b48",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": -5.5,
     "total": 143.5,
-    "mlHome": -227,
-    "mlAway": 186,
+    "mlHome": -236,
+    "mlAway": 192,
     "spreadPriceHome": -108,
     "spreadPriceAway": -112,
-    "overPrice": -112,
-    "underPrice": -108,
+    "overPrice": -107,
+    "underPrice": -113,
     "provider": "DraftKings"
    }
   }
@@ -22177,16 +22386,16 @@
   "prevHash": "470a7598754c72615e32378c9c50363fb837dc4935335c91e556108d1a2335d7",
   "hash": "20a8e152e08ad6f1be3be6f7d0b78f748ec8222639909cf5dd9e4f4a038de737",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": 9.5,
-    "total": 143.5,
-    "mlHome": 393,
-    "mlAway": -509,
-    "spreadPriceHome": -103,
-    "spreadPriceAway": -117,
-    "overPrice": -111,
-    "underPrice": -109,
+    "total": 142.5,
+    "mlHome": 422,
+    "mlAway": -552,
+    "spreadPriceHome": -106,
+    "spreadPriceAway": -114,
+    "overPrice": -109,
+    "underPrice": -111,
     "provider": "DraftKings"
    }
   }
@@ -22257,16 +22466,16 @@
   "prevHash": "20a8e152e08ad6f1be3be6f7d0b78f748ec8222639909cf5dd9e4f4a038de737",
   "hash": "eb88b850c952cad4313c31f695a126f2c03c12f4d1b200eaf5113173709d7cde",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": 9.5,
     "total": 139.5,
-    "mlHome": 342,
-    "mlAway": -437,
-    "spreadPriceHome": -119,
-    "spreadPriceAway": -102,
-    "overPrice": -111,
-    "underPrice": -109,
+    "mlHome": 361,
+    "mlAway": -464,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -115,
+    "underPrice": -105,
     "provider": "DraftKings"
    }
   }
@@ -26088,6 +26297,25 @@
     "underPrice": -110,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 83,
+   "awayScore": 74,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -5.5,
+    "total": 163.5,
+    "mlHome": -226,
+    "mlAway": 185,
+    "spreadPriceHome": -107,
+    "spreadPriceAway": -113,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "DraftKings"
+   }
   }
  },
  "401917912": {
@@ -26603,6 +26831,25 @@
     "underPrice": -115,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 64,
+   "awayScore": 67,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -6.5,
+    "total": 154.5,
+    "mlHome": -283,
+    "mlAway": 229,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": -104,
+    "overPrice": -106,
+    "underPrice": -115,
+    "provider": "DraftKings"
+   }
   }
  },
  "401917957": {
@@ -26941,6 +27188,25 @@
   "prevHash": "9f6d7e68df186349da12507f290702e1c2a3fd3cb116d54d8e25dfd6713c55d5",
   "hash": "c779b753823275370eff8d507f8dc0abf122b9a62aa09fa213857686bc5f2835",
   "lastPregame": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -7.5,
+    "total": 164.5,
+    "mlHome": -330,
+    "mlAway": 264,
+    "spreadPriceHome": -117,
+    "spreadPriceAway": null,
+    "overPrice": -112,
+    "underPrice": -108,
+    "provider": "DraftKings"
+   }
+  },
+  "result": {
+   "homeScore": 86,
+   "awayScore": 70,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
    "observedAt": "2026-12-31T16:30:24.867Z",
    "market": {
     "homeLine": -7.5,
@@ -36201,7 +36467,21 @@
   },
   "source": "server",
   "prevHash": "aa401d35212e77b77b04b213441a9a6a38864629d73b904450273bc539c02f9c",
-  "hash": "1762038761e0475a69df6d548dc557aa7ccbd31c874ca2e0713f1c2bfba7f62d"
+  "hash": "1762038761e0475a69df6d548dc557aa7ccbd31c874ca2e0713f1c2bfba7f62d",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": -11.5,
+    "total": 131.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -118,
+    "spreadPriceAway": -103,
+    "overPrice": -115,
+    "underPrice": -105,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401920285": {
   "v": 1,
@@ -40023,16 +40303,16 @@
   "prevHash": "bb6ff1ba17d73bb296033cde57a584337a14611078361ae753d65fc7549c1143",
   "hash": "afd09a34c4a8589331be39e48d08d2450f1cf0ba3b3c79d63b2e929e923a582d",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
-    "homeLine": 8.5,
-    "total": 143.5,
-    "mlHome": 315,
-    "mlAway": -399,
-    "spreadPriceHome": -112,
-    "spreadPriceAway": -108,
-    "overPrice": -112,
-    "underPrice": -108,
+    "homeLine": 10.5,
+    "total": 144.5,
+    "mlHome": 371,
+    "mlAway": -477,
+    "spreadPriceHome": -119,
+    "spreadPriceAway": -102,
+    "overPrice": -111,
+    "underPrice": -109,
     "provider": "DraftKings"
    }
   }
@@ -44612,6 +44892,25 @@
     "underPrice": -114,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 65,
+   "awayScore": 76,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -3.5,
+    "total": 151.5,
+    "mlHome": -166,
+    "mlAway": 137,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "DraftKings"
+   }
   }
  },
  "401920892": {
@@ -47902,6 +48201,25 @@
     "underPrice": -112,
     "provider": "DraftKings"
    }
+  },
+  "result": {
+   "homeScore": 63,
+   "awayScore": 73,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": {
+   "observedAt": "2026-12-31T16:30:24.867Z",
+   "market": {
+    "homeLine": -5.5,
+    "total": 144.5,
+    "mlHome": -220,
+    "mlAway": 180,
+    "spreadPriceHome": -112,
+    "spreadPriceAway": -108,
+    "overPrice": -107,
+    "underPrice": -112,
+    "provider": "DraftKings"
+   }
   }
  },
  "401921136": {
@@ -49488,7 +49806,21 @@
   },
   "source": "server",
   "prevHash": "1762038761e0475a69df6d548dc557aa7ccbd31c874ca2e0713f1c2bfba7f62d",
-  "hash": "efe1914a4b72faf9c594cb0e83b827747e73e18c26d9ca786c4234b994ac0921"
+  "hash": "efe1914a4b72faf9c594cb0e83b827747e73e18c26d9ca786c4234b994ac0921",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": -8.5,
+    "total": 162.5,
+    "mlHome": -332,
+    "mlAway": 266,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401921198": {
   "v": 1,
@@ -59019,7 +59351,21 @@
   },
   "source": "server",
   "prevHash": "efe1914a4b72faf9c594cb0e83b827747e73e18c26d9ca786c4234b994ac0921",
-  "hash": "e565fe6676c191f30b04df4605d97472282f36772a926409654981ad90687599"
+  "hash": "e565fe6676c191f30b04df4605d97472282f36772a926409654981ad90687599",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": -16.5,
+    "total": 153.5,
+    "mlHome": null,
+    "mlAway": null,
+    "spreadPriceHome": -115,
+    "spreadPriceAway": -105,
+    "overPrice": -114,
+    "underPrice": -106,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401922527": {
   "v": 1,
@@ -59085,7 +59431,21 @@
   },
   "source": "server",
   "prevHash": "e565fe6676c191f30b04df4605d97472282f36772a926409654981ad90687599",
-  "hash": "4bfb7d39ad659ffaa9d81422cb72d8f9f2426071c063db803dc742c1901b0b51"
+  "hash": "4bfb7d39ad659ffaa9d81422cb72d8f9f2426071c063db803dc742c1901b0b51",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": 1.5,
+    "total": 136.5,
+    "mlHome": -102,
+    "mlAway": -118,
+    "spreadPriceHome": -114,
+    "spreadPriceAway": -106,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401922528": {
   "v": 1,
@@ -61551,7 +61911,13 @@
   },
   "source": "server",
   "prevHash": "05677840def33f11f6ef7717c008bbb5fe1b215b803e8de9b9d3a11b7fb84038",
-  "hash": "ea2a425ecb2c3f2d1a5aa904a2e1292a853942038329e7cad7b3f32c9e62fe91"
+  "hash": "ea2a425ecb2c3f2d1a5aa904a2e1292a853942038329e7cad7b3f32c9e62fe91",
+  "result": {
+   "homeScore": 112,
+   "awayScore": 52,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": null
  },
  "401924725": {
   "v": 1,
@@ -61817,16 +62183,16 @@
   "prevHash": "ea2a425ecb2c3f2d1a5aa904a2e1292a853942038329e7cad7b3f32c9e62fe91",
   "hash": "e556d39c3da0fe05c085f96d48c470bc5437a30d2c544c786fc742df86eb4ef6",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": -32.5,
-    "total": 167.5,
+    "total": 165.5,
     "mlHome": null,
     "mlAway": null,
     "spreadPriceHome": -108,
     "spreadPriceAway": -112,
-    "overPrice": -111,
-    "underPrice": -109,
+    "overPrice": -114,
+    "underPrice": -106,
     "provider": "DraftKings"
    }
   }
@@ -62165,7 +62531,21 @@
   },
   "source": "server",
   "prevHash": "ccd8d6b299f5983d8b6cc5ff140b895e2d7fb166bb9574914e5140af8fd729d1",
-  "hash": "4a022382269e2b9899e14166683f371d36f50c78658a5d95daf8c636cb9f6897"
+  "hash": "4a022382269e2b9899e14166683f371d36f50c78658a5d95daf8c636cb9f6897",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": 9.5,
+    "total": 139.5,
+    "mlHome": 326,
+    "mlAway": -415,
+    "spreadPriceHome": -107,
+    "spreadPriceAway": -113,
+    "overPrice": -111,
+    "underPrice": -109,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401924782": {
   "v": 1,
@@ -62330,7 +62710,21 @@
   },
   "source": "server",
   "prevHash": "4a022382269e2b9899e14166683f371d36f50c78658a5d95daf8c636cb9f6897",
-  "hash": "76f4789f19f063cae4ebae75f6490a5e19d145f47b6e94a11fea70740cfb3e5e"
+  "hash": "76f4789f19f063cae4ebae75f6490a5e19d145f47b6e94a11fea70740cfb3e5e",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": 3.5,
+    "total": 134.5,
+    "mlHome": 136,
+    "mlAway": -165,
+    "spreadPriceHome": -107,
+    "spreadPriceAway": -113,
+    "overPrice": -111,
+    "underPrice": -109,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401924799": {
   "v": 1,
@@ -62699,7 +63093,21 @@
   },
   "source": "server",
   "prevHash": "76f4789f19f063cae4ebae75f6490a5e19d145f47b6e94a11fea70740cfb3e5e",
-  "hash": "96e5bb53636093389beedca3b20f99191336ff9ec7f4b3efb05e4298f50cfa99"
+  "hash": "96e5bb53636093389beedca3b20f99191336ff9ec7f4b3efb05e4298f50cfa99",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": -4.5,
+    "total": 154.5,
+    "mlHome": -189,
+    "mlAway": 155,
+    "spreadPriceHome": -111,
+    "spreadPriceAway": -109,
+    "overPrice": -110,
+    "underPrice": -110,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401924862": {
   "v": 1,
@@ -63062,7 +63470,21 @@
   },
   "source": "server",
   "prevHash": "96e5bb53636093389beedca3b20f99191336ff9ec7f4b3efb05e4298f50cfa99",
-  "hash": "825b441185bfe8b83a0ab20c01481de9a27afc93cb34de13edd6aaf6d756e802"
+  "hash": "825b441185bfe8b83a0ab20c01481de9a27afc93cb34de13edd6aaf6d756e802",
+  "lastPregame": {
+   "observedAt": "2026-12-31T22:42:03.383Z",
+   "market": {
+    "homeLine": -4.5,
+    "total": 132.5,
+    "mlHome": -190,
+    "mlAway": 157,
+    "spreadPriceHome": -109,
+    "spreadPriceAway": -111,
+    "overPrice": -106,
+    "underPrice": -114,
+    "provider": "DraftKings"
+   }
+  }
  },
  "401924871": {
   "v": 1,
@@ -71612,7 +72034,13 @@
   },
   "source": "server",
   "prevHash": "e556d39c3da0fe05c085f96d48c470bc5437a30d2c544c786fc742df86eb4ef6",
-  "hash": "783fcecb517b45ea20517ba73416a247c0cd2f0d91a66f59a9f2b1dfa0f8b794"
+  "hash": "783fcecb517b45ea20517ba73416a247c0cd2f0d91a66f59a9f2b1dfa0f8b794",
+  "result": {
+   "homeScore": 88,
+   "awayScore": 73,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": null
  },
  "401926831": {
   "v": 1,
@@ -74716,16 +75144,16 @@
   "prevHash": "783fcecb517b45ea20517ba73416a247c0cd2f0d91a66f59a9f2b1dfa0f8b794",
   "hash": "2f1c5236559ff8ef8b54c09fa876051750a186e1243e87fa345e7765826f6d53",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": 2.5,
     "total": 151.5,
-    "mlHome": 118,
-    "mlAway": -143,
+    "mlHome": 124,
+    "mlAway": -149,
     "spreadPriceHome": -107,
     "spreadPriceAway": -113,
-    "overPrice": -109,
-    "underPrice": -110,
+    "overPrice": -107,
+    "underPrice": -113,
     "provider": "DraftKings"
    }
   }
@@ -74796,7 +75224,7 @@
   "prevHash": "2f1c5236559ff8ef8b54c09fa876051750a186e1243e87fa345e7765826f6d53",
   "hash": "d2d6455f30a1a2a24a488f74d3bc88a61e50a6f7337227e7d38f7ed5d44da6f0",
   "lastPregame": {
-   "observedAt": "2026-12-31T16:30:24.867Z",
+   "observedAt": "2026-12-31T22:42:03.383Z",
    "market": {
     "homeLine": -9.5,
     "total": 146.5,
@@ -78803,7 +79231,13 @@
   },
   "source": "server",
   "prevHash": "e3e67ff8ae21e1c272ce72967b505c369c150cb1919ee4cd05fcf15b16c8fcc6",
-  "hash": "4774c653143c480c77dd185c06780923a555636222c87565799ef9151c159fee"
+  "hash": "4774c653143c480c77dd185c06780923a555636222c87565799ef9151c159fee",
+  "result": {
+   "homeScore": 83,
+   "awayScore": 65,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": null
  },
  "401929397": {
   "v": 1,
@@ -78968,7 +79402,13 @@
   },
   "source": "server",
   "prevHash": "4774c653143c480c77dd185c06780923a555636222c87565799ef9151c159fee",
-  "hash": "aa7d3ad82b54efc7895da938d5fb254f1d9bae8d8a51913e704c91f83a78555f"
+  "hash": "aa7d3ad82b54efc7895da938d5fb254f1d9bae8d8a51913e704c91f83a78555f",
+  "result": {
+   "homeScore": 93,
+   "awayScore": 73,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": null
  },
  "401929402": {
   "v": 1,
@@ -80726,7 +81166,13 @@
   },
   "source": "server",
   "prevHash": "aa7d3ad82b54efc7895da938d5fb254f1d9bae8d8a51913e704c91f83a78555f",
-  "hash": "aa401d35212e77b77b04b213441a9a6a38864629d73b904450273bc539c02f9c"
+  "hash": "aa401d35212e77b77b04b213441a9a6a38864629d73b904450273bc539c02f9c",
+  "result": {
+   "homeScore": 100,
+   "awayScore": 69,
+   "recordedAt": "2026-12-31T22:42:03.383Z"
+  },
+  "closing": null
  },
  "401932058": {
   "v": 1,
