@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -571,6 +571,18 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     T.setStatus("active"); T.setSearch("away f1"); check("bowl slate: searching a finished team still finds it", T.baseFilter(fin)); T.setSearch("");
     T.setGames([fin]); check("bowl slate: when every game is final they all show instead of an empty page", T.baseFilter(fin));
     T.setGames(NB.T.SLOTS[NB.T.SELIDX]._games || []);
+  }
+
+  // ---------- hand-entered absences (opt-outs) ----------
+  {
+    const T = NB.T, gx = {home: {code: "UTAH", name: "Utah Utes"}, away: {code: "NEB", name: "Nebraska Cornhuskers"}};
+    T.setInj({}, false);
+    T.setAbs([{team: "Nebraska", player: "Star RB", pos: "RB", status: "Opt-out", detail: "NFL Draft", source: "https://example.com/r"}, {team: "Nebraska", player: "Backup QB", pos: "QB", status: "Probable"}, {team: "Utah", player: "Tackle", pos: "OT", status: "Out"}]);
+    const h = T.injHtml(gx, null);
+    check("absences: opt-outs are listed for the right team, with a report link and a hand-entered note", /Star RB/.test(h) && /Opt-out/.test(h) && /href="https:\/\/example\.com\/r"/.test(h) && /hand-entered/.test(h) && /Tackle/.test(h));
+    check("absences: the out count on a game counts out and opt-out players but not probable ones", T.outCount(gx) === 2);
+    check("absences: a team with no entry is not matched by accident", T.absFor({code: "OHIO", name: "Ohio State Buckeyes"}).length === 0);
+    T.setAbs([]);
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);

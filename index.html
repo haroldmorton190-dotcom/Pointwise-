@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 23) ===== */
+/* ===== modern theme (build 24) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 23) ===== */
+/* ===== search and list layout (build 24) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -355,6 +355,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
 .crow .tl.win .nm{color:var(--brand-d)}
 .crow .ln{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
 .crow .ln b{color:var(--ink);font-size:13px}
+.abadge{align-self:flex-start;background:#FBE1E1;color:#A4161E;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px}
 .crow .pk{text-align:right;font-size:12px;color:var(--mut);min-width:84px}
 .crow .pk b{display:block;color:var(--ink);font-size:13px}
 .crow .pk .cf{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
@@ -368,7 +369,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
 }
 
-/* ===== matchup breakdown (build 23) ===== */
+/* ===== matchup breakdown (build 24) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -516,7 +517,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 23</span>
+    <span>Information and entertainment only &#183; build 24</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -712,6 +713,28 @@ async function loadInjuries(){
     INJ = data; INJ_T = Date.now(); INJ_OK = Object.keys(data).length > 0;
     const e = {t: INJ_T, data}; mem.set(key, e); store.set(key, e);
   }catch(e){ INJ = (c && c.data) || {}; INJ_T = c ? c.t : 0; INJ_OK = Object.keys(INJ).length > 0; }
+}
+let ABS = [];   // hand-entered absences from data/absences.json (news reports, opt-outs)
+async function loadAbsences(){
+  try{
+    const r = await fetch("data/absences.json?v=" + Math.floor(Date.now() / 600000));
+    if(!r.ok) return;
+    const d = await r.json();
+    ABS = (d.entries || []).filter(x => x && x.team && x.player);
+  }catch(e){ /* no file or offline: just no hand-entered absences */ }
+}
+function absFor(t){
+  const n = String(t.name || "").toLowerCase(), c = String(t.code || "").toLowerCase();
+  return ABS.filter(x => { const k = String(x.team).toLowerCase(); return k === c || (n && n.includes(k)); });
+}
+function outCount(g){
+  const bad = s => /^(out|opt|injured reserve|ir$|suspen)/i.test(String(s || ""));
+  return [g.home, g.away].reduce((s, t) => {
+    const seen = new Set();
+    (INJ[t.name] || []).forEach(i => { if(bad(i.status)) seen.add(String(i.name).toLowerCase()); });
+    absFor(t).forEach(x => { if(bad(x.status)) seen.add(String(x.player).toLowerCase()); });
+    return s + seen.size;
+  }, 0);
 }
 async function loadWeather(games){
   WX_COUNT = 0;
@@ -1952,19 +1975,21 @@ function statTables(g, r){
   return out;
 }
 function injHtml(g, S){
-  const sev = s => /out|injured reserve|^ir$|suspen/i.test(s) ? 0 : /doubtful/i.test(s) ? 1 : /questionable/i.test(s) ? 2 : /day|probable/i.test(s) ? 3 : 4;
+  const sev = s => /out|opt|injured reserve|^ir$|suspen/i.test(s) ? 0 : /doubtful/i.test(s) ? 1 : /questionable/i.test(s) ? 2 : /day|probable/i.test(s) ? 3 : 4;
   const cls = s => ["out", "dbt", "qst", "dtd", "oth"][sev(s)];
   const col = [g.away, g.home].map(t => {
     const seen = new Set(), list = [];
-    [...(INJ[t.name] || []), ...((S && S.injuries && S.injuries[t.name]) || [])].forEach(i => { const key = String(i.name).toLowerCase(); if(!i.name || seen.has(key) || /^active$/i.test(i.status || "")) return; seen.add(key); list.push(i); });
+    [...(INJ[t.name] || []), ...((S && S.injuries && S.injuries[t.name]) || []), ...absFor(t).map(x => ({name: x.player, pos: x.pos, status: x.status, detail: x.detail, manual: x}))].forEach(i => { const key = String(i.name).toLowerCase(); if(!i.name || seen.has(key) || /^active$/i.test(i.status || "")) return; seen.add(key); list.push(i); });
     list.sort((a, b) => sev(a.status || "") - sev(b.status || ""));
     const top = list.slice(0, 8);
-    const body = top.length ? top.map(i => `<li><span class="ist ${cls(i.status || "")}">${esc(i.status || "Listed")}</span> <b>${esc(i.name)}</b>${i.pos ? ` <small>${esc(i.pos)}</small>` : ""}${i.detail ? ` <small>${esc(i.detail)}</small>` : ""}</li>`).join("") + (list.length > top.length ? `<li class="note">+ ${list.length - top.length} more</li>` : "")
+    const body = top.length ? top.map(i => `<li><span class="ist ${cls(i.status || "")}">${esc(i.status || "Listed")}</span> <b>${esc(i.name)}</b>${i.pos ? ` <small>${esc(i.pos)}</small>` : ""}${i.detail ? ` <small>${esc(i.detail)}</small>` : ""}${i.manual && i.manual.source ? ` <small><a href="${esc(i.manual.source)}" target="_blank" rel="noopener">report</a></small>` : ""}</li>`).join("") + (list.length > top.length ? `<li class="note">+ ${list.length - top.length} more</li>` : "")
       : `<li class="note">${INJ_OK || (S && Object.keys(S.injuries || {}).length) ? "No injuries listed for this team." : "No injury report available."}</li>`;
-    return `<div class="inc"><div class="inh">${esc(t.code)} <small>${list.filter(i => sev(i.status || "") <= 2).length} out, doubtful or questionable</small></div><ul class="inl">${body}</ul></div>`;
+    return `<div class="inc"><div class="inh">${esc(t.code)} <small>${list.filter(i => sev(i.status || "") <= 2).length} out, opted out, doubtful or questionable</small></div><ul class="inl">${body}</ul></div>`;
   }).join("");
-  const src = INJ_OK || (S && Object.keys((S && S.injuries) || {}).length)
-    ? `ESPN injury report${INJ_T ? ", fetched " + new Date(INJ_T).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : ""}. ${LG.id === "nfl" ? "The experimental model uses a reduced version of this; the headline picks do not." : "Injuries are not in this league's model, so a star being out is not reflected in the projection. Treat the pick with extra caution."}`
+  const hand = [g.away, g.home].some(x => absFor(x).length);
+  const handNote = hand ? " Entries with a \"report\" link are hand-entered from news reports (opt-outs and injuries ESPN's feed does not list), as of the date on the report, and are not an official injury report." : "";
+  const src = (INJ_OK || (S && Object.keys((S && S.injuries) || {}).length) || hand)
+    ? `${INJ_OK ? `ESPN injury report${INJ_T ? ", fetched " + new Date(INJ_T).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : ""}.` : "ESPN returned no injury data for this league right now."}${handNote} ${LG.id === "nfl" ? "The experimental model uses a reduced version of this; the headline picks do not." : "Injuries are not in this league's model, so a star being out is not reflected in the projection. Treat the pick with extra caution."}`
     : `ESPN returned no injury data for ${esc(LG.name)} right now${LG.id === "cfb" || LG.id === "ncaab" ? " (ESPN publishes few or no injury reports for college teams)" : ""}. That does not mean everyone is healthy.`;
   return `<h4>Injuries</h4><div class="inj2">${col}</div><p class="note">${src}</p>`;
 }
@@ -2190,12 +2215,12 @@ function compactRow(g){
   const spread = m.edge != null ? favText(teamOf(g, m.favSide).code, m.line) : "\u2014";
   const tot = mk.total != null ? mk.total.toFixed(1) : "\u2014";
   const ml = (mk.mlAway != null || mk.mlHome != null) ? `${esc(g.away.code)} ${fmtML(mk.mlAway)} / ${esc(g.home.code)} ${fmtML(mk.mlHome)}` : "\u2014";
-  const e = m.est && m.est.ml, ok = !!(g.q && g.q.ok);
+  const e = m.est && m.est.ml, ok = !!(g.q && g.q.ok), outN = outCount(g);
   const cf = e && !estStale(g) ? `<span class="cf${ok ? " q" : ""}">${pc0(e.conf)}</span>` : "";
   return `<details class="crow" id="g${g.id}" data-gid="${esc(g.id)}"${OPEN_ROWS.has(String(g.id)) ? " open" : ""}><summary>
     <div class="ct">${when}</div>
     <div class="tm">${row("away")}${row("home")}</div>
-    <div class="ln"><span>Spread <b>${spread}</b></span><span>Total <b>${tot}</b></span><span>ML <b>${ml}</b></span></div>
+    <div class="ln"><span>Spread <b>${spread}</b></span><span>Total <b>${tot}</b></span><span>ML <b>${ml}</b></span>${outN ? `<span class="abadge">${outN} out or opted out</span>` : ""}</div>
     <div class="pk">Pick<b>${esc(mlPickText(g))}</b>${cf}</div>
   </summary><div class="cbody">${OPEN_ROWS.has(String(g.id)) ? card(g) : ""}</div></details>`;
 }
@@ -2283,6 +2308,7 @@ async function load(forceLatest){
   catch(e){ if(seq !== loadSeq) return; throw e; }
 }
 async function loadInner(forceLatest, seq){
+  loadAbsences().then(() => { if(ABS.length && SLOTS.length && seq === loadSeq) renderGames(); });
   if(LG.daily) return loadDailyInner(forceLatest, seq);
   const slots = await buildSlots();
   if(seq !== loadSeq) return;

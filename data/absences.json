@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-31",
+  "note": "Hand-entered from news reports for games where ESPN's free feed has no injury or opt-out list. Not an official injury report. Edit this file to add or correct entries.",
+  "entries": [
+    {"team": "Nebraska", "player": "Emmett Johnson", "pos": "RB", "status": "Opt-out", "detail": "All-American running back, coach approved the opt-out", "asOf": "2025-12-31", "source": "https://www.si.com/college/nebraska/football/how-to-watch-nebraska-football-vs-no-15-utah-in-las-vegas-bowl-with-preview-breakdown-tv-channel-2025"},
+    {"team": "Nebraska", "player": "Dylan Raiola", "pos": "QB", "status": "Out", "detail": "Season-ending broken fibula, plans to enter the transfer portal", "asOf": "2025-12-31", "source": "https://www.profootballnetwork.com/?p=1280083"},
+    {"team": "Nebraska", "player": "Rocco Spindler", "pos": "OL", "status": "Out", "detail": "Declared for the NFL Draft while recovering from a hand injury", "asOf": "2025-12-31", "source": "https://www.profootballnetwork.com/?p=1280083"},
+    {"team": "Nebraska", "player": "DeShon Singleton", "pos": "DB", "status": "Out", "detail": "Recent surgery, not an opt-out", "asOf": "2025-12-30", "source": "https://www.si.com/college/nebraska/football/nebraska-football-loses-safety-deshon-singleton-for-las-vegas-bowl-2025"},
+    {"team": "Nebraska", "player": "TJ Lateef", "pos": "QB", "status": "Probable", "detail": "Hamstring, reportedly practicing fully", "asOf": "2025-12-31", "source": "https://www.profootballnetwork.com/?p=1280083"},
+    {"team": "Utah", "player": "Spencer Fano", "pos": "OT", "status": "Opt-out", "detail": "Preparing for the NFL Draft", "asOf": "2025-12-31", "source": "https://www.deseret.com/sports/2025/12/30/how-to-watch-las-vegas-bowl-utah-nebraska"},
+    {"team": "Utah", "player": "Caleb Lomu", "pos": "OT", "status": "Opt-out", "detail": "Preparing for the NFL Draft", "asOf": "2025-12-31", "source": "https://www.deseret.com/sports/2025/12/30/how-to-watch-las-vegas-bowl-utah-nebraska"},
+    {"team": "Utah", "player": "Logan Fano", "pos": "DE", "status": "Opt-out", "detail": "", "asOf": "2025-12-31", "source": "https://www.deseret.com/sports/2025/12/30/how-to-watch-las-vegas-bowl-utah-nebraska"},
+    {"team": "Utah", "player": "John Henry Daley", "pos": "DEF", "status": "Out", "detail": "Season-ending injury", "asOf": "2025-12-31", "source": "https://www.profootballnetwork.com/?p=1280083"}
+  ]
+}
