@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 26) ===== */
+/* ===== modern theme (build 27) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,11 +317,13 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 26) ===== */
+/* ===== search and list layout (build 27) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
-.srow{display:flex;gap:10px;align-items:center}
+.srow{display:flex;gap:10px;align-items:center;min-width:0}
+html,body{overflow-x:hidden}
+.fbar,.wrap{max-width:100%;box-sizing:border-box}
 .sbox{position:relative;flex:1;min-width:0}
 .sbox .sx{width:100%;box-sizing:border-box;font-size:16px;padding:12px 38px 12px 40px;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,21,.05)}
 .sbox .sx:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
@@ -356,6 +358,12 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
 .crow .ln{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
 .crow .ln b{color:var(--ink);font-size:13px}
 .abadge{align-self:flex-start;background:#FBE1E1;color:#A4161E;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px}
+.pk3{display:flex;flex-direction:column;gap:3px;min-width:170px;font-size:12px}
+.pk3 .pr{display:grid;grid-template-columns:62px 1fr auto;gap:6px;align-items:center}
+.pk3 .pl{color:var(--mut);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.pk3 .pv{font-weight:700;color:var(--ink);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk3 .cf{display:inline-block;min-width:40px;text-align:center;padding:1px 7px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
+.pk3 .cf.q{background:var(--gold);color:#3A2D00}
 .crow .pk{text-align:right;font-size:12px;color:var(--mut);min-width:84px}
 .crow .pk b{display:block;color:var(--ink);font-size:13px}
 .crow .pk .cf{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
@@ -364,12 +372,12 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
 .crow .cbody .card{margin:0;border:0;box-shadow:none;border-radius:0}
 @media (max-width:640px){
   .controls{top:56px}
-  .slate span{display:none}.slate select{max-width:112px}.crow .tl .rc{display:none}.fright{width:100%}.fbar .chips{width:100%}
-  .crow>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ct pk" "tm pk" "ln ln"}
-  .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk{grid-area:pk}
+  .slate span{display:none}.slate select{max-width:96px}.crow .tl .rc{display:none}.fright{width:100%}.fbar .chips{width:100%}
+  .crow>summary{grid-template-columns:minmax(0,1fr);grid-template-areas:"ct" "tm" "pk" "ln"}
+  .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:#F6F9F7;border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
 }
 
-/* ===== matchup breakdown (build 26) ===== */
+/* ===== matchup breakdown (build 27) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -517,7 +525,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 26</span>
+    <span>Information and entertainment only &#183; build 27</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2254,6 +2262,13 @@ function hl(s){
   let out = x; searchText.split(/\s+/).filter(w => w.length > 1).forEach(w => { try{ out = out.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![^<]*>)", "ig"), "<mark class=\"hit\">$1</mark>"); }catch(e){} });
   return out;
 }
+function picksCol(g){
+  ensureMC(g);
+  const m = g.m, mk = g.market || {}, e = m.est || {}, stale = estStale(g), ok = !!(g.q && g.q.ok);
+  const cell = (lab, pick, x) => `<div class="pr"><span class="pl">${lab}</span><span class="pv">${esc(pick)}</span><span class="cf${ok && lab === "Spread" ? " q" : ""}">${x && !stale ? pc0(x.conf) : "\u2014"}</span></div>`;
+  const hasSp = m.edge != null && m.pickSide, hasTot = mk.total != null && m.totalPick;
+  return `<div class="pk3">${cell("Spread", hasSp ? pickText(g) : "No line", hasSp ? e.ats : null)}${cell("Moneyline", mlPickText(g), e.ml)}${cell("Total", hasTot ? m.totalPick + " " + mk.total.toFixed(1) : "No line", hasTot ? e.ou : null)}</div>`;
+}
 function compactRow(g){
   const m = g.m, mk = g.market || {}, live = g.state === "in", started = g.state !== "pre";
   const when = live ? `<span class="live">\u25cf LIVE</span><br>${esc(g.detail || "")}` : g.completed ? "Final" : esc(timeStr(g.date)).replace(/,\s*/, "<br>");
@@ -2268,7 +2283,7 @@ function compactRow(g){
     <div class="ct">${when}</div>
     <div class="tm">${row("away")}${row("home")}</div>
     <div class="ln"><span>Spread <b>${spread}</b></span><span>Total <b>${tot}</b></span><span>ML <b>${ml}</b></span>${outN ? `<span class="abadge">${outN} out or opted out</span>` : ""}</div>
-    <div class="pk">Pick<b>${esc(mlPickText(g))}</b>${cf}</div>
+    ${picksCol(g)}
   </summary><div class="cbody">${OPEN_ROWS.has(String(g.id)) ? card(g) : ""}</div></details>`;
 }
 function gameHtml(g){ return layout === "compact" ? compactRow(g) : card(g); }
