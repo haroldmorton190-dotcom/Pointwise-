@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 29) ===== */
+/* ===== modern theme (build 30) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 29) ===== */
+/* ===== search and list layout (build 30) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -377,7 +377,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:#F6F9F7;border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
 }
 
-/* ===== matchup breakdown (build 29) ===== */
+/* ===== matchup breakdown (build 30) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -528,7 +528,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 29</span>
+    <span>Information and entertainment only &#183; build 30</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2983,12 +2983,81 @@ async function loadAllProps(){
   const firstErr = Object.keys(errs)[0] || Object.keys(whys)[0] || "";
   PB.msg = `Player data loaded for ${games.length - bad} of ${games.length} games. ${ready} player props are ready to evaluate${nodata ? `, ${nodata} had too few games in the log` : ""}${out ? `, ${out} players are listed out` : ""}.${!ready ? ` Nothing usable loaded${firstErr ? ": " + firstErr : ""}. If this keeps happening, screenshot this line and send it to me.` : ""}`;
   renderGames();
+  if(LG.id === "nba" && ready && !oddsKey() && !Object.keys(BOOKPROPS).length && !loadAllProps.triedDfs){ loadAllProps.triedDfs = true; getFreeLines(); }
 }
 var AUTOLOADED = "";
 function autoLoadProps(){
   const key = LG.id + ":" + (typeof selIdx === "number" ? selIdx : 0);
   if(AUTOLOADED === key || !slateGames().length) return;
   AUTOLOADED = key; loadAllProps();
+}
+
+/* ---------------------------- free player-prop lines (no key): PrizePicks and Underdog boards ---------------------------- */
+// These are pick'em apps, not sportsbooks. They publish one line per player and stat (no sportsbook over/under prices), so prices stay
+// "assumed" and the source is shown next to every line. Only standard lines are used (PrizePicks goblin and demon lines are skipped).
+// The feeds are unofficial and can change or refuse browser requests, so every failure is reported instead of hidden.
+const DFS_STAT = {points: "points", pts: "points", rebounds: "rebounds", rebs: "rebounds", assists: "assists", asts: "assists",
+  ptsrebsasts: "pra", pointsreboundsassists: "pra", pra: "pra"};
+const dfsStat = s => DFS_STAT[String(s || "").toLowerCase().replace(/[^a-z]/g, "")] || null;
+function parsePrizePicks(d){
+  const pl = {};
+  (d.included || []).forEach(x => { if(x && /player/i.test(x.type || "")) pl[x.id] = x.attributes || {}; });
+  const out = [];
+  (d.data || []).forEach(x => {
+    const a = x.attributes || {}, rel = x.relationships || {}, pid = rel.new_player && rel.new_player.data && rel.new_player.data.id || rel.player && rel.player.data && rel.player.data.id;
+    const stat = dfsStat(a.stat_type), line = parseFloat(a.line_score), P = pl[pid] || {};
+    if(!stat || !isFinite(line) || !(P.display_name || P.name)) return;
+    if(a.odds_type && a.odds_type !== "standard") return;
+    if(a.is_live || /in_progress|final|closed/i.test(a.status || "")) return;
+    out.push({name: P.display_name || P.name, team: P.team || "", stat, line, book: "PrizePicks", start: a.start_time || ""});
+  });
+  return out;
+}
+function parseUnderdog(d){
+  const pl = {}, ap = {};
+  (d.players || []).forEach(x => { pl[x.id] = x; });
+  (d.appearances || []).forEach(x => { ap[x.id] = x; });
+  const out = [];
+  (d.over_under_lines || []).forEach(l => {
+    if(l.status && l.status !== "active") return;
+    const ou = l.over_under || {}, st = ou.appearance_stat || {}, a = ap[st.appearance_id] || {}, P = pl[a.player_id] || {};
+    const stat = dfsStat(st.display_stat || st.stat), line = parseFloat(l.stat_value);
+    if(!stat || !isFinite(line) || !P.first_name) return;
+    if(P.sport_id && !/nba/i.test(P.sport_id)) return;
+    const o = {}; (l.options || []).forEach(op => { if(/higher/i.test(op.choice || "")) o.over = parseInt(op.american_price, 10); else if(/lower/i.test(op.choice || "")) o.under = parseInt(op.american_price, 10); });
+    out.push({name: (P.first_name + " " + (P.last_name || "")).trim(), team: "", stat, line, book: "Underdog", over: isFinite(o.over) ? o.over : null, under: isFinite(o.under) ? o.under : null, start: ""});
+  });
+  return out;
+}
+function applyDfsLines(list){
+  const idx = {};
+  list.forEach(x => { const k = normName(x.name) + "|" + x.stat; (idx[k] = idx[k] || []).push(x); });
+  let n = 0;
+  Object.values(PROPDATA).forEach(d => (d.rows || []).forEach(r => {
+    if(!r.mk || r.out) return;
+    const hits = idx[normName(r.name) + "|" + r.mk.key]; if(!hits || !hits.length) return;
+    const counts = {}; hits.forEach(h => { counts[h.line] = (counts[h.line] || 0) + 1; });
+    const line = +Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a - b)[0], at = hits.filter(h => h.line === line);
+    const ud = at.find(h => h.under != null);
+    BOOKPROPS[r.key] = {line, over: ud ? ud.over : null, under: ud ? ud.under : null, book: [...new Set(at.map(h => h.book))].join(" / "), updated: new Date().toISOString(), nBooks: at.length};
+    n++;
+  }));
+  return n;
+}
+async function loadDfsLines(){
+  const errs = [], all = [];
+  const tries = [["PrizePicks", "https://api.prizepicks.com/projections?league_id=7&per_page=1000&single_stat=true&game_mode=pickem", parsePrizePicks],
+    ["Underdog", "https://api.underdogfantasy.com/beta/v5/over_under_lines", parseUnderdog]];
+  await Promise.all(tries.map(async ([nm, url, fn]) => { try{ const d = await getJSON(url); const rows = fn(d); if(!rows.length) errs.push(`${nm}: loaded but no NBA lines found`); all.push(...rows); }catch(e){ errs.push(`${nm}: ${String(e.message).slice(0, 140)}`); } }));
+  const n = applyDfsLines(all);
+  return {fetched: all.length, matched: n, errs};
+}
+async function getFreeLines(){
+  PB.msg = "Getting free lines from PrizePicks and Underdog..."; renderGames();
+  if(!slateGames().some(g => PROPDATA[g.id])) await loadAllProps();
+  const r = await loadDfsLines();
+  PB.msg = `Free lines: ${r.fetched} NBA lines downloaded, ${r.matched} matched to players on this slate.${r.errs.length ? " Problems: " + r.errs.join("; ") + "." : ""}${r.matched ? "" : " If both sources failed, add an Odds API key (free signup) under Results, or type lines in by hand."}`;
+  renderGames();
 }
 async function getOddsNow(){
   if(!oddsKey()){ PB.msg = "No odds key saved. Add one under Results, Data sources and what is missing."; renderGames(); return; }
@@ -3030,7 +3099,7 @@ function renderPropsBoard(){
   body += shown.slice(0, 60).map(card).join("");
   if(without.length) body += `<h3 class="subh">Projection only <small>no line yet, so no recommendation</small></h3>` + without.slice(0, 40).map(card).join("");
   el.innerHTML = `<section class="day"><h3>${esc(LG.name)} player props <small>${shown.length} shown \u00b7 ${withLine.length} with a line</small></h3>
-    <div class="pbbar"><button class="btn" id="pbload" type="button">Load props (${games.length} games)</button><button class="btn" id="pbodds" type="button">Get odds</button><button class="btn" id="pbcopy" type="button">Copy report</button></div>
+    <div class="pbbar"><button class="btn" id="pbload" type="button">Load props (${games.length} games)</button><button class="btn" id="pbodds" type="button">Get odds</button>${LG.id === "nba" ? `<button class="btn" id="pbdfs" type="button">Get free lines</button>` : ""}<button class="btn" id="pbcopy" type="button">Copy report</button></div>
     <p class="note" id="pbmsg">${esc(PB.msg || `${loaded} of ${games.length} games loaded.`)}</p>
     <details class="moreflt"><summary>Filters and sort</summary><div class="moreflt-body">
       ${sel("pbSide", [["ALL", "Over and under"], ["OVER", "Over"], ["UNDER", "Under"]], PB.side)}
@@ -3049,6 +3118,7 @@ document.addEventListener("click", e => {
   const id = e.target && e.target.id;
   if(id === "pbload") loadAllProps();
   else if(id === "pbodds") getOddsNow();
+  else if(id === "pbdfs") getFreeLines();
   else if(id === "pbcopy"){
     const text = boardReport(evaluated(boardRows()).filter(x => x.ev).filter(passBoard).filter(x => x.ev.tier !== "PASS").sort((a, b) => b.ev.ev - a.ev.ev));
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Copied report"), () => toast("Copy isn't available in this browser"));
@@ -3123,7 +3193,7 @@ function renderUndersBoard(){
   const nearHtml = near.length ? `<h3 class="subh">Close but not listed <small>pass one rule only</small></h3><div class="tablewrap" style="padding:0"><table style="min-width:520px"><thead><tr><th>Player</th><th>Prop</th><th>Line</th><th>Model under</th><th>Under last ${UNDER_GAMES}</th><th>Missing</th></tr></thead><tbody>${near.map(o => `<tr><td>${esc(o.x.r.name)} <small>${esc(o.x.r.team)}</small></td><td>${esc(o.x.r.mk.label)}</td><td>${o.c.line}</td><td>${Math.round(o.c.pU * 100)}%</td><td>${o.c.under}/${o.c.n}</td><td>${!o.c.a ? "model under under 70%" : o.c.n < UNDER_GAMES ? "fewer than 10 games" : "under 8 of 10"}</td></tr>`).join("")}</tbody></table></div>` : "";
   const enter = candidates.length ? `<details class="moreflt" style="margin-top:14px"><summary>Enter lines (${candidates.length} props with no line)</summary><div class="moreflt-body" style="display:block">${candidates.slice(0, 40).map(x => propRowHtml(x.r)).join("")}<p class="note">Type the sportsbook line, then tap Update list.</p></div></details>` : "";
   el.innerHTML = `<section class="day"><h3>NBA strong unders <small>${hits.length} meet both rules</small></h3>
-    <div class="pbbar"><button class="btn" id="pbload" type="button">Load props (${games.length} games)</button><button class="btn" id="pbodds" type="button">Get odds</button><button class="btn" id="ubupd" type="button">Update list</button><button class="btn" id="ubcopy" type="button">Copy list</button></div>
+    <div class="pbbar"><button class="btn" id="pbload" type="button">Load props (${games.length} games)</button><button class="btn" id="pbodds" type="button">Get odds</button><button class="btn" id="pbdfs" type="button">Get free lines</button><button class="btn" id="ubupd" type="button">Update list</button><button class="btn" id="ubcopy" type="button">Copy list</button></div>
     <p class="note" id="pbmsg">${esc(PB.msg || `${loaded} of ${games.length} games loaded.`)}</p>
     <p class="note" style="margin-top:8px">A pick is listed only if <b>both</b> are true: the simulation gives the under <b>${Math.round(UNDER_P * 100)}%+</b>, and the player finished under the line in <b>${UNDER_HITS} of the last ${UNDER_GAMES}</b> games. Players listed Out, Doubtful or Questionable are left off. The ${Math.round(UNDER_P * 100)}% is this site's own simulation and has not been checked against results, so treat it as an estimate, not a promise. Covers each team's leading scorer, rebounder and assister, plus points+rebounds+assists for the scoring leader.</p>
     ${body}${nearHtml}${enter}</section>`;

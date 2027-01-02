@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},underCheck,undersReport,renderUndersBoard,setView,absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},underCheck,undersReport,parsePrizePicks,parseUnderdog,applyDfsLines,get BOOKPROPS(){return BOOKPROPS},get PROPDATA(){return PROPDATA},renderUndersBoard,setView,absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -633,6 +633,29 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     check("strong unders: the board renders, states both rules, and shows no picks before props are loaded", /NBA strong unders/.test(NB.g("games").innerHTML) && /8<\/b> of the last|<b>8 of the last 10<\/b>/.test(NB.g("games").innerHTML) && /Load props/.test(NB.g("games").innerHTML));
     T.setView("games");
     check("strong unders: with no props loaded the report says no picks instead of inventing any", /NO PICKS MEET BOTH RULES/.test(T.undersReport()));
+  }
+
+  // ---------- free prop lines ----------
+  {
+    const T = NB.T;
+    const pp = T.parsePrizePicks({data: [
+      {id: "1", attributes: {line_score: 24.5, stat_type: "Points", odds_type: "standard", status: "pre_game"}, relationships: {new_player: {data: {id: "p1"}}}},
+      {id: "2", attributes: {line_score: 18.5, stat_type: "Points", odds_type: "goblin", status: "pre_game"}, relationships: {new_player: {data: {id: "p1"}}}},
+      {id: "3", attributes: {line_score: 9.5, stat_type: "Rebounds", odds_type: "standard"}, relationships: {new_player: {data: {id: "p1"}}}},
+      {id: "4", attributes: {line_score: 40.5, stat_type: "Pts+Rebs+Asts", odds_type: "standard"}, relationships: {new_player: {data: {id: "p1"}}}},
+      {id: "5", attributes: {line_score: 3.5, stat_type: "Fantasy Score", odds_type: "standard"}, relationships: {new_player: {data: {id: "p1"}}}}],
+      included: [{type: "new_player", id: "p1", attributes: {display_name: "Test Star", team: "BOS"}}]});
+    check("free lines: PrizePicks parsing keeps standard points, rebounds and PRA and skips goblin lines and other stats", pp.length === 3 && pp.some(x => x.stat === "points" && x.line === 24.5) && pp.some(x => x.stat === "pra" && x.line === 40.5) && !pp.some(x => x.line === 18.5));
+    const ud = T.parseUnderdog({players: [{id: "u1", first_name: "Test", last_name: "Star", sport_id: "NBA"}, {id: "u2", first_name: "Other", last_name: "Sport", sport_id: "NFL"}],
+      appearances: [{id: "a1", player_id: "u1"}, {id: "a2", player_id: "u2"}],
+      over_under_lines: [{stat_value: "24.5", status: "active", over_under: {appearance_stat: {appearance_id: "a1", display_stat: "Points"}}, options: [{choice: "higher", american_price: "-115"}, {choice: "lower", american_price: "-105"}]},
+        {stat_value: "60.5", over_under: {appearance_stat: {appearance_id: "a2", display_stat: "Points"}}, options: []}]});
+    check("free lines: Underdog parsing keeps NBA players, with both prices", ud.length === 1 && ud[0].line === 24.5 && ud[0].over === -115 && ud[0].under === -105);
+    T.PROPDATA["zz"] = {rows: [{key: "zz:1:points", name: "Test Star", mk: {key: "points"}}, {key: "zz:1:rebounds", name: "Test Star", mk: {key: "rebounds"}}, {key: "zz:2:points", name: "Nobody Else", mk: {key: "points"}}]};
+    const n = T.applyDfsLines(pp.concat(ud));
+    const b = T.BOOKPROPS["zz:1:points"];
+    check("free lines: lines are matched to the right player and stat, both sources agreeing shows both names", n === 2 && b && b.line === 24.5 && /PrizePicks/.test(b.book) && /Underdog/.test(b.book) && !T.BOOKPROPS["zz:2:points"]);
+    delete T.PROPDATA["zz"]; delete T.BOOKPROPS["zz:1:points"]; delete T.BOOKPROPS["zz:1:rebounds"];
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);
