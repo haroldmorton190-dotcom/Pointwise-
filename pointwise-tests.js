@@ -49,7 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
-    setLayout:v=>{layout=v},absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
+    setLayout:v=>{layout=v},underCheck,undersReport,renderUndersBoard,setView,absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
 const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date, status: {type: {state: done ? "post" : "pre", completed: done, shortDetail: "", name: statusName || (done ? "STATUS_FINAL" : "STATUS_SCHEDULED")}},
@@ -611,6 +611,28 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
       check("absences: a probable player adds no adjustment", Math.abs(up.m.margin - base.margin) < 1e-9);
       T.setAbs([]); T.runModel(slots);
     }
+  }
+
+  // ---------- NBA strong unders ----------
+  {
+    const T = NB.T, mkx = (last, pU, status) => ({r: {last, n: last.length, status: status || ""}, e: {line: 20.5}, ev: {pr: {under: pU, over: 1 - pU, push: 0}}});
+    const ten = u => Array.from({length: 10}, (_, i) => i < u ? 15 : 25);
+    let c = T.underCheck(mkx(ten(9), 0.74));
+    check("strong unders: 9 of 10 under with a 74% model passes both rules", c.a && c.b && c.health && c.under === 9);
+    c = T.underCheck(mkx(ten(7), 0.80));
+    check("strong unders: 7 of 10 fails the 8-of-10 rule even with a high model chance", c.a && !c.b);
+    c = T.underCheck(mkx(ten(10), 0.69));
+    check("strong unders: a 69% model chance fails the 70% rule even at 10 of 10", !c.a && c.b);
+    c = T.underCheck(mkx(ten(10).slice(0, 8), 0.9));
+    check("strong unders: fewer than 10 games never qualifies", !c.b);
+    c = T.underCheck(mkx(ten(9), 0.8, "Questionable"));
+    check("strong unders: a Questionable player is left off", !c.health);
+    const push = Array.from({length: 10}, (_, i) => i < 7 ? 15 : 20.5);
+    check("strong unders: a game that lands exactly on the line is not counted as an under", T.underCheck(mkx(push, 0.8)).under === 7);
+    T.setView("unders"); T.renderUndersBoard();
+    check("strong unders: the board renders, states both rules, and shows no picks before props are loaded", /NBA strong unders/.test(NB.g("games").innerHTML) && /8<\/b> of the last|<b>8 of the last 10<\/b>/.test(NB.g("games").innerHTML) && /Load props/.test(NB.g("games").innerHTML));
+    T.setView("games");
+    check("strong unders: with no props loaded the report says no picks instead of inventing any", /NO PICKS MEET BOTH RULES/.test(T.undersReport()));
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);

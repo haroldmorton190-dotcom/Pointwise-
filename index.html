@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 27) ===== */
+/* ===== modern theme (build 28) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 27) ===== */
+/* ===== search and list layout (build 28) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -377,7 +377,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:#F6F9F7;border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
 }
 
-/* ===== matchup breakdown (build 27) ===== */
+/* ===== matchup breakdown (build 28) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -407,6 +407,9 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
 .ist{display:inline-block;min-width:54px;text-align:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:#EAEFEC;color:var(--mut);margin-right:4px}
 .ist.out{background:#FBE1E1;color:#A4161E}.ist.dbt{background:#FDE9D2;color:#A5510A}.ist.qst{background:#FFF3C4;color:#7A5B00}.ist.dtd{background:#E8F0FB;color:#1F4E8C}
 @media (max-width:640px){.inj2,.rf{grid-template-columns:1fr}.pkc b{font-size:13px}.cv{font-size:13px}.cr{gap:6px}.cmpgrid{padding:4px 10px 8px}}
+.uhead{margin-bottom:6px}.upick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.pbcard .matchup p{margin:6px 0;font-size:13px;line-height:1.45}
+.uh{color:var(--brand-d);font-weight:800}.uo{color:#A4161E;font-weight:800}
 
 /* basketball court for NBA */
 .field.court{background:#B8742F}
@@ -525,7 +528,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 27</span>
+    <span>Information and entertainment only &#183; build 28</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2332,7 +2335,7 @@ function renderGamesInner(){
   el.innerHTML = [...groups].map(([k, items]) => `
     <section class="day"><h3>${esc(k)} <small>${items.length} ${items.length === 1 ? "game" : "games"}</small></h3>${items.map(gameHtml).join("")}</section>`).join("");
 }
-function renderGames(){ if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
+function renderGames(){ if(view === "unders" && LG.id === "nba" && typeof renderUndersBoard === "function") renderUndersBoard(); else if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
 function renderWeekSelect(){
   const idx = SLOTS.map((s, i) => i).filter(i => !LG.daily || i >= SLOTS.length - 30 || i === selIdx);
   document.getElementById("week").innerHTML = idx.map(i => `<option value="${i}"${i === selIdx ? " selected" : ""}>${esc(slotLabel(SLOTS[i]))}</option>`).join("");
@@ -3053,11 +3056,84 @@ document.addEventListener("change", e => {
   renderGames();
 });
 
+
+/* ---------------------------- NBA strong unders ---------------------------- */
+// A pick is listed only when BOTH rules pass:
+//   A. the player-prop simulation gives the under at least a 70% chance (pushes do not count as an under), and
+//   B. the player's last 10 games include at least 8 that finished under the same line (needs a full 10 games).
+// Players listed Out, Doubtful or Questionable are left off. The 70% is this page's own simulation and has not been checked against
+// results, so it is an estimate, not a measured hit rate. Lines come from you or from an odds key; nothing is invented.
+const UNDER_P = 0.70, UNDER_HITS = 8, UNDER_GAMES = 10;
+function underCheck(x){
+  const r = x.r, ev = x.ev, line = x.e && x.e.line;
+  const out = {line, n: r.n, under: null, pU: null, a: false, b: false, health: true, reason: ""};
+  if(line == null || !ev) return Object.assign(out, {reason: "no line"});
+  out.pU = ev.pr.under;
+  out.under = r.last.filter(v => v < line).length;
+  out.a = out.pU >= UNDER_P;
+  out.b = r.n >= UNDER_GAMES && out.under >= UNDER_HITS;
+  if(/^out|injured reserve|^ir$|doubtful|questionable/i.test(r.status || "")){ out.health = false; out.reason = "listed " + r.status; }
+  else if(r.n < UNDER_GAMES) out.reason = `only ${r.n} games in the log`;
+  return out;
+}
+function underWhy(x, c){
+  const r = x.r, g = r.game, line = c.line, dd = r.mk.integer ? 1 : 0, L = [];
+  const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  const last10 = r.last, last5 = last10.slice(-5), last3 = last10.slice(-3);
+  L.push(`<b>Line and projection:</b> line ${line}, projection ${f1p(r.proj, dd)}, fair line ${(Math.round(r.median * 2) / 2).toFixed(1)}. The simulation gives the under ${Math.round(c.pU * 100)}% (over ${Math.round(x.ev.pr.over * 100)}%${x.ev.pr.push ? `, push ${Math.round(x.ev.pr.push * 100)}%` : ""}).`);
+  L.push(`<b>Last ${r.n} games:</b> ${last10.map(v => `<span class="${v < line ? "uh" : "uo"}">${v.toFixed(0)}</span>`).join(" ")} &middot; under in <b>${c.under} of ${r.n}</b>, last 5: ${last5.filter(v => v < line).length} of ${last5.length}.`);
+  const a3 = avg(last3), a10 = avg(last10);
+  if(a3 != null && a10 != null) L.push(`<b>Recent form:</b> last 3 average ${a3.toFixed(1)} against ${a10.toFixed(1)} over ${r.n}${a3 < a10 * 0.92 ? " (cooling off, supports the under)" : a3 > a10 * 1.08 ? " (heating up, a risk to the under)" : " (steady)"}.`);
+  L.push(`<b>Consistency:</b> middle half of simulated outcomes runs ${f1p(r.q25, dd)} to ${f1p(r.q75, dd)}; game-to-game spread is ${(r.cvSample * 100).toFixed(0)}% of the average${r.cvSample > 0.35 ? " (volatile, one big game can beat the line)" : ""}.`);
+  if(r.projMin != null) L.push(`<b>Minutes:</b> projected ${r.projMin.toFixed(0)} minutes from recent games${r.notes.some(n => /blowout/.test(n)) ? "; a lopsided game risk trims it, which helps the under" : ""}. Minutes restrictions are not in the feed, so check the news.`);
+  const pf = profiles(), opp = r.opp, oppSide = r.side === "home" ? "away" : "home", oppT = g[oppSide];
+  const dr = pf.ranks.def[opp], nAllow = pf.ranks.size;
+  L.push(`<b>Opponent:</b> ${esc(opp)} ${dr ? `rank #${dr} of ${nAllow} in points allowed` : "defense rank not available yet"}; the model expects ${esc(r.team)} to score ${(r.side === "home" ? g.m.ph : g.m.pa).toFixed(1)}${r.notes.find(n => /scoring/.test(n)) ? " (" + esc(r.notes.find(n => /scoring/.test(n))) + ")" : ""}. Game total: model ${g.m.total.toFixed(1)}${g.market && g.market.total != null ? `, market ${g.market.total.toFixed(1)}` : ""}.`);
+  const mates = (INJ[teamOf(g, r.side).name] || []).filter(i => /^out|injured reserve|^ir$|doubtful|questionable/i.test(i.status || "") && i.name !== r.name).slice(0, 4);
+  L.push(`<b>Injuries and lineup:</b> ${esc(r.name)} ${r.status ? "is listed " + esc(r.status) : "is not on the injury list"}. ${mates.length ? "Teammates listed: " + mates.map(i => esc(i.name) + " (" + esc(i.status) + ")").join(", ") + ". Missing teammates usually raise a player's shots, which works against an under." : INJ_OK ? "No teammates are listed out." : "No injury feed is available, so lineup changes are not checked."}`);
+  L.push(`<b>Matchup history:</b> head-to-head player logs are not in the free feed, so this is not used.`);
+  const under = x.e.under != null ? `${fmtML(x.e.under)}` : "no price entered";
+  L.push(`<b>Price:</b> under ${under}${x.ev.side === "UNDER" ? ` &middot; model edge ${(x.ev.edge * 100 >= 0 ? "+" : "") + (x.ev.edge * 100).toFixed(1)} points` : ""}. Line from ${esc(x.e.source)}.`);
+  return L.map(s => `<p>${s}</p>`).join("");
+}
+function renderUndersBoard(){
+  const el = document.getElementById("games"), games = slateGames(), loaded = games.filter(g => PROPDATA[g.id]).length;
+  const all = evaluated(boardRows()), lined = all.filter(x => x.ev);
+  const checked = lined.map(x => ({x, c: underCheck(x)}));
+  const hits = checked.filter(o => o.c.a && o.c.b && o.c.health).sort((a, b) => b.c.pU - a.c.pU || b.c.under - a.c.under);
+  const nA = checked.filter(o => o.c.a).length, nB = checked.filter(o => o.c.b).length;
+  const candidates = all.filter(x => !x.ev && !x.r.out && !x.r.nodata && x.r.mk && x.r.game);
+  const card = o => `<article class="card pbcard"><div class="card-head"><span><b>${esc(o.x.r.game.away.code)} at ${esc(o.x.r.game.home.code)}</b></span><span>${esc(timeStr(o.x.r.game.date))}</span></div>
+    <div class="matchup"><div class="uhead"><b>${esc(o.x.r.name)}</b> <small>${esc(o.x.r.pos)} &middot; ${esc(o.x.r.team)} vs ${esc(o.x.r.opp)}</small><div class="upick"><span class="rate hi">UNDER ${o.c.line}</span> <span class="cf">${esc(o.x.r.mk.label)}</span> <span class="cf">${Math.round(o.c.pU * 100)}% model</span> <span class="cf">${o.c.under}/${o.c.n} hit</span></div></div>${underWhy(o.x, o.c)}</div></article>`;
+  let body = "";
+  if(!loaded) body = `<p class="empty">No player data loaded yet. Tap "Load props".</p>`;
+  else if(!lined.length) body = `<p class="empty">NO PICKS yet: no lines are in. Add an odds key and tap "Get odds", or type a line on a player below and tap "Update list".</p>`;
+  else if(!hits.length) body = `<p class="empty">NO PICKS MEET BOTH RULES right now. Of ${lined.length} props with a line, ${nA} pass the 70% rule and ${nB} pass the 8-of-10 rule, and none pass both. Not forcing a pick is the intended result.</p>`;
+  else body = hits.map(card).join("");
+  const near = checked.filter(o => o.c.health && (o.c.a !== o.c.b) && (o.c.pU >= 0.6 || o.c.under >= 7)).sort((a, b) => b.c.pU - a.c.pU).slice(0, 8);
+  const nearHtml = near.length ? `<h3 class="subh">Close but not listed <small>pass one rule only</small></h3><div class="tablewrap" style="padding:0"><table style="min-width:520px"><thead><tr><th>Player</th><th>Prop</th><th>Line</th><th>Model under</th><th>Under last ${UNDER_GAMES}</th><th>Missing</th></tr></thead><tbody>${near.map(o => `<tr><td>${esc(o.x.r.name)} <small>${esc(o.x.r.team)}</small></td><td>${esc(o.x.r.mk.label)}</td><td>${o.c.line}</td><td>${Math.round(o.c.pU * 100)}%</td><td>${o.c.under}/${o.c.n}</td><td>${!o.c.a ? "model under under 70%" : o.c.n < UNDER_GAMES ? "fewer than 10 games" : "under 8 of 10"}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const enter = candidates.length ? `<details class="moreflt" style="margin-top:14px"><summary>Enter lines (${candidates.length} props with no line)</summary><div class="moreflt-body" style="display:block">${candidates.slice(0, 40).map(x => propRowHtml(x.r)).join("")}<p class="note">Type the sportsbook line, then tap Update list.</p></div></details>` : "";
+  el.innerHTML = `<section class="day"><h3>NBA strong unders <small>${hits.length} meet both rules</small></h3>
+    <div class="pbbar"><button class="btn" id="pbload" type="button">Load props (${games.length} games)</button><button class="btn" id="pbodds" type="button">Get odds</button><button class="btn" id="ubupd" type="button">Update list</button><button class="btn" id="ubcopy" type="button">Copy list</button></div>
+    <p class="note" id="pbmsg">${esc(PB.msg || `${loaded} of ${games.length} games loaded.`)}</p>
+    <p class="note" style="margin-top:8px">A pick is listed only if <b>both</b> are true: the simulation gives the under <b>${Math.round(UNDER_P * 100)}%+</b>, and the player finished under the line in <b>${UNDER_HITS} of the last ${UNDER_GAMES}</b> games. Players listed Out, Doubtful or Questionable are left off. The ${Math.round(UNDER_P * 100)}% is this site's own simulation and has not been checked against results, so treat it as an estimate, not a promise. Covers each team's leading scorer, rebounder and assister, plus points+rebounds+assists for the scoring leader.</p>
+    ${body}${nearHtml}${enter}</section>`;
+}
+function undersReport(){
+  const hits = evaluated(boardRows()).filter(x => x.ev).map(x => ({x, c: underCheck(x)})).filter(o => o.c.a && o.c.b && o.c.health).sort((a, b) => b.c.pU - a.c.pU);
+  return "NBA strong unders (model under 70%+ AND under in 8+ of last 10; estimates, not guarantees)\n" + (hits.length ? hits.map((o, i) => `${i + 1}. ${o.x.r.name} (${o.x.r.team} vs ${o.x.r.opp}) ${o.x.r.mk.label} UNDER ${o.c.line} | model ${Math.round(o.c.pU * 100)}% | ${o.c.under}/${o.c.n} under`).join("\n") : "NO PICKS MEET BOTH RULES");
+}
+document.addEventListener("click", e => {
+  const id = e.target && e.target.id;
+  if(id === "ubupd") renderGames();
+  else if(id === "ubcopy") (navigator.clipboard ? navigator.clipboard.writeText(undersReport()) : Promise.reject()).then(() => toast("Copied list"), () => toast("Copy isn't available in this browser"));
+});
+
 /* ---------------------------- views ---------------------------- */
 let view = "games";   // "games" | "props" | "results"
 const PB = {side: "ALL", market: "ALL", tier: "ALL", minP: 0, minEdge: 0, minConf: 0, minEv: 0, sort: "ev", msg: ""};
 function renderViewTabs(){
-  const tabs = [["games", "Games"]].concat(PROP_SETS[LG.id] ? [["props", "Player props"]] : []).concat(LG.totals ? [["totals", "Over/Under"]] : []).concat([["results", "Results"]]);
+  const tabs = [["games", "Games"]].concat(PROP_SETS[LG.id] ? [["props", "Player props"]] : []).concat(LG.id === "nba" ? [["unders", "Strong unders"]] : []).concat(LG.totals ? [["totals", "Over/Under"]] : []).concat([["results", "Results"]]);
   document.getElementById("viewTabs").innerHTML = tabs.map(t => `<button type="button" data-v="${t[0]}" aria-pressed="${view === t[0]}">${t[1]}</button>`).join("");
 }
 function applyView(){
@@ -3068,7 +3144,7 @@ function applyView(){
   document.getElementById("controls").style.display = r ? "none" : "";
 }
 function setView(v){
-  view = ((v === "props" && !PROP_SETS[LG.id]) || (v === "totals" && !LG.totals)) ? "games" : v;
+  view = ((v === "props" && !PROP_SETS[LG.id]) || (v === "totals" && !LG.totals) || (v === "unders" && LG.id !== "nba")) ? "games" : v;
   renderViewTabs(); applyView();
   if(SLOTS.length) renderGames();
 }
