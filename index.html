@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html{background:#082015;scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F3F6F0;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh;
-  background-color:#0C3022;
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh;
+  background-color:var(--bg);
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 80px,rgba(0,0,0,.07) 80px,rgba(0,0,0,.07) 160px)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 90% 45% at 50% -5%,rgba(255,250,205,.17),transparent 70%),radial-gradient(ellipse 120% 60% at 50% 125%,rgba(0,0,0,.5),transparent 70%)}
@@ -24,94 +24,94 @@ a{color:inherit}
 /* top bar */
 .bar{background:rgba(5,22,15,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:27px;letter-spacing:.02em;color:#fff}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:27px;letter-spacing:.02em;color:var(--text)}
 .brand i{display:inline-block;width:30px;height:18px;border-radius:50%;background:#8A4520;position:relative;transform:rotate(-24deg);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.brand i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:#fff;border-radius:1px}
+.brand i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:var(--s1);border-radius:1px}
 .league-tabs{display:flex;gap:6px}
-.league-tabs a{padding:8px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.02em;color:#BFD6C8;border:1px solid rgba(255,255,255,.2)}
+.league-tabs a{padding:8px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--text2);border:1px solid rgba(255,255,255,.2)}
 .league-tabs a[aria-current="page"]{background:#FFD21F;border-color:#FFD21F;color:#3A2D00}
 
 /* hero */
 .hero{padding:28px 0 4px;position:relative;overflow:hidden}
-.hero h1{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:clamp(76px,21vw,200px);line-height:.78;letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.28)}
+.hero h1{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:clamp(76px,21vw,200px);line-height:.78;letter-spacing:-.02em;text-transform:uppercase;color:var(--text);text-shadow:0 7px 0 rgba(0,0,0,.28)}
 .fdline{height:9px;margin-top:16px;margin-left:calc(50% - 50vw);width:0;background:#FFD21F;box-shadow:0 0 24px rgba(255,210,31,.8);animation:draw 1.1s .2s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes draw{to{width:100vw}}
-.hero-sub{max-width:560px;margin-top:22px;color:#D3E5DA;font-size:18px;line-height:1.45}
+.hero-sub{max-width:560px;margin-top:22px;color:var(--text2);font-size:18px;line-height:1.45}
 .hero-sub span{font-weight:700;color:#FFD21F}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14px;color:#A9C3B3;align-items:center}
-.hero-meta b{color:#fff;font-weight:700}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14px;color:var(--text2);align-items:center}
+.hero-meta b{color:var(--text);font-weight:700}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#59E29A;margin-right:7px}
 .dot.live{background:#FF5C5C;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 
 .topplays{margin-top:38px;padding:4px 0 10px}
-.topplays h2,.intro h2{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:44px;font-weight:800;line-height:1;color:#fff}
-.note{font-size:13px;color:#A9C3B3}
+.topplays h2,.intro h2{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:44px;font-weight:800;line-height:1;color:var(--text)}
+.note{font-size:13px;color:var(--text2)}
 .topplays .note{margin:6px 0 16px}
 .plays{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.play{background:#F8F9F5;color:#14201A;border-radius:3px;border-left:6px solid #FFD21F;padding:14px 16px;display:flex;flex-direction:column;gap:9px;text-decoration:none;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
-.play:hover{background:#FFFFFF}
+.play{background:var(--s2);color:var(--text);border-radius:3px;border-left:6px solid #FFD21F;padding:14px 16px;display:flex;flex-direction:column;gap:9px;text-decoration:none;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
+.play:hover{background:var(--s1)}
 .play .pick{font-weight:700;font-size:18px;line-height:1.25}
-.play .why{font-size:13px;color:#5A6B61}
-.edgebar{height:8px;background:#E1E8DE;border-radius:2px;overflow:hidden}
-.edgebar span{display:block;height:100%;background:#17402F}
-.edgeval{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:#5A6B61}
-.edgeval em{font-style:normal;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:46px;font-weight:900;line-height:.95;color:#17402F}
+.play .why{font-size:13px;color:var(--mut)}
+.edgebar{height:8px;background:var(--s2);border-radius:2px;overflow:hidden}
+.edgebar span{display:block;height:100%;background:var(--s3)}
+.edgeval{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mut)}
+.edgeval em{font-style:normal;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:46px;font-weight:900;line-height:.95;color:var(--brand)}
 
 /* record */
 .record{padding:40px 0 20px}
-.intro p{color:#B7CFC0;max-width:660px;margin-top:8px}
+.intro p{color:var(--text2);max-width:660px;margin-top:8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
-.tile{display:flex;gap:14px;align-items:center;background:#F8F9F5;color:#14201A;border-radius:3px;padding:16px;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
-.tile.main{background:rgba(4,20,13,.62);color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:none}
+.tile{display:flex;gap:14px;align-items:center;background:var(--s2);color:var(--text);border-radius:3px;padding:16px;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
+.tile.main{background:rgba(4,20,13,.62);color:var(--text);border:1px solid rgba(255,255,255,.14);box-shadow:none}
 .tx{min-width:0}
 .tx .k{font-size:14px;font-weight:700}
 .tx .rec{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:32px;line-height:1.05;margin-top:2px}
-.rl{font-size:13px;font-weight:700;color:#17402F;margin-top:1px}
-.meth{padding:0 16px 14px;font-size:13.5px;line-height:1.5;color:#33433A}
+.rl{font-size:13px;font-weight:700;color:var(--brand);margin-top:1px}
+.meth{padding:0 16px 14px;font-size:13.5px;line-height:1.5;color:var(--text2)}
 .meth p{margin-top:8px;max-width:70ch}
-.tile .sub{font-size:12.5px;color:#5A6B61;margin-top:3px;line-height:1.35}
-.tile.main .sub{color:#B7CFC0}
-.pos{color:#1C8C52}.neg{color:#B3262B}
+.tile .sub{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.35}
+.tile.main .sub{color:var(--text2)}
+.pos{color:var(--brand)}.neg{color:var(--loss)}
 .ring{position:relative;flex:none;width:84px;height:84px;border-radius:50%}
-.ringin{position:absolute;left:9px;top:9px;right:9px;bottom:9px;border-radius:50%;background:#F8F9F5;display:grid;place-items:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:21px;color:#14201A}
+.ringin{position:absolute;left:9px;top:9px;right:9px;bottom:9px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:21px;color:var(--text)}
 .ring.main{width:118px;height:118px}
-.ring.main .ringin{left:12px;top:12px;right:12px;bottom:12px;background:#0B2E21;color:#FFD21F;font-size:31px}
-.tick{position:absolute;left:50%;top:0;width:3px;height:50%;margin-left:-1px;transform-origin:50% 100%;background:#14201A}
-details.wk{margin-top:16px;background:#F8F9F5;color:#14201A;border-radius:3px}
+.ring.main .ringin{left:12px;top:12px;right:12px;bottom:12px;background:var(--s1);color:#FFD21F;font-size:31px}
+.tick{position:absolute;left:50%;top:0;width:3px;height:50%;margin-left:-1px;transform-origin:50% 100%;background:var(--s3)}
+details.wk{margin-top:16px;background:var(--s2);color:var(--text);border-radius:3px}
 details.wk summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:15px}
-details.wk .note{color:#5A6B61}
+details.wk .note{color:var(--mut)}
 .tablewrap{overflow-x:auto;padding:0 16px 14px}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-th,td{padding:8px 10px;text-align:right;border-top:1px solid #D9E0D6;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-th{font-size:12px;color:#5A6B61;font-weight:600;border-top:0}
-tr.total td{font-weight:700;background:#EDF1E9}
+th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}
+tr.total td{font-weight:700;background:var(--s2)}
 
 /* controls */
 .controls{position:sticky;top:0;z-index:5;background:rgba(6,26,18,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:12px 0}
 .controls .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button,.btn{font:inherit;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#EAF2EC;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button,.btn{font:inherit;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--text);padding:7px 14px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#FFD21F;border-color:#FFD21F;color:#3A2D00}
 .seg button .n{opacity:.7;font-weight:500;margin-left:5px}
 .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.right label{font-size:13px;color:#B7CFC0;display:flex;align-items:center;gap:6px}
-select,.sx{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #CBD6CD;border-radius:8px;background:#F3F6F0;color:#14201A}
+.right label{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px}
+select,.sx{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--s2);color:var(--text)}
 .sx{width:140px}
 
 /* games */
 main{padding:30px 0 20px}
 .day{margin-top:34px}
-.day h3{display:flex;align-items:baseline;gap:12px;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:32px;font-weight:800;color:#fff;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.28)}
-.day h3 small{font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:500;color:#A9C3B3}
-.card{background:#F8F9F5;color:#14201A;border-radius:3px;margin-top:18px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,0,0,.24);scroll-margin-top:90px}
+.day h3{display:flex;align-items:baseline;gap:12px;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:32px;font-weight:800;color:var(--text);padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.28)}
+.day h3 small{font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--text2)}
+.card{background:var(--s2);color:var(--text);border-radius:3px;margin-top:18px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,0,0,.24);scroll-margin-top:90px}
 .card:target,.card.flash{outline:3px solid #FFD21F}
-.card .note{color:#5A6B61}
-.card-head{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;background:#06190F;border-bottom:3px solid #FFD21F;font-size:13px;color:#A9C3B3;align-items:center}
-.card-head b{color:#fff;font-weight:700}
-.status{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff}
-.status.live{color:#FF7A7A}
+.card .note{color:var(--mut)}
+.card-head{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--bg);border-bottom:3px solid #FFD21F;font-size:13px;color:var(--text2);align-items:center}
+.card-head b{color:var(--text);font-weight:700}
+.status{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text)}
+.status.live{color:var(--loss)}
 .field{display:flex;height:60px;background:#1D6B42;overflow:hidden}
 .ez{flex:none;width:15%;display:grid;place-items:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:24px;letter-spacing:.05em}
 .turf{position:relative;flex:1;min-width:0;background-color:#1D6B42;
@@ -120,94 +120,94 @@ main{padding:30px 0 20px}
 .fdl{position:absolute;top:-3px;bottom:-3px;width:5px;margin-left:-2px;background:#FFD21F;box-shadow:0 0 14px rgba(255,210,31,.9);z-index:2}
 .fdl b{position:absolute;top:8px;font-size:12px;font-weight:800;background:#FFD21F;color:#3A2D00;padding:1px 7px;border-radius:2px;white-space:nowrap}
 .fdl.r b{left:9px}.fdl.l b{right:9px}
-.mkt{position:absolute;top:60%;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:3px solid #082015;z-index:1}
-.flegend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:7px 18px;font-size:12.5px;color:#5A6B61;border-bottom:1px solid #D9E0D6}
-.flegend b{color:#14201A}
+.mkt{position:absolute;top:60%;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--s1);border:3px solid #082015;z-index:1}
+.flegend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:7px 18px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.flegend b{color:var(--text)}
 .card-body{display:grid;grid-template-columns:1.25fr 1fr}
 .matchup{padding:6px 18px 12px}
 .team{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0 10px 12px;border-left:6px solid #888}
-.team + .team{border-top:1px dashed #D0D8CE}
+.team + .team{border-top:1px dashed var(--line)}
 .chip{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:17px;letter-spacing:.5px}
 .tname{font-weight:700;line-height:1.25}
-.trec{font-size:13px;color:#5A6B61}
+.trec{font-size:13px;color:var(--mut)}
 .scores{display:flex;gap:16px;text-align:right}
 .sc{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:40px;line-height:1;min-width:52px}
-.sc span{display:block;font-family:'Inter',system-ui,sans-serif;font-size:11px;font-weight:600;color:#5A6B61;margin-bottom:3px}
-.sc.proj{color:#7A8A80}
-.team.win .sc.proj{color:#14201A}
-.side{padding:14px 18px;border-left:1px solid #D9E0D6;display:flex;flex-direction:column;gap:14px}
-.pickbox{background:#06190F;color:#fff;border-radius:3px;padding:12px 14px;display:grid;gap:10px;border-left:5px solid #FFD21F}
-.pickbox .l{font-size:12px;color:#A9C3B3}
+.sc span{display:block;font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}
+.sc.proj{color:var(--mut)}
+.team.win .sc.proj{color:var(--text)}
+.side{padding:14px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.pickbox{background:var(--bg);color:var(--text);border-radius:3px;padding:12px 14px;display:grid;gap:10px;border-left:5px solid #FFD21F}
+.pickbox .l{font-size:12px;color:var(--text2)}
 .pickbox .v{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:29px;font-weight:800;line-height:1.05}
 .pickbox .v.flag{color:#FFD21F}
 .pickbox .v.small{font-size:23px}
-.pickbox .sub{font-size:12.5px;color:#C6DACE}
-.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:4px;font-family:'Inter',system-ui,sans-serif}
-.pill.W{background:#DDF3E5;color:#146B3E}
-.pill.L{background:#FBE0E0;color:#A32A2A}
-.pill.P{background:#E6E9E6;color:#5A6B61}
-.oddsbar{margin:0 16px 12px;border:1px solid #DCE5DF;border-radius:12px;background:#F6F9F7;padding:10px 12px}
-.oddsbar .oh{display:flex;justify-content:space-between;font-size:11px;color:#5A6B61;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.pickbox .sub{font-size:12.5px;color:var(--text2)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:4px;font-family:'Inter',system-ui,sans-serif}
+.pill.W{background:rgba(52,216,137,.15);color:var(--brand)}
+.pill.L{background:rgba(255,122,122,.15);color:var(--loss)}
+.pill.P{background:var(--s2);color:var(--mut)}
+.oddsbar{margin:0 16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2);padding:10px 12px}
+.oddsbar .oh{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .oddsgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 10px;font-size:13px;align-items:center}
-.oddsgrid .oc{font-weight:700;color:#14201A;text-align:center;background:#fff;border:1px solid #DCE5DF;border-radius:8px;padding:5px 4px;font-variant-numeric:tabular-nums}
-.oddsgrid .ot{font-weight:700;color:#14201A}.oddsgrid .oc small{display:block;font-weight:500;color:#5A6B61;font-size:11px}
-.oddsgrid .ocol{font-size:11px;color:#5A6B61;text-align:center;text-transform:uppercase;letter-spacing:.05em}
-.oddsbar .on{font-size:11px;color:#5A6B61;margin-top:6px}
+.oddsgrid .oc{font-weight:700;color:var(--text);text-align:center;background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:5px 4px;font-variant-numeric:tabular-nums}
+.oddsgrid .ot{font-weight:700;color:var(--text)}.oddsgrid .oc small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.oddsgrid .ocol{font-size:12px;color:var(--mut);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.oddsbar .on{font-size:12px;color:var(--mut);margin-top:6px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.nums div{font-size:12px;color:#5A6B61}
-.nums b{display:block;font-size:16px;color:#14201A;font-weight:700}
-.nums b.hi{color:#17402F}
-.meter .t{font-size:12px;color:#5A6B61;display:flex;justify-content:space-between;margin-bottom:6px}
-.track{position:relative;height:26px;border-radius:3px;background:repeating-linear-gradient(90deg,#D5DDD3 0,#D5DDD3 1px,transparent 1px,transparent 5.5555%),#EEF2EB;border:1px solid #D0D8CE}
-.zero{position:absolute;top:0;bottom:0;width:2px;background:#14201A;opacity:.35}
+.nums div{font-size:12px;color:var(--mut)}
+.nums b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.nums b.hi{color:var(--brand)}
+.meter .t{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
+.track{position:relative;height:26px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--s2) 0,var(--s2) 1px,transparent 1px,transparent 5.5555%),var(--s2);border:1px solid var(--line)}
+.zero{position:absolute;top:0;bottom:0;width:2px;background:var(--s3);opacity:.35}
 .mk{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
-.mk.market{background:#fff;border:3px solid #14201A}
+.mk.market{background:var(--s1);border:3px solid #14201A}
 .mk.model{background:#FFD21F;border:2px solid #3A2D00}
 .link{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:#3A2D00;opacity:.5}
-.legend{display:flex;gap:14px;font-size:12px;color:#5A6B61;margin-top:6px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.legend .a{background:#fff;border:2px solid #14201A}
+.legend .a{background:var(--s1);border:2px solid #14201A}
 .legend .b{background:#FFD21F;border:1.5px solid #3A2D00}
-.empty{padding:36px 0;color:#B7CFC0}
-.error{background:#FBE0E0;color:#5E1818;border-radius:3px;padding:16px 18px;margin-top:20px}
-.error button{margin-top:10px;color:#14201A;background:#fff;border-color:#D6B4B4}
-details.why{border-top:1px solid #D9E0D6;padding-top:10px}
+.empty{padding:36px 0;color:var(--text2)}
+.error{background:rgba(255,122,122,.15);color:var(--loss);border-radius:3px;padding:16px 18px;margin-top:20px}
+.error button{margin-top:10px;color:var(--text);background:var(--s1);border-color:var(--line)}
+details.why{border-top:1px solid var(--line);padding-top:10px}
 details.why summary{cursor:pointer;font-weight:700;font-size:14px}
 details.why .note{margin:8px 0}
-.frow{display:grid;grid-template-columns:96px 38px 44px 1fr;gap:8px;font-size:13px;padding:5px 0;border-top:1px dashed #D0D8CE}
-.frow .fl{font-weight:700}.frow .fv{font-weight:800;text-align:right}.frow .fn{color:#5A6B61}
-details.props{border-top:1px solid #D9E0D6;padding-top:10px}
+.frow{display:grid;grid-template-columns:96px 38px 44px 1fr;gap:8px;font-size:13px;padding:5px 0;border-top:1px dashed var(--line)}
+.frow .fl{font-weight:700}.frow .fv{font-weight:800;text-align:right}.frow .fn{color:var(--mut)}
+details.props{border-top:1px solid var(--line);padding-top:10px}
 details.props summary{cursor:pointer;font-weight:700;font-size:14px}
 details.props .note{margin:8px 0}
 .pteam{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:19px;margin-top:14px}
-.prow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-top:1px dashed #D0D8CE;font-size:13px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-top:1px dashed var(--line);font-size:13px}
 .prow .pleft{display:grid;gap:2px}
 .prow .pleft b{font-size:14px}
 .prow .pright{display:grid;gap:5px;justify-items:end;text-align:right;align-content:start}
-.prow small{color:#5A6B61;font-size:12px}
-.lineinp{width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid #CBD6CD;border-radius:6px;background:#fff;color:#14201A}
+.prow small{color:var(--mut);font-size:12px}
+.lineinp{width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--s1);color:var(--text)}
 .rate{display:inline-block;font-weight:800;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:21px;padding:1px 8px;border-radius:4px;margin-right:4px}
-.rate.hi{background:#DDF3E5;color:#146B3E}.rate.mid{background:#FBF1CC;color:#6B5200}.rate.lo{background:#E6E9E6;color:#5A6B61}
+.rate.hi{background:rgba(52,216,137,.15);color:var(--brand)}.rate.mid{background:rgba(255,210,31,.15);color:#FFD56A}.rate.lo{background:var(--s2);color:var(--mut)}
 .prate{display:grid;gap:2px;justify-items:end}
 .pcalc{display:grid;gap:3px;margin-top:3px}
 .pcalc small{display:block}
 .vline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ovinp,.unin{width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid #CBD6CD;border-radius:6px;background:#fff;color:#14201A}
+.ovinp,.unin{width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--s1);color:var(--text)}
 
-.support{margin:40px 0 8px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;background:#F8F9F5;color:#14201A;border-radius:3px;padding:18px 20px;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
+.support{margin:40px 0 8px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;background:var(--s2);color:var(--text);border-radius:3px;padding:18px 20px;box-shadow:5px 5px 0 rgba(0,0,0,.22)}
 .support strong{display:block;font-size:17px}
-.support span{color:#5A6B61;font-size:14px}
+.support span{color:var(--mut);font-size:14px}
 .btn.primary{background:#FFD21F;border-color:#FFD21F;color:#3A2D00;text-decoration:none;padding:10px 18px}
-footer{margin-top:30px;padding:22px 0 44px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#A9C3B3}
+footer{margin-top:30px;padding:22px 0 44px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:var(--text2)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#14201A;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--s3);color:var(--text);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (max-width:900px){ .tiles{grid-template-columns:1fr 1fr} .tile.main{grid-column:1/-1} }
 @media (max-width:760px){
   .plays{grid-template-columns:1fr}
   .card-body{grid-template-columns:1fr}
-  .side{border-left:0;border-top:1px solid #D9E0D6}
+  .side{border-left:0;border-top:1px solid var(--line)}
   .intro h2,.topplays h2{font-size:34px}
   .league-tabs a{padding:6px 12px}
   .sc{font-size:33px;min-width:44px}
@@ -220,10 +220,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   .fdline{animation:none;width:100vw} .dot.live{animation:none} html{scroll-behavior:auto}
 }
 .rp{font-size:13px;line-height:1.5}
-.rp h4{font-size:13px;font-weight:800;margin:12px 0 2px;color:#17402F}
-.rp p{margin:2px 0;color:#33433A}
-.tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
-.tag.live{background:#DDF3E5;color:#146B3E}.tag.exp{background:#FBF1CC;color:#6B5200}.tag.na{background:#E6E9E6;color:#5A6B61}
+.rp h4{font-size:13px;font-weight:800;margin:12px 0 2px;color:var(--brand)}
+.rp p{margin:2px 0;color:var(--text2)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.live{background:rgba(52,216,137,.15);color:var(--brand)}.tag.exp{background:rgba(255,210,31,.15);color:#FFD56A}.tag.na{background:var(--s2);color:var(--mut)}
 .cmp p{margin-top:10px}
 .cmp table{min-width:700px}
 .seg button .n{margin-left:6px}
@@ -232,73 +232,73 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .viewbar .seg button{font-size:15px;padding:8px 20px}
 .controls{position:static;background:transparent;border:0;padding:16px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}
 details.moreflt{display:inline-block}
-details.moreflt summary{cursor:pointer;font-weight:700;font-size:14px;padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.08);color:#EAF2EC;list-style:none}
+details.moreflt summary{cursor:pointer;font-weight:700;font-size:14px;padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.08);color:var(--text);list-style:none}
 details.moreflt summary::-webkit-details-marker{display:none}
 .moreflt-body{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;padding:10px;background:rgba(0,0,0,.28);border-radius:8px}
 .plays{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
 .play{padding:10px 14px;gap:2px}
 .play .pick{font-size:16px}
 #picksStrip .note{margin:16px 0 0}
-.cdetails{border-top:1px solid #D9E0D6;padding:2px 18px 10px}
+.cdetails{border-top:1px solid var(--line);padding:2px 18px 10px}
 .cdetails details.why{border-top:0;padding-top:8px}
 .flegend{justify-content:flex-start;gap:4px 18px}
 main{padding-top:6px}
 #resultsView{padding-top:22px}
 .pbbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .pbcard .matchup{padding:8px 18px 14px}
-.subh{margin-top:26px;font-size:22px;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;color:#fff}
-.subh small{font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:500;color:#A9C3B3;margin-left:8px}
+.subh{margin-top:26px;font-size:22px;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;color:var(--text)}
+.subh small{font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--text2);margin-left:8px}
 details.pmore{margin-top:2px}
-details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
+details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--brand)}
 
-/* ===== modern theme (build 30) ===== */
-:root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
+/* ===== modern theme (build 31) ===== */
+:root{--bg:#090E0B;--s1:#111915;--s2:#17221C;--s3:#1F2D26;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.2);--text:#F2F6F3;--text2:#C4D2CA;--mut:#A1B4A9;--ink:#F2F6F3;--card:#111915;--brand:#34D889;--brand-d:#7EEBB3;--gold:#FFD21F;--win:#3DDC97;--loss:#FF8080;--push:#A1B4A9;--live:#FF5C5C;--r:16px;color-scheme:dark}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
 body::before{display:none}
 .wrap{max-width:1040px;padding:0 18px}
-.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(9,14,11,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
 .bar .wrap{height:60px}
 .brand{color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.03em}
 .brand i{width:26px;height:26px;border-radius:8px;background:var(--brand);transform:none;box-shadow:none}
 .brand i::after{left:6px;right:6px;top:50%;height:2px;background:var(--gold)}
-.league-tabs{gap:2px;background:#EAEFEC;padding:3px;border-radius:999px}
+.league-tabs{gap:2px;background:var(--s2);padding:3px;border-radius:999px}
 .league-tabs a{padding:7px 18px;border:0;color:var(--mut);font-size:14px;font-weight:700}
-.league-tabs a[aria-current="page"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,21,.15)}
+.league-tabs a[aria-current="page"]{background:var(--s1);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .hero{padding:34px 0 6px}
 .hero h1{font-size:clamp(34px,6.5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:800;text-transform:none;color:var(--ink);text-shadow:none}
 .fdline{width:56px!important;height:4px;margin:14px 0 0;background:var(--gold);box-shadow:none;border-radius:4px;animation:none}
 .hero-sub{color:var(--mut)}
 .hero-meta{color:var(--mut);margin-top:14px}
 .hero-meta b{color:var(--ink)}
-.viewbar{top:60px;z-index:15;background:rgba(244,246,245,.88);border:0;padding:12px 0 4px}
+.viewbar{top:60px;z-index:15;background:rgba(9,14,11,.9);border:0;padding:12px 0 4px}
 .seg{gap:6px}
-.seg button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;font-weight:600;box-shadow:0 1px 2px rgba(15,27,21,.05)}
-.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg button,.btn{border:1px solid var(--line);background:var(--s1);color:var(--ink);border-radius:999px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.45)}
+.seg button[aria-pressed="true"]{background:var(--s3);border-color:var(--line2);color:var(--text)}
 .viewbar .seg button{padding:9px 22px}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--text)}
 .controls{padding:14px 0 0}
 .right label{color:var(--mut)}
-select,.sx{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:9px 12px}
-details.moreflt summary{border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,27,21,.05)}
-.moreflt-body{background:#fff;border:1px solid var(--line);border-radius:12px}
+select,.sx{border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink);padding:9px 12px}
+details.moreflt summary{border:1px solid var(--line);background:var(--s1);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+.moreflt-body{background:var(--s1);border:1px solid var(--line);border-radius:12px}
 .note{color:var(--mut)}
 .topplays h2,.intro h2{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .intro p,.empty,.subh small,.day h3 small{color:var(--mut)}
 .subh{color:var(--ink);font-size:18px;font-weight:800}
 .day h3{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--ink);border-bottom:0;padding-bottom:0}
 .day{margin-top:30px}
-.play,.tile,.card,details.wk,.support,.error{border-radius:var(--r);box-shadow:0 1px 2px rgba(15,27,21,.05),0 8px 24px rgba(15,27,21,.06);border:1px solid var(--line)}
+.play,.tile,.card,details.wk,.support,.error{border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.45);border:1px solid var(--line)}
 .play{border-left:1px solid var(--line);border-top:4px solid var(--gold)}
-.tile.main{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tile.main .sub{color:#B9C9BF}
-.ring.main .ringin{background:var(--ink)}
+.tile.main{background:var(--s3);color:var(--text);border-color:var(--line2)}
+.tile.main .sub{color:var(--text2)}
+.ring.main .ringin{background:var(--s3)}
 .card{margin-top:16px}
-.card-head{background:#fff;color:var(--mut);border-bottom:1px solid var(--line);padding:12px 18px}
+.card-head{background:var(--s1);color:var(--mut);border-bottom:1px solid var(--line);padding:12px 18px}
 .card-head b,.status{color:var(--ink)}
 .field{margin:0 14px;border-radius:12px;height:54px;margin-top:14px}
 .flegend{padding:8px 18px 10px;border-bottom:0}
-.pickbox{background:var(--ink);border-radius:14px;border-left:0;border-top:3px solid var(--gold)}
+.pickbox{background:var(--s3);border-radius:14px;border-left:0;border-top:3px solid var(--gold)}
 .pickbox .v.flag{color:var(--gold)}
 .side{border-left:1px solid var(--line)}
 .team{border-left-width:4px;border-radius:2px}
@@ -307,9 +307,9 @@ details.moreflt summary{border:1px solid var(--line);background:#fff;color:var(-
 .pill,.tag,.rate{border-radius:999px}
 .edgebar{border-radius:999px}.edgebar span{background:var(--brand)}
 .edgeval em{color:var(--brand-d)}
-.support{background:#fff}
+.support{background:var(--s1)}
 footer{color:var(--mut);border-top:1px solid var(--line)}
-.toast{background:var(--ink)}
+.toast{background:var(--s3)}
 @media (max-width:760px){
   .side{border-left:0;border-top:1px solid var(--line)}
   .bar .wrap{height:56px}.viewbar{top:56px}
@@ -317,18 +317,18 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 30) ===== */
+/* ===== search and list layout (build 31) ===== */
 .viewbar{position:static;padding:10px 0 0}
-.controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.controls{position:sticky;top:60px;z-index:15;background:rgba(9,14,11,.9);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
 .srow{display:flex;gap:10px;align-items:center;min-width:0}
 html,body{overflow-x:hidden}
 .fbar,.wrap{max-width:100%;box-sizing:border-box}
 .sbox{position:relative;flex:1;min-width:0}
-.sbox .sx{width:100%;box-sizing:border-box;font-size:16px;padding:12px 38px 12px 40px;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,21,.05)}
+.sbox .sx{width:100%;box-sizing:border-box;font-size:16px;padding:12px 38px 12px 40px;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.45)}
 .sbox .sx:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
 .sico{position:absolute;left:14px;top:50%;transform:translateY(-52%) scaleX(-1);font-size:18px;color:var(--mut);pointer-events:none}
-.sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#EAEFEC;color:var(--mut);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:12px}
+.sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--s2);color:var(--mut);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:12px}
 .slate{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .slate select{font-size:14px;text-transform:none;letter-spacing:0;max-width:160px}
 .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -341,32 +341,32 @@ html,body{overflow-x:hidden}
 .fcount{width:100%;font-size:13px;color:var(--mut)}
 .fcount b{color:var(--ink)}
 .fcount button{border:0;background:none;color:var(--brand-d);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 0 0 8px}
-mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
-.crow{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,27,21,.04);overflow:hidden}
-.crow[open]{box-shadow:0 8px 24px rgba(15,27,21,.08)}
+mark.hit{background:rgba(255,210,31,.38);color:inherit;border-radius:3px;padding:0 1px}
+.crow{margin-top:10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.45);overflow:hidden}
+.crow[open]{box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .crow>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
 .crow>summary::-webkit-details-marker{display:none}
 .crow .ct{font-size:12px;color:var(--mut);font-weight:700;line-height:1.25}
-.crow .ct .live{color:#C0262D}
+.crow .ct .live{color:var(--loss)}
 .crow .tm{display:flex;flex-direction:column;gap:5px;min-width:0}
 .crow .tl{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:14px}
-.crow .tl .chip{width:26px;height:26px;font-size:8px;flex:0 0 26px;border-radius:8px}
+.crow .tl .chip{width:26px;height:26px;font-size:12px;flex:0 0 26px;border-radius:8px}
 .crow .tl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow .tl .rc{font-weight:500;color:var(--mut);font-size:12px}
 .crow .tl .sn{margin-left:auto;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
 .crow .tl.win .nm{color:var(--brand-d)}
 .crow .ln{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
 .crow .ln b{color:var(--ink);font-size:13px}
-.abadge{align-self:flex-start;background:#FBE1E1;color:#A4161E;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px}
+.abadge{align-self:flex-start;background:rgba(255,122,122,.15);color:var(--loss);font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px}
 .pk3{display:flex;flex-direction:column;gap:3px;min-width:170px;font-size:12px}
-.pk3 .pr{display:grid;grid-template-columns:62px 1fr auto;gap:6px;align-items:center}
-.pk3 .pl{color:var(--mut);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.pk3 .pr{display:grid;grid-template-columns:82px 1fr auto;gap:6px;align-items:center}
+.pk3 .pl{color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:12px}
 .pk3 .pv{font-weight:700;color:var(--ink);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pk3 .cf{display:inline-block;min-width:40px;text-align:center;padding:1px 7px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
+.pk3 .cf{display:inline-block;min-width:40px;text-align:center;padding:1px 7px;border-radius:999px;background:rgba(52,216,137,.15);color:var(--brand-d);font-weight:800;font-size:12px}
 .pk3 .cf.q{background:var(--gold);color:#3A2D00}
 .crow .pk{text-align:right;font-size:12px;color:var(--mut);min-width:84px}
 .crow .pk b{display:block;color:var(--ink);font-size:13px}
-.crow .pk .cf{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:#E7F3EC;color:var(--brand-d);font-weight:800;font-size:12px}
+.crow .pk .cf{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;background:rgba(52,216,137,.15);color:var(--brand-d);font-weight:800;font-size:12px}
 .crow .pk .cf.q{background:var(--gold);color:#3A2D00}
 .crow .cbody{border-top:1px solid var(--line);background:var(--bg)}
 .crow .cbody .card{margin:0;border:0;box-shadow:none;border-radius:0}
@@ -374,91 +374,140 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .controls{top:56px}
   .slate span{display:none}.slate select{max-width:96px}.crow .tl .rc{display:none}.fright{width:100%}.fbar .chips{width:100%}
   .crow>summary{grid-template-columns:minmax(0,1fr);grid-template-areas:"ct" "tm" "pk" "ln"}
-  .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:#F6F9F7;border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
+  .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:var(--s2);border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
 }
 
-/* ===== matchup breakdown (build 30) ===== */
+/* ===== matchup breakdown (build 31) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
-.pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
+.pkc{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
+.pkc span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
 .pkc b{display:block;font-size:14px;margin:3px 0;color:var(--ink)}
 .pkc em{display:inline-block;font-style:normal;font-weight:800;font-size:18px;color:var(--brand-d)}
-.pkc small{display:block;font-size:11px;color:var(--mut)}
-.cmpgrid{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px 8px;margin:6px 0}
+.pkc small{display:block;font-size:12px;color:var(--mut)}
+.cmpgrid{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px 14px 8px;margin:6px 0}
 .cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .cr:last-child{border-bottom:0}
 .cr.hd{border-bottom:2px solid var(--line)}
 .cv{font-weight:700;font-size:14px;display:flex;flex-direction:column;line-height:1.2}
-.cv small{font-weight:600;font-size:11px;color:var(--mut)}
+.cv small{font-weight:600;font-size:12px;color:var(--mut)}
 .cv.a{align-items:flex-start;text-align:left}.cv.h{align-items:flex-end;text-align:right}
 .cv.win{color:var(--brand-d)}.cv.win small{color:var(--brand-d)}
 .cr.hd .cv{flex-direction:row;align-items:center;gap:8px;font-size:15px}.cr.hd .cv.h{justify-content:flex-end}
-.cr.hd .cv .chip{width:30px;height:30px;font-size:9px;flex:0 0 30px;border-radius:9px}
+.cr.hd .cv .chip{width:30px;height:30px;font-size:12px;flex:0 0 30px;border-radius:9px}
 .cr.hd .cv span{display:flex;flex-direction:column}
-.cm{text-align:center;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-.cb{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#EAEFEC;margin-top:5px;gap:2px}
+.cm{text-align:center;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.cb{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--s2);margin-top:5px;gap:2px}
 .cb i{display:block;min-width:3px}
 .bh{margin:12px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .inj2,.rf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.inc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.inh{font-weight:800;font-size:14px;margin-bottom:6px}.inh small{font-weight:500;color:var(--mut);font-size:11px;margin-left:4px}
+.inc{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.inh{font-weight:800;font-size:14px;margin-bottom:6px}.inh small{font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}
 .inl{list-style:none;margin:0;padding:0;font-size:13px}.inl li{padding:4px 0;border-top:1px solid var(--line)}.inl li:first-child{border-top:0}
 .inl small{color:var(--mut)}
-.ist{display:inline-block;min-width:54px;text-align:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:#EAEFEC;color:var(--mut);margin-right:4px}
-.ist.out{background:#FBE1E1;color:#A4161E}.ist.dbt{background:#FDE9D2;color:#A5510A}.ist.qst{background:#FFF3C4;color:#7A5B00}.ist.dtd{background:#E8F0FB;color:#1F4E8C}
+.ist{display:inline-block;min-width:54px;text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:var(--s2);color:var(--mut);margin-right:4px}
+.ist.out{background:rgba(255,122,122,.15);color:var(--loss)}.ist.dbt{background:rgba(255,150,60,.17);color:#FFB066}.ist.qst{background:rgba(255,210,31,.15);color:#FFD56A}.ist.dtd{background:rgba(100,160,255,.17);color:#8FB8FF}
 @media (max-width:640px){.inj2,.rf{grid-template-columns:1fr}.pkc b{font-size:13px}.cv{font-size:13px}.cr{gap:6px}.cmpgrid{padding:4px 10px 8px}}
 .uhead{margin-bottom:6px}.upick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .pbcard .matchup p{margin:6px 0;font-size:13px;line-height:1.45}
-.uh{color:var(--brand-d);font-weight:800}.uo{color:#A4161E;font-weight:800}
+.uh{color:var(--brand-d);font-weight:800}.uo{color:var(--loss);font-weight:800}
 
 /* basketball court for NBA */
 .field.court{background:#B8742F}
 .field.court .ez{width:13%}
 .field.court .turf{background-color:#D79A4E;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0,rgba(0,0,0,.045) 14px,transparent 14px,transparent 28px)}
 .field.court .turf::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
-  background:
-   linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,
-   radial-gradient(circle at 50% 50%,transparent 0,transparent 15px,#fff 15px,#fff 17px,transparent 17px) 50% 50%/100% 100% no-repeat,
-   linear-gradient(90deg,#fff 2px,transparent 2px) 0 22%/22% 2px no-repeat,
-   linear-gradient(90deg,#fff 2px,transparent 2px) 0 78%/22% 2px no-repeat}
-.field.court .turf::after{content:"";position:absolute;top:22%;bottom:22%;left:0;width:20%;border:2px solid #fff;border-left:0;box-shadow:calc(var(--w,0px)) 0 0 transparent;pointer-events:none}
-.field.court .fdl{background:#0F1B15;box-shadow:0 0 12px rgba(0,0,0,.45)}
-.field.court .fdl b{background:#0F1B15;color:#fff}
+  background:linear-gradient(var(--s1),var(--s1)) 50% 0/2px 100% no-repeat,
+   radial-gradient(circle at 50% 50%,transparent 0,transparent 15px,var(--s1) 15px,var(--s1) 17px,transparent 17px) 50% 50%/100% 100% no-repeat,
+   linear-gradient(90deg,var(--s1) 2px,transparent 2px) 0 22%/22% 2px no-repeat,
+   linear-gradient(90deg,var(--s1) 2px,transparent 2px) 0 78%/22% 2px no-repeat}
+.field.court .turf::after{content:"";position:absolute;top:22%;bottom:22%;left:0;width:20%;border:2px solid var(--line);border-left:0;box-shadow:calc(var(--w,0px)) 0 0 transparent;pointer-events:none}
+.field.court .fdl{background:var(--s3);box-shadow:0 0 12px rgba(0,0,0,.45)}
+.field.court .fdl b{background:var(--s3);color:var(--text)}
 .field.court .mkt{border-color:#0F1B15}
 
 .tcard .tbody{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:14px 18px}
 .tnums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tnums div{font-size:12px;color:#5A6B61}
-.tnums b{display:block;font-size:22px;color:#14201A;font-weight:800;letter-spacing:-.02em}
+.tnums div{font-size:12px;color:var(--mut)}
+.tnums b{display:block;font-size:22px;color:var(--text);font-weight:800;letter-spacing:-.02em}
 .tnums b.hi{color:var(--brand-d)}
-.tpick{background:var(--ink);color:#fff;border-radius:14px;border-top:3px solid var(--gold);padding:12px 14px;display:grid;gap:4px;align-content:center}
-.tpick .l{font-size:12px;color:#A9C3B3}.tpick .v{font-size:22px;font-weight:800;line-height:1.1}.tpick .v.flag{color:var(--gold)}.tpick .v.small{font-size:17px}.tpick .sub{font-size:12.5px;color:#C6DACE}
+.tpick{background:var(--s3);color:var(--text);border-radius:14px;border-top:3px solid var(--gold);padding:12px 14px;display:grid;gap:4px;align-content:center}
+.tpick .l{font-size:12px;color:var(--text2)}.tpick .v{font-size:22px;font-weight:800;line-height:1.1}.tpick .v.flag{color:var(--gold)}.tpick .v.small{font-size:17px}.tpick .sub{font-size:12.5px;color:var(--text2)}
 .tcard details.tdet{padding:0 18px 12px;border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:760px){.tcard .tbody{grid-template-columns:1fr}}
 
 .chip{position:relative;overflow:hidden}
-.chip img.logo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;border-radius:inherit}
+.chip img.logo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;padding:4px;background:var(--s1);border-radius:inherit}
 .ez img.ezlogo{width:80%;max-width:44px;max-height:44px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 
-.est{font-size:12px;color:#C6DACE;line-height:1.4;margin-top:2px}.est b{color:#fff;font-size:14px}.est span{opacity:.85}
-.logb{margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6E9E6;color:#5A6B61}.logb.ok{background:#DDF3E5;color:#146B3E}
-.rg{margin-top:26px}.rg .wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut);line-height:1.5}.rg b{color:var(--ink)}
+.est{font-size:12px;color:var(--text2);line-height:1.4;margin-top:2px}.est b{color:var(--text);font-size:14px}.est span{opacity:.85}
+.logb{margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--s2);color:var(--mut)}.logb.ok{background:rgba(52,216,137,.15);color:var(--brand)}
+.rg{margin-top:26px}.rg .wrap{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut);line-height:1.5}.rg b{color:var(--ink)}
 
-.bd h4{font-size:14px;font-weight:800;margin:16px 0 4px;color:var(--brand-d);letter-spacing:-.01em}.bd p{margin:5px 0;font-size:13.5px;line-height:1.55;color:#24342B}
-.bd ul.rl{margin:4px 0 4px 18px;padding:0}.bd ul.rl li{margin:3px 0;font-size:13.5px;color:#24342B}.bd table{font-size:13px}.bd td,.bd th{white-space:normal}
+.bd h4{font-size:14px;font-weight:800;margin:16px 0 4px;color:var(--brand-d);letter-spacing:-.01em}.bd p{margin:5px 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.bd ul.rl{margin:4px 0 4px 18px;padding:0}.bd ul.rl li{margin:3px 0;font-size:13.5px;color:var(--text)}.bd table{font-size:13px}.bd td,.bd th{white-space:normal}
 details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}details.tech summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--mut)}
-</style>
+
+/* ===== build 31: dark premium layer, props states, gating, ads, a11y ===== */
+.bar{background:rgba(9,14,11,.88)}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--gold);color:#1a1400;padding:10px 14px;border-radius:10px;font-weight:800}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,select,summary,a.btn,.btn{min-height:44px}
+.crow .tl .chip{font-size:9px}
+input[type=search],input[type=text],input[type=number],select{background:var(--s2);color:var(--text);border:1px solid var(--line2)}
+::placeholder{color:var(--mut);opacity:1}
+/* row wrapper owns the box now */
+.rowwrap{margin-top:10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.45);overflow:hidden}
+.rowwrap:has(details[open]){box-shadow:0 8px 24px rgba(0,0,0,.5);border-color:var(--line2)}
+.rowwrap .crow{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.rprow{border-top:1px solid var(--line);background:var(--s2)}
+.rpbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 14px;cursor:pointer;font:inherit;flex-wrap:wrap}
+.rpbtn:hover{background:var(--s3)}
+.rpl{font-weight:800;font-size:13px}
+.rpc{font-size:12px;color:var(--text2);font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(52,216,137,.15);color:var(--brand-d)}
+.rpbtn.busy .rpc{background:var(--s3);color:var(--mut)}
+.rpbtn.bad .rpc{background:rgba(255,128,128,.16);color:var(--loss)}
+.rpx{margin-left:auto;color:var(--mut);transition:transform .15s}
+.rpbtn[aria-expanded="true"] .rpx{transform:rotate(180deg)}
+.pvs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}
+.pvc{font-size:12px;background:var(--s3);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--text2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rpanel{padding:4px 12px 12px;border-top:1px solid var(--line);background:var(--bg)}
+.pstate{padding:14px;border-radius:12px;background:var(--s1);border:1px dashed var(--line2);color:var(--text2);font-size:14px;line-height:1.5}
+.pstate.err{border-color:rgba(255,128,128,.5);color:var(--text)}
+.pstate .btn{margin-top:8px}
+.skel{height:14px;border-radius:7px;margin:8px 0;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sk 1.2s linear infinite}
+.skel.s2{width:70%}.skel.s3{width:45%}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}.rpx{transition:none}*{scroll-behavior:auto!important}}
+/* gating + ads */
+.gated{position:relative;margin:10px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line2);min-height:120px}
+.gpreview{filter:blur(5px);opacity:.55;pointer-events:none;padding:10px;max-height:160px;overflow:hidden;user-select:none}
+.gcta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(180deg,rgba(9,14,11,.55),rgba(9,14,11,.92))}
+.gcta b{font-size:15px}.gcta p{margin:4px 0 8px;font-size:13px;color:var(--text2);max-width:46ch}
+.adslot{display:flex;align-items:flex-start;justify-content:center;margin:18px 0;border:1px dashed var(--line2);border-radius:12px;background:var(--s1);overflow:hidden}
+.adlab{font-size:12px;color:var(--mut);padding:4px 8px}
+/* methodology */
+.how{margin-top:26px}.how h2{font-size:18px;margin:0 0 10px}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.howgrid>div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.howgrid p{margin:4px 0 0;font-size:13.5px;color:var(--text2);line-height:1.5}
+.rg .wrap{border-color:rgba(255,210,31,.35)}
+footer{color:var(--mut)}
+@media (max-width:640px){.pvc{white-space:normal}}
+
+.league-tabs a{min-height:44px;display:inline-flex;align-items:center}</style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the games</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top"><i aria-hidden="true"></i>Pointwise</a>
-    <nav class="league-tabs" aria-label="Sport" role="tablist">
-      <a href="#nfl" id="tabNFL" role="tab" data-sport="nfl" aria-current="page">NFL</a>
-      <a href="#cfb" id="tabCFB" role="tab" data-sport="cfb">CFB</a>
-      <a href="#nba" id="tabNBA" role="tab" data-sport="nba">NBA</a>
-      <a href="#ncaab" id="tabNCAAB" role="tab" data-sport="ncaab">CBB</a>
+    <nav class="league-tabs" aria-label="Sport">
+      <a href="#nfl" id="tabNFL" data-sport="nfl" aria-current="page">NFL</a>
+      <a href="#cfb" id="tabCFB" data-sport="cfb">CFB</a>
+      <a href="#nba" id="tabNBA" data-sport="nba">NBA</a>
+      <a href="#ncaab" id="tabNCAAB" data-sport="ncaab">CBB</a>
     </nav>
   </div>
 </header>
@@ -501,10 +550,11 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
   <div class="fcount" id="fcount" aria-live="polite"></div>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <div id="picksStrip"><div class="plays" id="plays"></div></div>
     <div id="games"><p class="empty">Loading games&#8230;</p></div>
+    <div id="adBoard"></div>
     <section class="record" id="resultsView" aria-labelledby="recTitle" hidden>
       <div class="intro"><h2 id="recTitle">Results</h2><p id="recIntro"></p></div>
       <div class="seg" id="resMode" role="group" aria-label="Result type" style="margin-top:14px"></div>
@@ -517,18 +567,30 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
       <details class="wk" id="method"><summary>How percentages are calculated</summary><div class="meth" id="methodBody"></div></details>
       <details class="wk" id="calib"><summary>Confidence calibration and reliability</summary><div class="meth" id="calibBody"></div></details>
       <details class="wk" id="compare"><summary>Model comparison, calibration and uncertainty</summary><div class="meth cmp" id="compareBody"></div></details>
+      <div id="adResults"></div>
       <details class="wk" id="sources"><summary>Data sources and what is missing</summary><div class="tablewrap" id="sourcesBody"></div></details>
     </section>
   </div>
 </main>
 
+<section class="how" aria-label="How Pointwise works">
+  <div class="wrap">
+    <h2>What Pointwise does, and what it doesn't</h2>
+    <div class="howgrid">
+      <div><b>What it does</b><p>Rates every team's offense and defense from results so far, projects each score, and compares the projection with the betting market. Each pick shows an estimated chance and a range.</p></div>
+      <div><b>What it doesn't</b><p>It can't see most injuries, lineups, coaching decisions or late news, and it can't promise a win. Spread and total picks are close to coin flips by design.</p></div>
+      <div><b>How it's checked</b><p>Every pick is saved before kickoff and graded after. The Results tab shows the record with its sample size, and says when a number is a backtest and not a live record.</p></div>
+      <div><b>Where the data comes from</b><p>ESPN's public feeds, plus news-based absence notes we enter by hand (each marked). Lines shown are as reported at load time. Check the time stamps.</p></div>
+    </div>
+  </div>
+</section>
 <section class="rg" aria-label="Responsible gambling">
   <div class="wrap"><b>Estimates, not guarantees.</b> Percentages are model estimates with a stated range. They can be wrong, and past results do not predict the next game. Nothing here is betting advice or a promise of profit. You must be 21 or older (18 in some places) to bet where it is legal. Only risk what you can afford to lose. If gambling is causing problems, call or text 1-800-GAMBLER (US) for free, confidential help.</div>
 </section>
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 30</span>
+    <span>Information and entertainment only &#183; build 31</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -566,11 +628,63 @@ function setLeague(id){
   HFA = LG.hfa; SD = LG.sd; BASE_MU = LG.mu;
 }
 
+/* =========================================================================
+   MONETIZATION-READY STRUCTURE (nothing is charged or locked yet)
+   1. PW_CONFIG   one place for tiers, feature gates, ad slots and the upgrade link.
+   2. isEntitled  one function that answers "may this user use feature X". It returns a local default today.
+                  >>> PLUG A REAL AUTH / SUBSCRIPTION PROVIDER IN HERE (currentTier) <<<
+   3. gate()      wraps any premium block. Not entitled -> a short preview plus an upgrade prompt that says what is withheld.
+   4. adSlot()    reserved, labelled, fixed-height containers. Off by default, so no empty boxes are shown.
+   5. track()     tiny event dispatcher. Listen with window.addEventListener("pointwise:event", e => ...) or set window.pwAnalytics.send.
+   Launch mode: enforceGating is false, so every visitor keeps everything they have today. Set it to true when billing exists.
+   ========================================================================= */
+const PW_CONFIG = {
+  enforceGating: false,
+  defaultTier: "free",
+  tiers: {free: 0, premium: 1},
+  features: {      // feature -> minimum tier
+    daily_board: "free", game_projections: "free", props_preview: "free",
+    props_full: "premium", deep_research: "premium", sim_distribution: "premium", history_results: "premium"
+  },
+  featureLabels: {
+    props_full: "the full player-prop board", deep_research: "deep research (team stat rankings, injuries, form)",
+    sim_distribution: "simulated outcome distributions", history_results: "full historical results and calibration"
+  },
+  ads: {enabled: false, disclosure: "Advertisement", slots: {board_bottom: {h: 100}, results_bottom: {h: 100}}},
+  upgradeUrl: ""      // set to your checkout page later
+};
+function currentTier(){ return PW_CONFIG.defaultTier; }   // <-- replace with the signed-in user's tier
+function isEntitled(feature){
+  if(!PW_CONFIG.enforceGating) return true;
+  const need = PW_CONFIG.features[feature] || "free";
+  return PW_CONFIG.tiers[currentTier()] >= PW_CONFIG.tiers[need];
+}
+function gate(feature, html, opts){
+  if(isEntitled(feature)) return html;
+  const o = opts || {};
+  track("upgrade_prompt_impression", {feature});
+  const what = PW_CONFIG.featureLabels[feature] || feature;
+  return `<div class="gated" data-feature="${esc(feature)}"><div class="gpreview" aria-hidden="true">${o.preview || ""}</div><div class="gcta" role="region" aria-label="Premium feature"><b>Premium: ${esc(what)}</b><p>${esc(o.note || "Included with Pointwise Premium. The free version still shows the daily board and every game projection.")}</p>${PW_CONFIG.upgradeUrl ? `<a class="btn primary" href="${esc(PW_CONFIG.upgradeUrl)}" rel="noopener">See what's included</a>` : `<span class="note">Subscriptions are not open yet.</span>`}</div></div>`;
+}
+function adSlot(name){
+  const a = PW_CONFIG.ads, s = a.slots[name]; if(!a.enabled || !s) return "";
+  return `<aside class="adslot" data-slot="${esc(name)}" style="height:${s.h}px" aria-label="${esc(a.disclosure)}"><span class="adlab">${esc(a.disclosure)}</span></aside>`;
+}
+const ANALYTICS = [];
+function track(name, data){
+  let lg = null; try{ lg = LG.id; }catch(e){}
+  const ev = Object.assign({name, t: Date.now(), league: lg}, data || {});
+  ANALYTICS.push(ev); if(ANALYTICS.length > 300) ANALYTICS.shift();
+  try{ window.dispatchEvent(new CustomEvent("pointwise:event", {detail: ev})); }catch(e){}
+  try{ if(window.pwAnalytics && typeof window.pwAnalytics.send === "function") window.pwAnalytics.send(ev); }catch(e){}
+}
+
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
 const mem = new Map();
+const cssEsc = s => (typeof CSS !== "undefined" && CSS.escape) ? CSS.escape(s) : String(s).replace(/[^\w-]/g, c => "\\" + c);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* Optional: if the public routes below are blocked for you, paste your own proxy URL here
@@ -595,20 +709,35 @@ async function fetchOnce(url){   // one direct request with a timeout (used wher
     return await r.json();
   } finally { clearTimeout(to); }
 }
-async function getJSON(url){
-  const trail = [];
-  for(let i = 0; i < PROXIES.length; i++){
-    const idx = (proxyIdx + i) % PROXIES.length;
-    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
-    try{
-      const r = await fetch(PROXIES[idx](url), {signal: ctl.signal});
-      if(!r.ok) throw new Error("HTTP " + r.status);
-      const j = await r.json();
-      proxyIdx = idx;
-      return j;
-    }catch(e){
-      trail.push(`route ${idx + 1}: ${e.name === "AbortError" ? "timed out" : e.message}`);
-    }finally{ clearTimeout(to); }
+const INFLIGHT = {};
+const ROUTE_TIMEOUT_MS = 8000, FETCH_BUDGET_MS = 26000;
+function getJSON(url, opts){   // one request per URL at a time; routes tried in turn with a timeout each; one retry round after a short backoff
+  if(INFLIGHT[url]) return INFLIGHT[url];
+  const p = getJSONRaw(url, opts || {}).finally(() => { delete INFLIGHT[url]; });
+  INFLIGHT[url] = p; return p;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function getJSONRaw(url, opts){
+  if(!/^https?:/i.test(url)){   // this site's own files: one direct try, no relays and no backoff
+    const r = await fetch(url); if(!r.ok) throw new Error("HTTP " + r.status); return r.json();
+  }
+  const trail = [], t0 = Date.now(), rounds = opts.rounds || 2;
+  for(let round = 0; round < rounds; round++){
+    if(round) await sleep(600 * round);
+    for(let i = 0; i < PROXIES.length; i++){
+      if(Date.now() - t0 > FETCH_BUDGET_MS){ trail.push("stopped after " + Math.round(FETCH_BUDGET_MS / 1000) + " seconds"); lastError = trail.join("  |  "); throw new Error(lastError); }
+      const idx = (proxyIdx + i) % PROXIES.length;
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ROUTE_TIMEOUT_MS);
+      try{
+        const r = await fetch(PROXIES[idx](url), {signal: ctl.signal});
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        const j = await r.json();
+        proxyIdx = idx;
+        return j;
+      }catch(e){
+        trail.push(`route ${idx + 1}${round ? " (retry)" : ""}: ${e.name === "AbortError" ? "timed out" : e.message}`);
+      }finally{ clearTimeout(to); }
+    }
   }
   lastError = trail.join("  |  ");
   throw new Error(lastError);
@@ -710,7 +839,7 @@ async function loadInjuries(){
   const key = "pw1:inj:" + LG.id, c = mem.get(key) || store.get(key);
   if(c && Date.now() - c.t < 900000){ INJ = c.data; INJ_T = c.t; INJ_OK = true; return; }
   try{
-    const d = await getJSON(`${API}/injuries`);
+    const d = await getJSON(`${API}/injuries`, {rounds: 1});
     const data = {};
     (d.injuries || []).forEach(t => {
       const name = t.displayName || t.team?.displayName; if(!name) return;
@@ -761,7 +890,7 @@ async function loadWeather(games){
     if(c && Date.now() - c.t < 3 * 3600000){ g.weather = c.w; WX_COUNT++; return; }
     try{
       const day = kick.toISOString().slice(0, 10);
-      const d = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s[0]}&longitude=${s[1]}&hourly=temperature_2m,precipitation,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=UTC&start_date=${day}&end_date=${day}`);
+      const d = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s[0]}&longitude=${s[1]}&hourly=temperature_2m,precipitation,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=UTC&start_date=${day}&end_date=${day}`, {rounds: 1});
       const hrs = d.hourly.time, i0 = Math.max(0, hrs.indexOf(`${day}T${String(kick.getUTCHours()).padStart(2, "0")}:00`));
       const idx = [i0, i0 + 1, i0 + 2].filter(i => i < hrs.length);
       const pick = k => idx.map(i => d.hourly[k][i]).filter(v => v != null);
@@ -2071,7 +2200,11 @@ function deepHtml(g, r){
   out.push(`<p class="note">Source: ESPN game summary and team statistics, loaded when you opened this game${r.t ? " (" + new Date(r.t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) + ")" : ""}. Research context only: it does not change any pick or confidence score.</p>`);
   return out.join("");
 }
-function deepBox(g){ const r = DEEP.get(LG.id + ":" + g.id) || store.get("pw1:deep:" + LG.id + ":" + g.id); return `<div class="deepbox" data-g="${esc(g.id)}">${deepHtml(g, r && Date.now() - r.t < (g.completed ? 864e5 : 3 * 3600000) ? r : null)}</div>`; }
+function deepBox(g){
+  if(!isEntitled("deep_research")) return gate("deep_research", "", {preview: `<p>Team-by-team offense and defense rankings, injuries, recent form and head to head.</p><div class="skel"></div><div class="skel s2"></div>`});
+  const r = DEEP.get(LG.id + ":" + g.id) || store.get("pw1:deep:" + LG.id + ":" + g.id);
+  return `<div class="deepbox" data-g="${esc(g.id)}">${deepHtml(g, r && Date.now() - r.t < (g.completed ? 864e5 : 3 * 3600000) ? r : null)}</div>`;
+}
 document.addEventListener("toggle", async e => {
   const d = e.target; if(!d || !d.open || !d.querySelector || (d.classList && d.classList.contains("crow"))) return;
   const box = d.querySelector(".deepbox"); if(!box || box.dataset.loaded) return;
@@ -2282,12 +2415,12 @@ function compactRow(g){
   const ml = (mk.mlAway != null || mk.mlHome != null) ? `${esc(g.away.code)} ${fmtML(mk.mlAway)} / ${esc(g.home.code)} ${fmtML(mk.mlHome)}` : "\u2014";
   const e = m.est && m.est.ml, ok = !!(g.q && g.q.ok), outN = outCount(g);
   const cf = e && !estStale(g) ? `<span class="cf${ok ? " q" : ""}">${pc0(e.conf)}</span>` : "";
-  return `<details class="crow" id="g${g.id}" data-gid="${esc(g.id)}"${OPEN_ROWS.has(String(g.id)) ? " open" : ""}><summary>
+  return `<div class="rowwrap" id="g${g.id}" data-gid="${esc(g.id)}"><details class="crow" data-gid="${esc(g.id)}"${OPEN_ROWS.has(String(g.id)) ? " open" : ""}><summary>
     <div class="ct">${when}</div>
     <div class="tm">${row("away")}${row("home")}</div>
     <div class="ln"><span>Spread <b>${spread}</b></span><span>Total <b>${tot}</b></span><span>ML <b>${ml}</b></span>${outN ? `<span class="abadge">${outN} out or opted out</span>` : ""}</div>
     ${picksCol(g)}
-  </summary><div class="cbody">${OPEN_ROWS.has(String(g.id)) ? card(g) : ""}</div></details>`;
+  </summary><div class="cbody">${OPEN_ROWS.has(String(g.id)) ? card(g) : ""}</div></details>${propsCtl(g)}</div>`;
 }
 function gameHtml(g){ return layout === "compact" ? compactRow(g) : card(g); }
 function renderQuick(){
@@ -2323,7 +2456,7 @@ function renderFilters(){
 }
 function renderGamesInner(){
   const list = visible(), el = document.getElementById("games");
-  renderCount(list); renderQuick();
+  renderCount(list); renderQuick(); setTimeout(() => prefetchProps(list), 50);
   if(!GAMES.length){ el.innerHTML = `<p class="empty">No games are scheduled for this week.</p>`; return; }
   if(!list.length){ el.innerHTML = `<p class="empty">No games match${searchText ? ` &ldquo;${esc(searchText)}&rdquo;` : " these filters"}. Try a team name, city or stadium, or clear the filters.</p>`; return; }
   if(sortBy === "edge" || sortBy === "conf"){
@@ -2335,7 +2468,8 @@ function renderGamesInner(){
   el.innerHTML = [...groups].map(([k, items]) => `
     <section class="day"><h3>${esc(k)} <small>${items.length} ${items.length === 1 ? "game" : "games"}</small></h3>${items.map(gameHtml).join("")}</section>`).join("");
 }
-function renderGames(){ if(view === "unders" && LG.id === "nba" && typeof renderUndersBoard === "function") renderUndersBoard(); else if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
+function renderAds(){ const a = document.getElementById("adBoard"); if(a) a.innerHTML = view === "results" ? "" : adSlot("board_bottom"); const r = document.getElementById("adResults"); if(r) r.innerHTML = adSlot("results_bottom"); }
+function renderGames(){ renderAds(); if(view === "unders" && LG.id === "nba" && typeof renderUndersBoard === "function") renderUndersBoard(); else if(view === "props" && PROP_SETS[LG.id] && typeof renderPropsBoard === "function") renderPropsBoard(); else if(view === "totals" && LG.totals) renderTotalsBoard(); else renderGamesInner(); restoreProps(); }
 function renderWeekSelect(){
   const idx = SLOTS.map((s, i) => i).filter(i => !LG.daily || i >= SLOTS.length - 30 || i === selIdx);
   document.getElementById("week").innerHTML = idx.map(i => `<option value="${i}"${i === selIdx ? " selected" : ""}>${esc(slotLabel(SLOTS[i]))}</option>`).join("");
@@ -2651,14 +2785,28 @@ function parseGamelog(d, year){
   rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
   return rows;
 }
-async function getLog(id){
-  const key = `pw3:log:${LG.id}:${id}`, c = mem.get(key) || store.get(key);
-  if(c && Date.now() - c.t < 6 * 3600000) return c.v;
+let SNAP = null, SNAPP = null;
+function loadSnap(){   // optional scheduled snapshot of game logs (data/props/<league>.json), same-origin so it never needs a relay
+  if(SNAP && SNAP.lg === LG.id) return Promise.resolve(SNAP);
+  if(SNAPP && SNAPP.lg === LG.id) return SNAPP.p;
+  const lg = LG.id, p = fetch(`data/props/${lg}.json?t=${Math.floor(Date.now() / 900000)}`).then(r => r.ok ? r.json() : null).then(j => { SNAP = {lg, data: (j && j.logs && Date.now() - Date.parse(j.updated || 0) < 40 * 3600000) ? j : null}; return SNAP; }).catch(() => { SNAP = {lg, data: null}; return SNAP; });
+  SNAPP = {lg, p}; return p;
+}
+async function fetchLog(id){
+  const key = `pw3:log:${LG.id}:${id}`;
   const sport = LG.id === "nba" ? "basketball/nba" : "football/nfl";
   const d = await getJSON(`https://site.web.api.espn.com/apis/common/v3/sports/${sport}/athletes/${id}/gamelog`);
   const v = parseGamelog(d, SLOTS[0] && SLOTS[0].year);
   const e = {t: Date.now(), v}; mem.set(key, e); store.set(key, e);
   return v;
+}
+async function getLog(id){
+  const key = `pw3:log:${LG.id}:${id}`, c = mem.get(key) || store.get(key);
+  if(c && Date.now() - c.t < 6 * 3600000) return c.v;
+  const s = await loadSnap();
+  if(s.data && s.data.logs[id] && s.data.logs[id].length){ const e = {t: Date.parse(s.data.updated) || Date.now(), v: s.data.logs[id]}; mem.set(key, e); return e.v; }
+  if(c && c.v && c.v.length){ fetchLog(id).catch(() => {}); return c.v; }   // stale copy now, refresh in the background
+  return fetchLog(id);
 }
 function injStatus(teamName, player){
   const hit = (INJ[teamName] || []).find(i => i.name && player && i.name.toLowerCase() === player.toLowerCase());
@@ -2768,7 +2916,7 @@ function evalProp(r, entry){
 async function discoverLeaders(g, why){
   const sets = PROP_SETS[LG.id] || [];
   const complete = side => { const L = teamOf(g, side).leaders || {}; return sets.every(mk => L[mk.lead]); };
-  if(complete("home") && complete("away")) return;
+  if(complete("home") && complete("away")){ if(g._leadersFromSummary) why.push("The scoreboard had no complete player leaders for this game, so the event summary supplied them."); return; }
   try{
     const sm = await getJSON(`${API}/summary?event=${g.id}`);
     let found = 0;
@@ -2783,6 +2931,7 @@ async function discoverLeaders(g, why){
         if(a && a.id && !t.leaders[cat.name]){ t.leaders[cat.name] = {id: String(a.id), name: a.displayName || a.fullName || "", pos: (a.position && a.position.abbreviation) || ""}; found++; }
       });
     });
+    if(found) g._leadersFromSummary = true;
     why.push(found ? "The scoreboard had no complete player leaders for this game, so the event summary supplied them." : "The scoreboard had no player leaders and the event summary listed none either.");
   }catch(e){ why.push("The scoreboard had no player leaders and the event summary failed to load (" + e.message + ")."); }
 }
@@ -2860,14 +3009,96 @@ function propRowHtml(r){
     <div class="pleft"><b>${esc(r.name)}</b> <small>${esc(r.pos)} \u00b7 ${esc(r.team)} vs ${esc(r.opp)} \u00b7 ${esc(r.mk.label)} \u00b7 ${esc(when)}</small>${mid}</div>
     <div class="pright">${right}</div></div>`;
 }
+const PROPSTATE = {}, PROPPROMISE = {}, OPEN_RPANELS = new Set(), PROPS_TIMEOUT_MS = 30000;
+const canProps = g => !!PROP_SETS[LG.id] && !g.completed && g.state === "pre" && !g.voided;
+// Every props surface resolves to exactly one of: loading, loaded, empty, error. A hard timeout turns a stuck load into an error.
+function loadPropsFor(g, force){
+  if(!canProps(g)) return Promise.resolve(null);
+  const id = g.id;
+  if(PROPPROMISE[id]) return PROPPROMISE[id];
+  const st = PROPSTATE[id];
+  if(!force && st && (st.state === "loaded" || st.state === "empty") && PROPDATA[id] && Date.now() - PROPDATA[id].t < 600000) return Promise.resolve(st);
+  PROPSTATE[id] = {state: "loading", t: Date.now()};
+  const hard = new Promise((_, rej) => setTimeout(() => rej(new Error(`Timed out after ${PROPS_TIMEOUT_MS / 1000} seconds. ESPN or the relay is slow or blocked.`)), PROPS_TIMEOUT_MS));
+  const p = Promise.race([buildProps(g), hard]).then(() => {
+    const d = PROPDATA[id] || {rows: [], errs: [], why: []}, ready = d.rows.filter(r => r.sorted).length;
+    if(ready) PROPSTATE[id] = {state: "loaded", n: ready, t: Date.now()};
+    else if(d.errs.length) PROPSTATE[id] = {state: "error", reason: `${d.errs.length} player log${d.errs.length === 1 ? "" : "s"} failed to load: ${d.errs[0]}`, t: Date.now()};
+    else {
+      const out = d.rows.filter(r => r.out).length, few = d.rows.filter(r => r.nodata).length;
+      PROPSTATE[id] = {state: "empty", reason: d.rows.length ? `${few ? few + " player(s) have too few games in their log. " : ""}${out ? out + " listed out." : ""}`.trim() || "No player had enough game data to simulate." : ((d.why || []).join(" ") || "ESPN lists no player leaders for this game yet."), t: Date.now()};
+    }
+  }).catch(e => { PROPSTATE[id] = {state: "error", reason: String(e.message || e).slice(0, 220), t: Date.now()}; })
+    .finally(() => { delete PROPPROMISE[id]; });
+  PROPPROMISE[id] = p.then(() => PROPSTATE[id]);
+  return PROPPROMISE[id];
+}
+const PSHORT = {points: "PTS", rebounds: "REB", assists: "AST", pra: "PRA", passingYards: "PASS YDS", rushingYards: "RUSH YDS", receivingYards: "REC YDS", receptions: "REC"};
+function topProps(g, k){
+  const d = PROPDATA[g.id]; if(!d) return [];
+  return d.rows.filter(r => r.sorted).map(r => { const e = entryFor(r.key), ev = evalProp(r, e); return {r, e, ev, rel: propConfidence(r, e)}; })
+    .sort((a, b) => b.rel - a.rel).slice(0, k || 3);
+}
+function propsCtl(g){
+  if(!canProps(g)) return "";
+  const st = PROPSTATE[g.id], open = OPEN_RPANELS.has(String(g.id)), id = esc(g.id);
+  let sub = "Tap to load", cls = "";
+  if(st && st.state === "loading") { sub = "Loading\u2026"; cls = " busy"; }
+  else if(st && st.state === "loaded") sub = `${st.n} prop${st.n === 1 ? "" : "s"}`;
+  else if(st && st.state === "empty") sub = "No props qualified";
+  else if(st && st.state === "error"){ sub = "Couldn't load. Tap to retry"; cls = " bad"; }
+  const prev = (st && st.state === "loaded") ? topProps(g, 3).map(x => `<span class="pvc"><b>${esc(x.r.name.split(" ").slice(-1)[0])}</b> ${esc(PSHORT[x.r.mk.key] || x.r.mk.label)} <i>${f1p(x.r.proj, x.r.mk.integer ? 1 : 0)}</i>${x.ev ? ` <em>${esc(x.ev.side)} ${x.e.line}</em>` : ""}</span>`).join("") : "";
+  return `<div class="rprow"><button type="button" class="rpbtn${cls}" data-gid="${id}" aria-expanded="${open}" aria-controls="rp-${id}"><span class="rpl">Player props</span><span class="rpc">${sub}</span><span class="rpx" aria-hidden="true">${open ? "\u2212" : "+"}</span></button>${prev ? `<div class="pvs" aria-label="Top props by input reliability">${prev}</div>` : ""}</div><div class="rpanel" id="rp-${id}"${open ? "" : " hidden"}>${open ? propsBody(g) : ""}</div>`;
+}
+function refreshRowProps(gid){
+  const w = document.querySelector(`.rowwrap[data-gid="${String(gid).replace(/["\\]/g, "")}"]`); if(!w) return;
+  const g = GAMES.find(x => String(x.id) === String(gid)); if(!g) return;
+  const panel = w.querySelector(".rpanel");
+  if(panel && panel.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;   // never steal focus while someone types a line
+  const tmp = document.createElement("div"); tmp.innerHTML = propsCtl(g);
+  const nr = tmp.querySelector(".rprow"), np = tmp.querySelector(".rpanel");
+  const or = w.querySelector(".rprow"), op = w.querySelector(".rpanel");
+  if(or && nr) or.replaceWith(nr); if(op && np) op.replaceWith(np);
+}
+function updatePropsUI(g){   // refresh every surface that shows this game's props
+  refreshRowProps(g.id);
+  const d = document.querySelector(`details.props[data-gid="${cssEsc(String(g.id))}"] .propbody`);
+  if(d) d.innerHTML = propsBody(g);
+}
+let PREFETCHING = false;
+async function prefetchProps(list){
+  if(PREFETCHING || layout !== "compact" || view !== "games") return;
+  const q = list.filter(g => canProps(g) && !PROPSTATE[g.id]).slice(0, 8);
+  if(!q.length) return;
+  PREFETCHING = true;
+  try{ await Promise.all([0, 1].map(async () => { while(q.length){ const g = q.shift(); await loadPropsFor(g); updatePropsUI(g); } })); }
+  finally{ PREFETCHING = false; }
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest(".rpbtn"); if(!b) return;
+  const id = b.dataset.gid, g = GAMES.find(x => String(x.id) === String(id)); if(!g) return;
+  const wasOpen = OPEN_RPANELS.has(String(id));
+  if(wasOpen){ OPEN_RPANELS.delete(String(id)); refreshRowProps(id); return; }
+  OPEN_RPANELS.add(String(id)); track("props_expand", {game: id, league: LG.id}); refreshRowProps(id);
+  const st = PROPSTATE[id];
+  await loadPropsFor(g, !!(st && st.state === "error"));
+  updatePropsUI(g);
+});
 function propsBody(g){
-  const d = PROPDATA[g.id];
-  if(!d) return `<p class="note">Loading player data...</p>`;
-  if(!d.rows.length) return `<p class="note">Player data isn't available for this game yet.</p><p class="note">Why: ${esc((d.why || []).concat(d.errs || []).join(" ") || "unknown")}</p><p><button class="btn propreload" type="button" data-gid="${esc(g.id)}">Try loading again</button></p>`;
-  const intro = `<p class="note">Each prop is simulated ${SIM_N.toLocaleString()} times from the player's own recent games, adjusted for this game's expected scoring, script and conditions. Type the sportsbook line and odds to get probabilities, expected value and a tier. With no odds typed, -110 is assumed and labeled. Props from the same game move together (passing yards, receiving yards, receptions and game script), so treat them as one bet, not several independent ones. These have not been back-tested; results are tracked once you enter lines before kickoff.</p>`;
+  const d = PROPDATA[g.id], st = PROPSTATE[g.id];
+  const retry = `<button class="btn propreload" type="button" data-gid="${esc(g.id)}">Try again</button>`;
+  if(st && st.state === "loading" && !(d && d.rows.some(r => r.sorted))) return `<div class="pstate" role="status" aria-live="polite"><div class="skel"></div><div class="skel s2"></div><div class="skel s3"></div><p class="note">Loading player data. This stops and shows an error after ${PROPS_TIMEOUT_MS / 1000} seconds.</p></div>`;
+  if(st && st.state === "error") return `<div class="pstate err" role="alert"><b>Couldn't load player props.</b><p>${esc(st.reason || "Unknown error.")}</p>${retry}<p class="note">Nothing is shown rather than guessing. ESPN's player feed can be blocked by some networks or by the free relay sites.</p></div>`;
+  if(st && st.state === "empty") return `<div class="pstate"><b>No props qualified.</b><p>Why: ${esc(st.reason || "")}</p>${retry}</div>`;
+  if(!d) return `<div class="pstate" role="status"><div class="skel"></div><div class="skel s2"></div><p class="note">Loading player data.</p></div>`;
+  if(!d.rows.length) return `<div class="pstate"><b>No props qualified.</b><p>Why: ${esc((d.why || []).concat(d.errs || []).join(" ") || "Player data isn't available for this game yet.")}</p>${retry}</div>`;
+  const intro = `<p class="note">Each prop is simulated ${SIM_N.toLocaleString()} times from the player's own recent games, adjusted for this game's expected scoring, script and conditions. Player data as of ${new Date(d.t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}. Type the sportsbook line and odds to get probabilities, expected value and a tier. With no odds typed, -110 is assumed and labeled. Props from the same game move together (passing yards, receiving yards, receptions and game script), so treat them as one bet, not several independent ones. These have not been back-tested; results are tracked once you enter lines before kickoff.</p>`;
+  const allRows = d.rows.slice(), shownKeys = new Set(allRows.filter(r => r.sorted).sort((a, b) => propConfidence(b, entryFor(b.key)) - propConfidence(a, entryFor(a.key))).slice(0, 3).map(r => r.key));
   const blocks = ["away", "home"].map(sd => {
     const rows = d.rows.filter(r => r.side === sd);
-    return rows.length ? `<div class="pteam">${esc(teamOf(g, sd).name)}</div>${rows.map(propRowHtml).join("")}` : "";
+    if(!rows.length) return "";
+    const free = rows.filter(r => !r.sorted || shownKeys.has(r.key)), rest = rows.filter(r => r.sorted && !shownKeys.has(r.key));
+    return `<div class="pteam">${esc(teamOf(g, sd).name)}</div>${free.map(propRowHtml).join("")}${rest.length ? gate("props_full", rest.map(propRowHtml).join(""), {preview: rest.slice(0, 2).map(r => `<div class="prow"><div class="pleft"><b>${esc(r.name)}</b> <small>${esc(r.mk.label)}</small></div></div>`).join(""), note: `${rest.length} more prop${rest.length === 1 ? "" : "s"} for this team. The top 3 by input reliability stay free.`}) : ""}`;
   }).join("");
   return intro + ((d.why && d.why.length) ? `<p class="note">Loading note: ${esc(d.why.join(" "))}</p>` : "") + blocks + (d.errs.length ? `<p class="note">Some players couldn't load: ${esc(d.errs[0])}</p>` : "");
 }
@@ -2938,23 +3169,24 @@ function propTally(){
 }
 document.addEventListener("toggle", async e => {
   const d = e.target;
+  if(d.classList && d.classList.contains("pmore") && d.open){ track("prop_detail_open", {}); return; }
   if(!d.classList || !d.classList.contains("props")) return;
   const id = d.dataset.gid, body = d.querySelector(".propbody");
   if(!d.open){ OPEN_PROPS.delete(id); return; }
   OPEN_PROPS.add(id);
   const g = GAMES.find(x => x.id === id); if(!g || !body) return;
-  if(!PROPDATA[id] || Date.now() - PROPDATA[id].t > 600000){
-    body.innerHTML = `<p class="note">Loading player data...</p>`;
-    await buildProps(g);
+  if(!PROPDATA[id] || Date.now() - PROPDATA[id].t > 600000 || (PROPSTATE[id] && PROPSTATE[id].state === "error")){
+    body.innerHTML = `<div class="skel"></div><div class="skel s2"></div>`;
+    await loadPropsFor(g);
   }
   body.innerHTML = propsBody(g);
 }, true);
 document.addEventListener("click", async e => {
   const btn = e.target.closest && e.target.closest(".propreload"); if(!btn) return;
-  const id = btn.dataset.gid, g = GAMES.find(x => x.id === id), body = btn.closest(".propbody");
+  const id = btn.dataset.gid, g = GAMES.find(x => x.id === id), body = btn.closest(".propbody") || btn.closest(".rpanel");
   if(!g || !body) return;
-  delete PROPDATA[id]; body.innerHTML = `<p class="note">Loading player data...</p>`;
-  await buildProps(g); body.innerHTML = propsBody(g);
+  delete PROPDATA[id]; PROPSTATE[id] = {state: "loading", t: Date.now()}; if(body) body.innerHTML = propsBody(g); refreshRowProps(id);
+  await loadPropsFor(g, true); updatePropsUI(g);
 });
 document.addEventListener("input", e => {
   const inp = e.target.closest && e.target.closest(".lineinp, .ovinp, .unin"); if(!inp) return;
@@ -2976,7 +3208,7 @@ async function loadAllProps(){
   const games = slateGames(), q = games.slice(); let done = 0;
   const tick = () => { PB.msg = `Loaded player data for ${done} of ${games.length} games...`; const el = document.getElementById("pbmsg"); if(el) el.textContent = PB.msg; };
   tick();
-  await Promise.all([0, 1, 2].map(async () => { while(q.length){ const g = q.shift(); try{ await buildProps(g); }catch(e){} done++; tick(); } }));
+  await Promise.all([0, 1, 2].map(async () => { while(q.length){ const g = q.shift(); try{ await loadPropsFor(g); }catch(e){} done++; tick(); } }));
   const bad = games.filter(g => PROPDATA[g.id] && !PROPDATA[g.id].rows.some(r => r.sorted)).length;
   let rows = 0, ready = 0, nodata = 0, out = 0; const errs = {}, whys = {};
   games.forEach(g => { const d = PROPDATA[g.id]; if(!d) return; d.rows.forEach(r => { rows++; if(r.sorted) ready++; else if(r.out) out++; else if(r.nodata) nodata++; }); (d.errs || []).forEach(e => { errs[e] = (errs[e] || 0) + 1; }); (d.why || []).forEach(w => { whys[w] = (whys[w] || 0) + 1; }); });
@@ -3223,6 +3455,7 @@ function applyView(){
   document.getElementById("controls").style.display = r ? "none" : "";
 }
 function setView(v){
+  track(v === "results" ? "results_view" : "view_change", {view: v});
   view = ((v === "props" && !PROP_SETS[LG.id]) || (v === "totals" && !LG.totals) || (v === "unders" && LG.id !== "nba")) ? "games" : v;
   renderViewTabs(); applyView();
   if(SLOTS.length){ renderGames(); if(view === "props" || view === "unders") autoLoadProps(); }
@@ -3339,6 +3572,7 @@ function clearBoard(){
   document.getElementById("clvNote").textContent = "";
 }
 function switchLeague(id){
+  track("league_switch", {to: id});
   if(!LEAGUES[id] || LEAGUES[id] === LG) return;
   clearTimeout(timer);
   setLeague(id);
@@ -3378,7 +3612,7 @@ document.getElementById("fbar").addEventListener("click", e => { if(e.target.id 
 document.getElementById("games").addEventListener("toggle", e => {
   const d = e.target; if(!d.classList || !d.classList.contains("crow")) return;
   const g = GAMES.find(x => String(x.id) === d.dataset.gid); if(!g) return;
-  if(d.open){ OPEN_ROWS.add(String(g.id)); const b = d.querySelector(".cbody"); if(b && !b.firstChild) b.innerHTML = card(g); } else OPEN_ROWS.delete(String(g.id));
+  if(d.open){ track("game_expand", {game: g.id}); OPEN_ROWS.add(String(g.id)); const b = d.querySelector(".cbody"); if(b && !b.firstChild) b.innerHTML = card(g); } else OPEN_ROWS.delete(String(g.id));
 }, true);
 document.getElementById("rankedOnly").addEventListener("change", e => { if(!SLOTS.length) return; rankedOnly = e.target.checked; renderGames(); });
 
@@ -3386,8 +3620,8 @@ document.getElementById("rankedOnly").addEventListener("change", e => { if(!SLOT
 function jumpTo(id){
   dayFilter = "All"; edgeOnly = false; statusF = "active"; pickOnly = false; oddsOnly = false; searchText = ""; document.getElementById("search").value = ""; document.getElementById("edgeOnly").checked = false;
   renderFilters(); renderGames();
-  const el = document.getElementById(id);
-  if(el && el.classList.contains("crow") && !el.open) el.open = true;
+  const el = document.getElementById(id), det = el && el.querySelector && el.querySelector("details.crow");
+  if(det && !det.open) det.open = true;
   if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
 }
 function toast(msg){
@@ -3423,6 +3657,7 @@ document.addEventListener("visibilitychange", () => { if(!document.hidden && las
 document.getElementById("yr").textContent = new Date().getFullYear();
 setLeague(location.hash === "#cfb" ? "cfb" : location.hash === "#nba" ? "nba" : location.hash === "#ncaab" ? "ncaab" : "nfl");
 updateNav();
+track("page_view", {hash: location.hash});
 start();
 </script>
 </body>

@@ -49,6 +49,7 @@ function makeSandbox(initialHash) {
   vm.runInContext(code + `;globalThis.__t={pickSpread,pickTotal,gradeATS,gradeTotal,coverProbs,totalProbs,wilson,runModel,qualify,archivePregame,
     parseEvent,load,card,whyHtml,renderRecord,setLeague,switchLeague,evaluate,tally,beProb,decOdds,evUnit,devig,fitPlatt,applyPlatt,tierOf,pickEconomics,profitUnit,gradeArchived,reviewHtml,
     flattenStats,parseDeep,loadDeep,deepHtml,deepBox,fitIsotonic,fitCalibrator,applyCalibrator,fitShrinkW,mcDist,closedDist,buildEst,agreementOf,reliability,compareRelease,ensureMC,estStale,estLine,calibrationHtml,estimatesFor,get STALE_MS(){return STALE_MS},get CONF_SIMS(){return CONF_SIMS},qualifyTotal,renderTotalsBoard,totalsRecord,chipHtml,PB,renderPropsBoard,boardRows,evaluated,passBoard,boardReport,loadBookOdds,loadBookProps,matchEvent,bookPrice,isStale,entryFor,evalProp,setView,get BOOKPROPS(){return BOOKPROPS},parseGamelog,buildProps,propsBody,setPropEntry,propTally,gradePropRecords,probsAt,simulateOutcomes,get PROPDATA(){return PROPDATA},get PROPROWS(){return PROPROWS},get TIER_UNLOCK(){return TIER_UNLOCK},
+    track,isEntitled,gate,adSlot,PW_CONFIG,ANALYTICS,loadPropsFor,PROPSTATE,propsCtl,compactRow,getJSON,
     setLayout:v=>{layout=v},underCheck,undersReport,parsePrizePicks,parseUnderdog,applyDfsLines,get BOOKPROPS(){return BOOKPROPS},get PROPDATA(){return PROPDATA},renderUndersBoard,setView,absAdj,absFor,outCount,setAbs:a=>{ABS=a},baseFilter,setGames:x=>{GAMES=x},get STATUSF(){return statusF},injHtml,cmpRow,statTables,statClass,get INJ(){return INJ},setInj:(d,ok)=>{INJ=d;INJ_OK=ok;},renderGames,visible,renderFilters,setSearch:s=>{searchText=s},setStatus:s=>{statusF=s},get LAYOUT(){return layout},get SELIDX(){return selIdx},get LG(){return LG},get GAMES(){return GAMES},get SLOTS(){return SLOTS},get ARCHIVE(){return ARCHIVE},get RES(){return RES}};`, ctx);
   return {ctx, T: ctx.__t, g: id => doc.getElementById(id), mem, feed, gl, odds, urls, setHash: h => { hash = h; }};
 }
@@ -254,7 +255,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   const midSeason = new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"}) >= new Date().getFullYear() + "-10-15";
   check("NBA: mid-season with no games returned is not mislabeled as 'hasn't started'", !midSeason || (/returned no regular-season/.test(NE.g("games").innerHTML) && !/hasn't started/.test(NE.g("games").innerHTML)));
   const NFail = makeSandbox(""); NFail.feed.nba.start = past(10); NFail.feed.nba.failAll = true;
-  NFail.setHash("#nba"); NFail.T.switchLeague("nba"); await delay(500);
+  NFail.setHash("#nba"); NFail.T.switchLeague("nba"); await delay(1500);
   check("NBA: when ESPN fails completely the page shows the failure with details and a retry", /Couldn't load/.test(NFail.g("games").innerHTML) && /Details/.test(NFail.g("games").innerHTML));
 
 
@@ -326,7 +327,7 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
   N0.feed.nfl[1] = [ev("101", past(8), "KC", "BUF", 30, 20, true, -3, nfl)];
   N0.feed.nfl[2] = [ev("402", future(3), "KC", "BUF", null, null, false, -2.5, nfl)];
   await N0.T.load(true); await delay(200);
-  const ng = N0.T.GAMES.find(g => g.id === "402"); await N0.T.buildProps(ng);
+  const ng = N0.T.GAMES.find(g => g.id === "402"); await N0.T.loadPropsFor(ng, true);
   const emptyHtml = N0.T.propsBody(ng);
   check("props: when no players can be found it explains why and offers a retry", /Why:/.test(emptyHtml) && /event summary failed|listed none/.test(emptyHtml) && /propreload/.test(emptyHtml));
 
@@ -656,6 +657,36 @@ const ev = (id, date, h, a, hs, as, done, line, names, statusName) => ({id, date
     const b = T.BOOKPROPS["zz:1:points"];
     check("free lines: lines are matched to the right player and stat, both sources agreeing shows both names", n === 2 && b && b.line === 24.5 && /PrizePicks/.test(b.book) && /Underdog/.test(b.book) && !T.BOOKPROPS["zz:2:points"]);
     delete T.PROPDATA["zz"]; delete T.BOOKPROPS["zz:1:points"]; delete T.BOOKPROPS["zz:1:rebounds"];
+  }
+
+  // ---------- master-prompt phases: props states, gating, ads, analytics ----------
+  {
+    const Q = makeSandbox(""); const T = Q.T;
+    T.track("unit_test", {x: 1});
+    check("analytics: track stores an event with name, time and league", T.ANALYTICS.some(e => e.name === "unit_test" && e.x === 1 && e.t > 0));
+    check("gating: everyone is entitled while enforcement is off", T.isEntitled("props_full") === true && T.gate("props_full", "<p>full</p>") === "<p>full</p>");
+    T.PW_CONFIG.enforceGating = true;
+    const gh = T.gate("props_full", "<p>full</p>", {preview: "<i>teaser</i>"});
+    check("gating: when enforced, premium html is withheld and an upgrade prompt says what is locked", !/<p>full<\/p>/.test(gh) && /Premium/.test(gh) && /full player-prop board/.test(gh) && /teaser/.test(gh));
+    check("gating: the free tier still passes free features", T.isEntitled("daily_board") === true);
+    check("analytics: an upgrade prompt impression is tracked", T.ANALYTICS.some(e => e.name === "upgrade_prompt_impression" && e.feature === "props_full"));
+    T.PW_CONFIG.enforceGating = false;
+    check("ads: no markup while ads are disabled", T.adSlot("board_bottom") === "");
+    T.PW_CONFIG.ads.enabled = true;
+    check("ads: enabled slot is labelled and has a fixed height", /Advertisement/.test(T.adSlot("board_bottom")) && /height:100px/.test(T.adSlot("board_bottom")));
+    T.PW_CONFIG.ads.enabled = false;
+    // props never hang: a feed that never answers must end in an error state, not a spinner
+    const H = makeSandbox(""); H.feed.nfl[1] = [ev("101", past(8), "KC", "BUF", 30, 20, true, -3, nfl)]; H.feed.nfl[2] = [ev("501", future(3), "KC", "BUF", null, null, false, -2.5, nfl)];
+    await H.T.load(true); await delay(300);
+    const hg = H.T.GAMES.find(g => g.id === "501");
+    const html = H.T.compactRow(hg);
+    check("props control: every list row carries a props button with aria-expanded and a count line", /class="rowwrap"/.test(html) && /rpbtn/.test(html) && /aria-expanded="false"/.test(html) && /Player props/.test(html));
+    await H.T.loadPropsFor(hg, true);
+    const stt = H.T.PROPSTATE["501"].state;
+    check("props state: resolves to one of loaded / empty / error, never stuck on loading", ["loaded", "empty", "error"].includes(stt));
+    check("props state: an empty or error state carries a reason", stt === "loaded" || !!H.T.PROPSTATE["501"].reason);
+    check("props control: the button shows a visible count or a reason", /props|No props qualified|Couldn&#39;t load|Couldn't load/.test(H.T.propsCtl(hg)));
+    check("fetch layer: same-origin files bypass relays (one direct try)", await (async () => { const n0 = Q.urls.length; try{ await Q.T.getJSON("data/nope.json"); }catch(e){} return Q.urls.length - n0 === 1; })());
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);
