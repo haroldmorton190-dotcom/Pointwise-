@@ -251,7 +251,7 @@ main{padding-top:6px}
 details.pmore{margin-top:2px}
 details.pmore summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#17402F}
 
-/* ===== modern theme (build 28) ===== */
+/* ===== modern theme (build 29) ===== */
 :root{--bg:#F4F6F5;--card:#fff;--ink:#0F1B15;--mut:#5F6F66;--line:#E3E9E5;--brand:#0E7A4B;--brand-d:#0A5A37;--gold:#FFC400;--r:16px}
 html{background:var(--bg)}
 body{background:var(--bg);background-image:none;color:var(--ink);letter-spacing:-.005em}
@@ -317,7 +317,7 @@ footer{color:var(--mut);border-top:1px solid var(--line)}
 }
 
 
-/* ===== search and list layout (build 28) ===== */
+/* ===== search and list layout (build 29) ===== */
 .viewbar{position:static;padding:10px 0 0}
 .controls{position:sticky;top:60px;z-index:15;background:rgba(244,246,245,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .controls .wrap{display:block}
@@ -377,7 +377,7 @@ mark.hit{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
   .crow .ct{grid-area:ct}.crow .tm{grid-area:tm}.crow .ln{grid-area:ln;flex-direction:row;gap:14px;border-top:1px dashed var(--line);padding-top:6px}.crow .pk3{grid-area:pk;min-width:0;width:auto;background:#F6F9F7;border-radius:10px;padding:8px 10px}.pk3 .pr{grid-template-columns:78px 1fr auto}
 }
 
-/* ===== matchup breakdown (build 28) ===== */
+/* ===== matchup breakdown (build 29) ===== */
 .bd .pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .pkc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
 .pkc span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
@@ -528,7 +528,7 @@ details.tech{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}de
 <footer>
   <div class="wrap">
     <span>&#169; <span id="yr"></span> Pointwise &#183; data from ESPN</span>
-    <span>Information and entertainment only &#183; build 28</span>
+    <span>Information and entertainment only &#183; build 29</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2978,8 +2978,17 @@ async function loadAllProps(){
   tick();
   await Promise.all([0, 1, 2].map(async () => { while(q.length){ const g = q.shift(); try{ await buildProps(g); }catch(e){} done++; tick(); } }));
   const bad = games.filter(g => PROPDATA[g.id] && !PROPDATA[g.id].rows.some(r => r.sorted)).length;
-  PB.msg = `Player data loaded for ${games.length - bad} of ${games.length} games${bad ? `. ${bad} had no usable player data (open the Games view's Details for the reason, or try again).` : "."}`;
+  let rows = 0, ready = 0, nodata = 0, out = 0; const errs = {}, whys = {};
+  games.forEach(g => { const d = PROPDATA[g.id]; if(!d) return; d.rows.forEach(r => { rows++; if(r.sorted) ready++; else if(r.out) out++; else if(r.nodata) nodata++; }); (d.errs || []).forEach(e => { errs[e] = (errs[e] || 0) + 1; }); (d.why || []).forEach(w => { whys[w] = (whys[w] || 0) + 1; }); });
+  const firstErr = Object.keys(errs)[0] || Object.keys(whys)[0] || "";
+  PB.msg = `Player data loaded for ${games.length - bad} of ${games.length} games. ${ready} player props are ready to evaluate${nodata ? `, ${nodata} had too few games in the log` : ""}${out ? `, ${out} players are listed out` : ""}.${!ready ? ` Nothing usable loaded${firstErr ? ": " + firstErr : ""}. If this keeps happening, screenshot this line and send it to me.` : ""}`;
   renderGames();
+}
+var AUTOLOADED = "";
+function autoLoadProps(){
+  const key = LG.id + ":" + (typeof selIdx === "number" ? selIdx : 0);
+  if(AUTOLOADED === key || !slateGames().length) return;
+  AUTOLOADED = key; loadAllProps();
 }
 async function getOddsNow(){
   if(!oddsKey()){ PB.msg = "No odds key saved. Add one under Results, Data sources and what is missing."; renderGames(); return; }
@@ -3014,7 +3023,7 @@ function renderPropsBoard(){
   const sel = (id, opts, cur) => `<select id="${id}" aria-label="${id}">${opts.map(o => `<option value="${o[0]}"${String(o[0]) === String(cur) ? " selected" : ""}>${o[1]}</option>`).join("")}</select>`;
   const mkts = [["ALL", "All markets"]].concat((PROP_SETS[LG.id] || []).map(m => [m.key, m.label]));
   let body = "";
-  if(!loaded) body = `<p class="empty">No player data loaded yet. Tap "Load props".</p>`;
+  if(!loaded) body = `<p class="empty">Loading player data for today's games... (tap "Load props" if nothing happens in a few seconds).</p>`;
   else if(!withLine.length) body = `<p class="empty">NO QUALIFYING BETS yet: no lines have been entered. Type a line and odds on a prop below, or add an odds key and tap "Get odds".</p>`;
   else if(!shown.length) body = `<p class="empty">NO QUALIFYING BETS under these filters.</p>`;
   const card = x => `<article class="card pbcard"><div class="card-head"><span><b>${esc(x.r.game.away.code)} at ${esc(x.r.game.home.code)}</b></span><span>${esc(timeStr(x.r.game.date))}</span></div><div class="matchup">${propRowHtml(x.r)}</div></article>`;
@@ -3146,7 +3155,7 @@ function applyView(){
 function setView(v){
   view = ((v === "props" && !PROP_SETS[LG.id]) || (v === "totals" && !LG.totals) || (v === "unders" && LG.id !== "nba")) ? "games" : v;
   renderViewTabs(); applyView();
-  if(SLOTS.length) renderGames();
+  if(SLOTS.length){ renderGames(); if(view === "props" || view === "unders") autoLoadProps(); }
 }
 document.getElementById("viewTabs").addEventListener("click", e => { const b = e.target.closest && e.target.closest("button"); if(b && b.dataset.v) setView(b.dataset.v); });
 
@@ -3267,7 +3276,7 @@ function switchLeague(id){
   SLOTS = []; GAMES = []; selIdx = 0; followLatest = true; lastUpdated = null; INJ = {}; INJ_T = 0; INJ_OK = false; WX_COUNT = 0;
   dayFilter = "All"; rankedOnly = false; edgeOnly = false; searchText = ""; statusF = "active"; pickOnly = false; oddsOnly = false; OPEN_ROWS.clear();
   document.getElementById("rankedOnly").checked = false; document.getElementById("edgeOnly").checked = false; document.getElementById("search").value = "";
-  OPEN_PROPS.clear(); view = "games"; PB.msg = ""; SERVER_LOG = null;
+  OPEN_PROPS.clear(); view = "games"; PB.msg = ""; AUTOLOADED = ""; SERVER_LOG = null;
   updateNav(); clearBoard(); start();
 }
 function syncFromHash(){
